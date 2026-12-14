@@ -1,0 +1,14 @@
+constant: degree-diameter-20-7
+bound: lower
+value: 68253177
+kind: witness
+witness:
+  format: cayley-metacyclic
+  data:
+    M: 291
+    N: 234547
+    r: 231288
+    connection_set: [[16, 206796], [275, 135153], [118, 225501], [173, 151862], [218, 24349], [73, 50601], [8, 100111], [283, 2037], [137, 3830], [154, 180067], [63, 70691], [228, 107168], [198, 199058], [93, 145609], [124, 154957], [167, 107245], [264, 181346], [27, 200019], [94, 42609], [197, 174542]]
+submitted_by: calderaprime
+date: 2026-12-14
+notes: 'A Cayley graph of the metacyclic group Z_291 x| Z_234547 of order 291 x 234547 = 68253177 (the affine group F_234547 x| mu_291, with r of order 291 modulo the prime 234547), 20-regular with diameter 7. Layer sizes from the identity: 1 20 380 7218 137016 2553026 33828928 31726588. Found by a team of Claude AI agents with an exact line search over the translation parts of the generators: in this group the translation part of every word is affine in one generator''s translation, so the elements left beyond distance 7 can be counted for every value of that translation in one scan. Checked with scripts/verify_certificates.py, and by a separate breadth-first search that gave the same layer sizes.'
