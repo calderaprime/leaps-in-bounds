@@ -1,0 +1,18 @@
+constant: degree-diameter-20-3
+bound: lower
+value: 2889
+kind: witness
+witness:
+  format: sparse6
+  file: degree-diameter-20-3-lower-2889.s6
+submitted_by: calderaprime
+date: 2026-12-14
+notes: >-
+  Graph of order 2889, maximum degree 20, and diameter 3, constructed by adding
+  106 false twins to Rishabh Rajiv's (19, 3) graph of order 2783
+  (degree-diameter-19-3-lower-2783), which is vertices 0 to 2782 here unchanged.
+  Each added vertex copies the neighbourhood of one original vertex, at most two
+  copies per vertex, chosen by simulated annealing so that no degree exceeds 20
+  and the diameter stays 3. Improves the previous record of 2882 (the same base
+  graph with 99 twins) by 7 vertices. Found by a team of Claude AI agents, and
+  checked with scripts/verify_certificates.py.

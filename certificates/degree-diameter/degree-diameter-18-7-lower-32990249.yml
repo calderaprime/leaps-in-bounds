@@ -1,0 +1,14 @@
+constant: degree-diameter-18-7
+bound: lower
+value: 32990249
+kind: witness
+witness:
+  format: cayley-metacyclic
+  data:
+    M: 241
+    N: 136889
+    r: 132273
+    connection_set: [[66, 22833], [175, 22187], [132, 98808], [109, 23491], [225, 111448], [16, 35421], [98, 13959], [143, 31986], [217, 106191], [24, 78972], [48, 125701], [193, 16590], [90, 74807], [151, 16781], [51, 78966], [190, 242], [187, 40566], [54, 125665]]
+submitted_by: calderaprime
+date: 2026-12-14
+notes: 'A Cayley graph of the metacyclic group Z_241 x| Z_136889 of order 241 x 136889 = 32990249 (the affine group F_136889 x| mu_241, with r of order 241 modulo the prime 136889), 18-regular with diameter 7. Layer sizes from the identity: 1 18 306 5202 88364 1467080 16962138 14467140. Found by a team of Claude AI agents with an exact line search over the translation parts of the generators: in this group the translation part of every word is affine in one generator''s translation, so the elements left beyond distance 7 can be counted for every value of that translation in one scan. Checked with scripts/verify_certificates.py, and by a separate breadth-first search that gave the same layer sizes.'
