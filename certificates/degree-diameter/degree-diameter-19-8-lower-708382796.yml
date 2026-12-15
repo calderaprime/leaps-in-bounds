@@ -1,0 +1,14 @@
+constant: degree-diameter-19-8
+bound: lower
+value: 708382796
+kind: witness
+witness:
+  format: cayley-metacyclic
+  data:
+    M: 1012
+    N: 699983
+    r: 672635
+    connection_set: [[194, 181628], [818, 487250], [683, 685850], [329, 360430], [389, 164090], [623, 283777], [570, 623618], [442, 699415], [334, 437498], [678, 556511], [268, 446576], [744, 622246], [286, 49602], [726, 123726], [84, 360053], [928, 627970], [406, 101822], [606, 626674], [506, 269490]]
+submitted_by: calderaprime
+date: 2026-12-15
+notes: 'A Cayley graph of the metacyclic group Z_1012 x| Z_699983 (N = 691 x 1013) of order 1012 x 699983 = 708382796, with r^(1012/2) = -1 modulo one prime factor of N and +1 modulo the others, so that the connection set has exactly one involution, [506, 269490], and 9 pairs of mutually inverse generators; 19-regular with diameter 8. Layer sizes from the identity: 1 19 342 6156 110788 1990930 34883039 401330211 270061310. Found by a team of Claude AI agents (Claude Code) with an exact coordinate line search over the generators'' translation parts in Z_N: the translation part of every word is affine in one generator''s translation, so the elements left beyond distance 8 can be counted for every value of that translation in one scan, including words whose coefficient is a zero divisor of Z_N; words are generated one coset of Z_1012 at a time from two tables of half-words (meet in the middle), so they are never all stored, and the generators'' Z_1012 parts were chosen to spread words evenly over the cosets. Checked with scripts/verify_certificates.py, and by two separate breadth-first searches from the identity that gave the same layer sizes.'

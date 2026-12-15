@@ -1,0 +1,14 @@
+constant: degree-diameter-20-8
+bound: lower
+value: 1070020813
+kind: witness
+witness:
+  format: cayley-metacyclic
+  data:
+    M: 1289
+    N: 830117
+    r: 656301
+    connection_set: [[459, 375784], [830, 163642], [545, 726549], [744, 630447], [401, 22003], [888, 132376], [152, 567702], [1137, 804173], [185, 77243], [1104, 680784], [1006, 701778], [283, 490498], [200, 593842], [1089, 409237], [506, 318356], [783, 797066], [159, 526391], [1130, 476955], [396, 222638], [893, 125494]]
+submitted_by: calderaprime
+date: 2026-12-15
+notes: 'A Cayley graph of the group Z_1289 x| Z_830117 (N prime, r of order 1289), that is the affine group F_830117 x| mu_1289, of order 1289 x 830117 = 1070020813, with 10 pairs of mutually inverse generators; 20-regular with diameter 8. Layer sizes from the identity: 1 20 380 7220 137164 2602242 48250376 595868296 423155114. Found by a team of Claude AI agents (Claude Code) with an exact coordinate line search over the generators'' translation parts: the translation part of every word is affine in one generator''s translation, so the elements left beyond distance 8 can be counted for every value of that translation in one scan; words are generated one coset of Z_1289 at a time from two tables of half-words (meet in the middle), so they are never all stored, and the generators'' Z_1289 parts were chosen to spread words evenly over the cosets. Checked with scripts/verify_certificates.py, and by two separate breadth-first searches from the identity that gave the same layer sizes.'

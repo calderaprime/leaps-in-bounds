@@ -1,0 +1,14 @@
+constant: degree-diameter-18-8
+bound: lower
+value: 463933471
+kind: witness
+witness:
+  format: cayley-metacyclic
+  data:
+    M: 1051
+    N: 441421
+    r: 418195
+    connection_set: [[400, 375883], [651, 192527], [116, 382542], [935, 95110], [489, 149803], [562, 42114], [52, 252340], [999, 92994], [557, 130206], [494, 86055], [851, 38632], [200, 261841], [429, 182601], [622, 187280], [1047, 143970], [4, 190592], [913, 94438], [138, 179813]]
+submitted_by: calderaprime
+date: 2026-12-15
+notes: 'A Cayley graph of the group Z_1051 x| Z_441421 (N prime, r of order 1051), that is the affine group F_441421 x| mu_1051, of order 1051 x 441421 = 463933471, with 9 pairs of mutually inverse generators; 18-regular with diameter 8. Layer sizes from the identity: 1 18 306 5202 88402 1499778 24753778 265748578 171837408. Found by a team of Claude AI agents (Claude Code) with an exact coordinate line search over the generators'' translation parts: the translation part of every word is affine in one generator''s translation, so the elements left beyond distance 8 can be counted for every value of that translation in one scan; words are generated one coset of Z_1051 at a time from two tables of half-words (meet in the middle), so they are never all stored, and the generators'' Z_1051 parts were chosen to spread words evenly over the cosets. Checked with scripts/verify_certificates.py, and by two separate breadth-first searches from the identity that gave the same layer sizes.'

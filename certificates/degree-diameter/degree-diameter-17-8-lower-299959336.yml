@@ -1,0 +1,14 @@
+constant: degree-diameter-17-8
+bound: lower
+value: 299959336
+kind: witness
+witness:
+  format: cayley-metacyclic
+  data:
+    M: 584
+    N: 513629
+    r: 428075
+    connection_set: [[248, 26108], [336, 255036], [212, 341911], [372, 491283], [383, 316271], [201, 417279], [454, 119850], [130, 368133], [47, 142829], [537, 485650], [528, 67320], [56, 339555], [28, 508996], [556, 487411], [527, 84369], [57, 498463], [292, 42192]]
+submitted_by: calderaprime
+date: 2026-12-15
+notes: 'A Cayley graph of the metacyclic group Z_584 x| Z_513629 (N = 293 x 1753) of order 584 x 513629 = 299959336, with r^(584/2) = -1 modulo one prime factor of N and +1 modulo the others, so that the connection set has exactly one involution, [292, 42192], and 8 pairs of mutually inverse generators; 17-regular with diameter 8. Layer sizes from the identity: 1 17 272 4352 69612 1111194 17219864 172555109 108998915. Found by a team of Claude AI agents (Claude Code) with an exact coordinate line search over the generators'' translation parts in Z_N: the translation part of every word is affine in one generator''s translation, so the elements left beyond distance 8 can be counted for every value of that translation in one scan, including words whose coefficient is a zero divisor of Z_N; words are generated one coset of Z_584 at a time from two tables of half-words (meet in the middle), so they are never all stored, and the generators'' Z_584 parts were chosen to spread words evenly over the cosets. Checked with scripts/verify_certificates.py, and by two separate breadth-first searches from the identity that gave the same layer sizes.'

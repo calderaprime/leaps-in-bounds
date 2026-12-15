@@ -1,0 +1,14 @@
+constant: degree-diameter-17-7
+bound: lower
+value: 22326926
+kind: witness
+witness:
+  format: cayley-metacyclic
+  data:
+    M: 58
+    N: 384947
+    r: 190811
+    connection_set: [[57, 371569], [1, 86001], [48, 301270], [10, 47127], [27, 20246], [31, 183920], [13, 114666], [45, 126692], [40, 89197], [18, 128095], [3, 238902], [55, 291706], [6, 215408], [52, 369801], [54, 178719], [4, 53445], [29, 237669]]
+submitted_by: calderaprime
+date: 2026-12-15
+notes: 'A Cayley graph of the metacyclic group Z_58 x| Z_384947 (N = 349 x 1103) of order 58 x 384947 = 22326926, with r^(58/2) = -1 modulo one prime factor of N and +1 modulo the others, so that the connection set has exactly one involution, [29, 237669], and 8 pairs of mutually inverse generators; 17-regular with diameter 7. Layer sizes from the identity: 1 17 272 4352 69476 1080939 11597009 9574860. Found by a team of Claude AI agents (Claude Code) with an exact coordinate line search over the generators'' translation parts in Z_N: the translation part of every word is affine in one generator''s translation, so the elements left beyond distance 7 can be counted for every value of that translation in one scan, including words whose coefficient is a zero divisor of Z_N. Checked with scripts/verify_certificates.py, and by two separate breadth-first searches from the identity that gave the same layer sizes.'
