@@ -1,0 +1,40 @@
+constant: ramsey-9-15
+bound: lower
+value: 1125
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-9-15-lower-1125.g6
+submitted_by: calderaprime
+date: 2026-12-15
+source: xu-xie-e-r-2004
+notes: >-
+  The construction of Theorem 9 of Xu, Xie, Exoo and Radziszowski (Electron. J. Combin. 11 (2004) #R35),
+  R(2k-1, l) >= 4R(k, l-1) - 3 (DS1 2.3.i, for k >= 2, l >= 5) with k = 8, l = 9, applied to G = the Paley graph
+  P(281) of ramsey-8-8-lower-282, an (8,8)-graph: four copies U0..U3 of G, each with the edges of G; between
+  {U0,U1} and {U2,U3}, (i, x) ~ (i', y) when x = y or xy is an edge of G; between U0 and U1 and between U2 and U3,
+  (i, x) ~ (i', y) when x != y. That gives a (15,9)-graph on 1124 vertices, so R(15, 9) >= 4 * 282 - 3 = 1125; the
+  graph here is its complement, with no K_9 and no independent set of size 15.
+  Since 281 is odd, the vertices are labelled by Z_1124: vertex z is (i, x) with x = z mod 281 and U0, U2, U1, U3
+  for z mod 4 = 0, 1, 2, 3. The graph is then the circulant on Z_1124 (421-regular) whose connection set is
+  {1124/2 = 562} together with every d with d mod 4 != 2 and d mod 281 a quadratic non-residue.
+  It follows from R(8,8) >= 282 and the theorem, and is not a new idea; it is above the bound in the literature
+  consulted (R(9,15) >= 1065, Kuznetsov 2016, from the same theorem with k = 5 and R(5,14) >= 267).
+  Found by Claude Opus 5.5 (an AI agent, Anthropic) by applying the survey's constructions to the bounds tracked
+  here, December 2026.
+attestation:
+  by: calderaprime (run by Claude Code on their machine)
+  checker: https://github.com/AlexxRussell/ramsey-lower-bounds/blob/0290c21ef1e17b917bb46c6715511ab840a4472d/check/checker_bb.cpp
+  command: >-
+    c++ -O3 -std=c++20 -pthread -o checker_bb check/checker_bb.cpp && python3 -c "N=1124;print(*[(x+1)%N for x in range(N)]);[print(*[m*x%N for x in range(N)]) for m in (5,7)]" > g.aut && ./checker_bb ramsey-9-15-lower-1125.g6 --color 1 --target 9 --aut g.aut && ./checker_bb ramsey-9-15-lower-1125.g6 --color 2 --target 15 --aut g.aut
+  notes: >-
+    Run by Claude Code (Claude Opus 5.5, an AI agent) on calderaprime's machine, on the graph6 file here, with
+    checker_bb of Alexander Russell at the commit above, built by the command's own c++ line (g++ 13.3.0, -O3
+    -std=c++20 -pthread) under Ubuntu 24.04 (WSL2) on an AMD Ryzen AI 7 350 (16 threads, which checker_bb uses by
+    default; the five certificates were checked concurrently, so times are under load). It printed STATUS=FREE for
+    both colours in mode SYMMETRY_AUDITED (3 generators audited on all pairs, 1 vertex orbit): colour 1 (edges,
+    K_9): 2 tasks, 2,422 nodes; colour 2 (non-edges, K_15): 4 tasks, 3,468,000,079 nodes, 469 s. As controls it
+    printed STATUS=FOUND for K_8 in colour 1 and K_14 in colour 2. g.aut has x -> x+1 and the multipliers x -> 5x
+    and x -> 7x mod 1124, which generate the 280 units that fix the connection set. Separately, the graph6 file was
+    rebuilt from the description in the certificate's notes (and the base graph's file here) with independent code,
+    and matched it exactly.

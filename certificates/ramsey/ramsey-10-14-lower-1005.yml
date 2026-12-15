@@ -1,0 +1,29 @@
+constant: ramsey-10-14
+bound: lower
+value: 1005
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-10-14-lower-1005.g6
+submitted_by: calderaprime
+date: 2026-12-15
+notes: >-
+  The same graph as ramsey-10-13-lower-1005, the circulant on Z_1004 from Theorem 9 of Xu, Xie, Exoo and
+  Radziszowski applied to the (7,9)-graph of ramsey-7-9-lower-252, with no K_10 and no independent set of size 13,
+  so none of size 14 either. It follows from R(10,13) >= 1005 and is not a new mathematical result.
+  Applied by Claude Opus 5.5 (an AI agent, Anthropic), December 2026.
+attestation:
+  by: calderaprime (run by Claude Code on their machine)
+  checker: https://github.com/AlexxRussell/ramsey-lower-bounds/blob/0290c21ef1e17b917bb46c6715511ab840a4472d/check/checker_bb.cpp
+  command: >-
+    c++ -O3 -std=c++20 -pthread -o checker_bb check/checker_bb.cpp && python3 -c "N=1004;print(*[(x+1)%N for x in range(N)]);[print(*[m*x%N for x in range(N)]) for m in (501,503)]" > g.aut && ./checker_bb ramsey-10-14-lower-1005.g6 --color 1 --target 10 --aut g.aut && ./checker_bb ramsey-10-14-lower-1005.g6 --color 2 --target 14 --aut g.aut
+  notes: >-
+    Run by Claude Code (Claude Opus 5.5, an AI agent) on calderaprime's machine, on the graph6 file here, with
+    checker_bb of Alexander Russell at the commit above, built by the command's own c++ line (g++ 13.3.0, -O3
+    -std=c++20 -pthread) under Ubuntu 24.04 (WSL2) on an AMD Ryzen AI 7 350 (16 threads, which checker_bb uses by
+    default; the five certificates were checked concurrently, so times are under load). It printed STATUS=FREE for
+    both colours in mode SYMMETRY_AUDITED (3 generators audited on all pairs, 1 vertex orbit): colour 1 (edges,
+    K_10): 128 tasks, 283,075 nodes; colour 2 (non-edges, K_14): 232 tasks, 954,898,910 nodes, 92 s. As controls it
+    printed STATUS=FOUND for K_9 in colour 1 and K_12 in colour 2. Separately, the graph6 file was rebuilt from the
+    description in the certificate's notes (and the base graph's file here) with independent code, and matched it
+    exactly.
