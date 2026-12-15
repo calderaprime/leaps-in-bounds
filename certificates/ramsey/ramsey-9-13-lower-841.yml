@@ -24,7 +24,7 @@ notes: >-
   constructions and is not a new idea; it is above the previous bound tracked here (R(9,13) >= 809). Found by Claude
   Opus 5.5 (an AI agent, Anthropic) while searching for symmetric (7,8)-graphs, December 2026.
 attestation:
-  by: calderaprime (run by Claude Code on their machine)
+  by: calderaprime
   checker: https://github.com/AlexxRussell/ramsey-lower-bounds/blob/0290c21ef1e17b917bb46c6715511ab840a4472d/check/checker_bb.cpp
   command: >-
     c++ -O3 -std=c++20 -pthread -o checker_bb check/checker_bb.cpp && python3 -c "n=210;p=101;L=lambda g:print(*[n*i+g[x] for i in range(4) for x in range(n)]);T=lambda f:[f(x) if x<p else p+f(x-p) if x<2*p else x for x in range(n)];L(T(lambda x:(x+1)%p));L(T(lambda x:4*x%p));L([(x+p)%(2*p) if x<2*p else 405-x if x<204 else x for x in range(n)]);L(list(range(204))+[205,206,207,208,209,204]);L(list(range(204))+[205,204,206,207,208,209]);[print(*[n*q[i]+x for i in range(4) for x in range(n)]) for q in ([1,0,2,3],[0,1,3,2],[2,3,0,1])]" > g.aut && ./checker_bb ramsey-9-13-lower-841.g6 --color 1 --target 9 --aut g.aut && ./checker_bb ramsey-9-13-lower-841.g6 --color 2 --target 13 --aut g.aut

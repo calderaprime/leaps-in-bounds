@@ -13,7 +13,7 @@ notes: >-
   so none of size 14 either. It follows from R(10,13) >= 1005 and is not a new mathematical result.
   Applied by Claude Opus 5.5 (an AI agent, Anthropic), December 2026.
 attestation:
-  by: calderaprime (run by Claude Code on their machine)
+  by: calderaprime
   checker: https://github.com/AlexxRussell/ramsey-lower-bounds/blob/0290c21ef1e17b917bb46c6715511ab840a4472d/check/checker_bb.cpp
   command: >-
     c++ -O3 -std=c++20 -pthread -o checker_bb check/checker_bb.cpp && python3 -c "N=1004;print(*[(x+1)%N for x in range(N)]);[print(*[m*x%N for x in range(N)]) for m in (501,503)]" > g.aut && ./checker_bb ramsey-10-14-lower-1005.g6 --color 1 --target 10 --aut g.aut && ./checker_bb ramsey-10-14-lower-1005.g6 --color 2 --target 14 --aut g.aut

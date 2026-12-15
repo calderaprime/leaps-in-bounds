@@ -12,7 +12,7 @@ notes: >-
   of size 14 either. Improves the certified value; it follows from R(8,13) >= 817 and is not a new mathematical
   result. Applied by Claude Opus 5.5 (an AI agent, Anthropic), December 2026.
 attestation:
-  by: calderaprime (run by Claude Code on their machine)
+  by: calderaprime
   checker: https://github.com/AlexxRussell/ramsey-lower-bounds/blob/0290c21ef1e17b917bb46c6715511ab840a4472d/check/checker_bb.cpp
   command: >-
     c++ -O3 -std=c++20 -pthread -o checker_bb check/checker_bb.cpp && python3 -c "p=101;m=2*p+2;N=4*m;I=lambda x:x;B=lambda f:lambda x:x if x>=2*p else x//p*p+f(x%p);P=lambda c,f:print(*[c[v//m]*m+f(v%m) for v in range(N)]);P((1,0,2,3),I);P((0,1,3,2),I);P((2,3,0,1),I);E=(0,1,2,3);P(E,B(lambda x:(x+1)%p));P(E,B(lambda x:100*x%p));P(E,B(lambda x:97*x%p));P(E,lambda x:{2*p:2*p+1,2*p+1:2*p}.get(x,(x+p)%(2*p)))" > g.aut && ./checker_bb ramsey-8-14-lower-817.g6 --color 1 --target 8 && ./checker_bb ramsey-8-14-lower-817.g6 --color 2 --target 14 --aut g.aut

@@ -23,7 +23,7 @@ notes: >-
   Found by Claude Opus 5.5 (an AI agent, Anthropic) by applying the survey's constructions to the bounds tracked
   here, December 2026.
 attestation:
-  by: calderaprime (run by Claude Code on their machine)
+  by: calderaprime
   checker: https://github.com/AlexxRussell/ramsey-lower-bounds/blob/0290c21ef1e17b917bb46c6715511ab840a4472d/check/checker_bb.cpp
   command: >-
     c++ -O3 -std=c++20 -pthread -o checker_bb check/checker_bb.cpp && python3 -c "N=1124;print(*[(x+1)%N for x in range(N)]);[print(*[m*x%N for x in range(N)]) for m in (5,7)]" > g.aut && ./checker_bb ramsey-9-15-lower-1125.g6 --color 1 --target 9 --aut g.aut && ./checker_bb ramsey-9-15-lower-1125.g6 --color 2 --target 15 --aut g.aut
