@@ -1,0 +1,18 @@
+constant: degree-diameter-3-9
+bound: upper
+value: 1530
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.DegreeDiameterCubicJorgensen
+  theorem: LeapsInBounds.Proofs.DegreeDiameterCubicJorgensen.upper_3_9
+submitted_by: calderaprime
+date: 2026-12-16
+source: jorgensen-1992
+notes: >-
+  Lean proof written by Claude (Claude Code), an AI agent, and checked by the Lean kernel. It follows Jørgensen's
+  theorem that no cubic graph of diameter k >= 4 has M(3,k) - 2 vertices, with the cycle arguments rewritten for
+  non-backtracking walks: with defect 2, the walks of length at most k from any vertex have exactly two more walks
+  than ends, so walks of length at most k - 1 are unique and two walks with a common end close a cycle of length
+  2k - 1 or 2k. A (2k - 1)-cycle is excluded first, then a vertex reached three times and two 2k-cycles through a
+  vertex. With N(3,k) <= M(3,k) - 2 (DegreeDiameterDamerell), the parity of cubic graphs and the small order of
+  graphs with a vertex of degree at most 2, this gives M(3,k) - 4.

@@ -170,6 +170,15 @@ The statements ask for maximum degree at most d and diameter at most k, so a wit
   - A proof for all k would need the general form of the multiplicity and the trigonometric location of the roots.
   - For defect 1 with even d, `trace_adj_pow` and `multiplicity_relation` may carry over to the matrix equation of Bannai-Ito and Kurosawa-Tsujii.
 
+## Excluding defect 2 for d = 3: counting walks in Lean
+
+`CubicJorgensen` proves that no cubic graph of diameter k >= 4 has defect 2 (`jorgensen-1992`), and `DegreeDiameterCubicJorgensen` combines it with `DegreeDiameterDamerell`, the parity of cubic graphs and a ball bound for graphs with a vertex of degree at most 2 (`DegreeDiameterCubicReduce`).
+
+- **Counting instead of BFS layers.** From any vertex of a cubic graph there are 3·2^k - 2 non-backtracking walks of length at most k (`CubicWalks.card_nbwLE`). If every vertex is within distance k, the order is that number minus the excess Σ_w (number of walks ending at w - 1), so defect δ means every vertex has exactly δ excess walks. "x lies on one more short cycle" then reads "x has more than δ excess walks", and a vertex whose excess walks are all known is saturated: any new pair of walks with a common end contradicts it.
+- **Repeats are cycles.** With walks of length at most k - 1 unique, two different walks with a common end leave the start and reach the end in different directions and close a cycle of length 2k - 1 or 2k (`cycle_of_repeat`); `rebalance` turns two walks that meet, of total length at most 2k, into such a pair.
+- **What worked.** Writing each step of the paper as "this vertex is saturated by these named walks" and building the new walks by prepending, appending and reversing, with their positions recorded, rather than through cycle maps on `ZMod n`. Some published steps are only sketched; the proofs here follow the published outline but several cases were reworked.
+- **Defect 4.** A proof along the same lines that excludes defect 4 for k >= 5 (`miller-pineda-2009`) also exists, built on these modules, but with its imports it is about 0.7 MB of Lean, over the 500 kB evidence limit, so it isn't here yet.
+
 ## Finding sources
 
 - Comellas' per-diameter entry pages (nine, dated separately) hold "Former result" chains showing records beaten within a day, which the main table's one value per cell hides; the table legend is dated. Entry pages for orders above about 20,000 lag the table (updated monthly) and have no per-entry history for diameters 7 to 10; intermediate steps there come only from dated deposits (Rajiv's Zenodo papers, Yugeswardeenoo's and Taghiyev's Zenodo records, Bhakar's commit dates).
