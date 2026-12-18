@@ -1,4 +1,4 @@
-"""Generate a (6, 14)-graph on 1632362 vertices: the bipartite double cover of a Cayley graph of the Frobenius group Z_8081 x| Z_101. After the graph, one automorphism per line, for the cage checker's automorphisms option."""
+"""Generate a (6, 14)-graph on 1387538 vertices: the bipartite double cover of a Cayley graph of the Frobenius group Z_6869 x| Z_101. After the graph, one automorphism per line, for the cage checker's automorphisms option."""
 import sys
 from collections import deque
 
@@ -46,8 +46,8 @@ def encode_sparse6(n, adj):
 
 
 def main():
-    N, M, r = 8081, 101, 6968  # the group Z_N x| Z_M: (x, y)(u, v) = (x + u mod M, y r^u + v mod N)
-    gens = [[62, 2988], [32, 5019], [20, 7514]]  # one element [x, y] per inverse pair
+    N, M, r = 6869, 101, 3877  # the group Z_N x| Z_M: (x, y)(u, v) = (x + u mod M, y r^u + v mod N)
+    gens = [[68, 4741], [7, 6818], [17, 1054]]  # one element [x, y] per inverse pair
     kron = 1  # 1: Cayley graph of the group x Z_2 with connection set S x {1} (bipartite double cover)
     assert pow(r, M, N) == 1
     rp = [pow(r, u, N) for u in range(M)]
@@ -81,7 +81,7 @@ def main():
                 queue.append(j)
             adj[i].append(j)
     adj = [sorted(row) for row in adj]
-    assert len(adj) == 1632362
+    assert len(adj) == 1387538
     out = sys.stdout.buffer
     out.write(encode_sparse6(len(adj), adj))
     # Automorphisms, one per line after the graph: left multiplication by each generator, with the parity flip

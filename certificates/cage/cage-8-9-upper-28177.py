@@ -1,4 +1,4 @@
-"""Generate an (8, 9)-graph on 29081 vertices: a Cayley graph of the Frobenius group Z_2237 x| Z_13."""
+"""Generate an (8, 9)-graph on 28177 vertices: a Cayley graph of the Frobenius group Z_1483 x| Z_19."""
 import sys
 from collections import deque
 
@@ -46,8 +46,9 @@ def encode_sparse6(n, adj):
 
 
 def main():
-    N, M, r = 2237, 13, 214  # the group Z_N x| Z_M: (x, y)(u, v) = (x + u mod M, y r^u + v mod N)
-    gens = [[10, 2092], [5, 122], [12, 1921], [2, 1877]]  # one element [x, y] per inverse pair
+    N, M, r = 1483, 19, 1437  # the group Z_N x| Z_M: (x, y)(u, v) = (x + u mod M, y r^u + v mod N)
+    gens = [[17, 915], [18, 985], [8, 1235], [12, 1132]]  # one element [x, y] per inverse pair
+    kron = 0  # 1: Cayley graph of the group x Z_2 with connection set S x {1} (bipartite double cover)
     assert pow(r, M, N) == 1
     rp = [pow(r, u, N) for u in range(M)]
 
@@ -61,7 +62,7 @@ def main():
     conn = []
     for g in gens:
         conn += [tuple(g), inv(tuple(g))]
-    start = (0, 0)
+    start = (0, 0, 0)
     index = {start: 0}
     verts = [start]
     adj = [[]]
@@ -70,7 +71,7 @@ def main():
         i = queue.popleft()
         g = verts[i]
         for s in conn:
-            w = mul(g, s)
+            w = mul(g[:2], s) + ((g[2] + 1) % 2 if kron else 0,)
             j = index.get(w)
             if j is None:
                 j = len(verts)
@@ -80,7 +81,7 @@ def main():
                 queue.append(j)
             adj[i].append(j)
     adj = [sorted(row) for row in adj]
-    assert len(adj) == 29081
+    assert len(adj) == 28177
     sys.stdout.buffer.write(encode_sparse6(len(adj), adj))
 
 
