@@ -1,0 +1,31 @@
+constant: cage-8-13
+bound: upper
+value: 9095592
+kind: witness
+witness:
+  format: generator
+  file: cage-8-13-upper-9095592.py
+  output: sparse6
+  output_sha256: "a0b6ac269a2936fa4e3fc45418e0bd44478d8f0476429af40a899deebe725373"
+  automorphisms: true
+submitted_by: calderaprime
+date: 2026-12-19
+notes: >-
+  Cayley graph of PSL(2, 263), of order 263 * (263^2 - 1) / 2 = 9095592, from the octahedral quaternion order over
+  Q(sqrt2) (an LPS-type construction for degree 8). The quaternion algebra (-1, -1) over Q(sqrt2) is ramified only
+  at the infinite places, and its maximal order, the Z[sqrt2]-span of the binary octahedral group (48 units), has
+  class number one. The eight elements (1 + sqrt2/2) + (sqrt2/2)(+-i +-j +-k) have norm 3 + sqrt2, a prime of norm
+  7, are closed under conjugation and take the vertex of the 8-regular tree fixed by the units to its eight
+  neighbours, so they generate a group acting simply transitively on the tree, as the Lubotzky-Phillips-Sarnak
+  generators do (this set is invariant under the 24 rotations of the cube, all units of the order). They are
+  reduced modulo the prime P = (263, sqrt2 - 153) of Z[sqrt2]; 3 + sqrt2 maps to 156, a square mod 263, so the
+  images lie in PSL(2, 263) and the graph is not bipartite. Girth exactly 13 (a tree to depth 6). Improves the
+  previous bound of 10713240 (the kernel splice of an (8, 14) graph on PSL(2, 9) x PGL(2, 31)) by 15%, and the
+  Lazebnik-Ustimenko-Woldar bound of 76527504 by a factor of 8.4. Found by Claude Sonnet 5.5, an AI agent, in a
+  sweep of all 14,853 generating sets of this kind (up to conjugation by units) over every prime of Z[sqrt2]
+  of residue field F_q, q = 1 or 7 mod 8, 7 <= q <= 310, and all products of two residue fields of order up to
+  10.7 million; this set at q = 263 (and the related set at q = 271, 9951120 vertices) are the only girth-13
+  graphs among them. The generator prints the left multiplications by ((1, 1), (0, 1)) and ((0, 1), (-1, 0)),
+  which generate PSL(2, 263), so the checker searches from one vertex; it runs in about 35 s and 0.4 GB. Two
+  independent checks in C (a full breadth-first search over the group, and a sparse6 decoder with the
+  automorphisms) confirm 8-regularity, one orbit and girth 13.

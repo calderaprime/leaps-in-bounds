@@ -68,6 +68,9 @@ The quaternion algebra `(-1, -1)` over `K = Q(sqrt 2)` is ramified only at the t
   - All 14853 sets were tried against the single residue fields `F_17` and `F_23` (each with both primes over the rational prime), and against both primes over 31.
   - The best 400 sets were then tried against every product of up to three coprime residue rings with group order at most 15 million.
   - The rings were `F_2` (`sqrt 2`), `F_9` (3 is inert), `F_25` (5 is inert), the prime over 7 other than `pi`, the split primes 17, 23, 31, 41 and 47, and `O/4` and `O/9`.
+  - A second, faster sweep in C tried all 14853 sets against every prime of residue field `F_q` with `q = +-1 mod 8` and `7 <= q <= 310` (both primes over each q), against `F_9`, `F_25`, `F_121` and `F_169`, and against all products of two residue fields with group order up to 10.7 million.
+  - **Odd girth 13** appears only for two related sets, at `q = 263` (9095592 vertices, below) and `q = 271` (9951120 vertices).
+  - **Girth 14** appears at `q = 239`, 257 and 281, but there the image is `PGL(2, q)`, which is bipartite and larger: 13651680 vertices or more.
 - **The record set.**
   - The set that reaches girth 14 is the eight elements `sqrt2/2 + e1 (1 + sqrt2/2) i + e2 u`, with `e1, e2 = +-1` and `u` in `{j, k}`. Conjugation flips both signs.
   - The set is invariant under conjugation by the units `(1 + i)/sqrt 2` and `j`, which generate a dihedral group of order 8.
@@ -77,13 +80,22 @@ The quaternion algebra `(-1, -1)` over `K = Q(sqrt 2)` is ramified only at the t
   - The order was counted by search. It agrees with Goursat's lemma, since `PSL(2, 9)` and `PSL(2, 31)` are non-isomorphic simple groups.
   - The graph is bipartite with girth exactly 14, by two independent breadth-first searches from the identity, which is enough for a Cayley graph.
   - The only other hit is modulo `P7 * P41`, where `P7 = (7, sqrt 2 - 3)` is the prime over 7 that doesn't contain `pi`, and `P41 = (41, sqrt 2 - 24)`. It gives girth 14 on 11571840 vertices, the index-2 subgroup of `PGL(2, 7) x PGL(2, 41)`.
-  - No graph of girth 15 or more, and none of odd girth 13, was found below 15 million.
+  - The first search found no graph of girth 15 or more, and none of odd girth 13, below 15 million. The second sweep found odd girth 13 at a single prime (below).
 - **(7,14) <= 10713600 by removing a perfect matching (proved).**
   - In a bipartite Cayley graph with sides A and B, the edges `{y, y s}` for y in A and a fixed generator s form a perfect matching.
   - Removing a perfect matching from a k-regular graph leaves a (k-1)-regular graph on the same vertices, and the girth can't go down, because it is a subgraph.
   - In the (8,14) graph the girth stays exactly 14.
   - Left multiplication by the even subgroup `PSL(2, 9) x PSL(2, 31)` preserves the sides and the matching, which leaves 2 orbits.
-- **(8,13) <= 10713240 by splicing out a normal subgroup (proved, with the exact girth found by search).**
+- **(8,13) <= 9095592.**
+  - The generating set is the eight elements `(1 + sqrt2/2) + (sqrt2/2)(+-i +-j +-k)`, invariant under all 24 rotations of the cube (the analogue of `(1 +- 3i +- 3j +- 3k)/2` over Q).
+  - Reduce modulo the prime `(263, sqrt 2 - 153)`. `3 + sqrt 2` maps to 156, a square mod 263, so the images generate `PSL(2, 263)`, of order 9095592.
+  - The graph is not bipartite and has girth exactly 13, with 5460 thirteen-cycles through each vertex. This was checked by a breadth-first search over the whole group and, independently, on the generator's sparse6 output.
+- **(7,13) <= 9095592 by removing a Borel-invariant perfect matching (proved, with the exact girth found by search).**
+  - The generators have odd order 33, so the matching rule above doesn't apply.
+  - Instead, left multiplication by the Borel subgroup B of upper triangular matrices has 264 orbits, one for each point of the projective line.
+  - A perfect matching of the graph on these 264 points, with edges `x -- x s_j`, labels each point with a generator `j`. The edges `y -- y s_j` over each point, for its label j, form a perfect matching of the Cayley graph: the partner `y s_j` lies over the matched point, whose label is the inverse generator.
+  - Removing it leaves a 7-regular graph whose girth is at least 13, and a search from all 264 orbit representatives finds exactly 13.
+- **(8,13) <= 10713240 by splicing out a normal subgroup (proved, with the exact girth found by search; superseded by 9095592 and not submitted).**
   - Splice out `N = PSL(2, 9) x {1}` (360 vertices): delete each `n` in N and join `n s` to `n s^-1` for the four inverse pairs of generators.
   - Distinct elements of N are at least 8 apart: a path between them maps to a closed walk, with no interior backtracking, in the Cayley graph of `PGL(2, 31)` on the eight images, and that graph has girth 8.
   - Cycle lengths:
