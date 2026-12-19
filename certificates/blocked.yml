@@ -97,7 +97,7 @@
     far from formalized in Lean. Even Pál's cover, of area 2 - 2/√3, would
     need Vrečica's extension of sets of diameter 1 to sets of constant width.
 
-- constants: [cage-16-9, cage-17-9, cage-18-9, cage-19-9, cage-20-9]
+- constants: [cage-18-9, cage-20-9]
   bound: upper
   reason: too-slow
   checked: 2026-12-01

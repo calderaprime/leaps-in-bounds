@@ -30,6 +30,22 @@ Generators were mostly short Python programs plus a small C program, and aren't 
 - **(16,8) 8032:** Bamberg, Bishnoi and Royle's Theorem 4.1 with a Baer subplane of the plane P^perp of W(3,16), built from the paper as read: 353 points and 353 lines are deleted.
 - Gács-Héger 2008, Theorem 5.2, gives 2(k^3 - 2k) vertices for (k,8); the paper wasn't read, so those graphs for k = 7, 11, 13, 19 weren't built. The survey's n(7,8) <= 672 (Exoo's web page) is above Gács-Héger's 658.
 
+### Girth 9: class cycles on the split Cayley hexagon
+
+- **The base:** in Van Maldeghem's coordinates (De Kaey, Offer and Van Maldeghem, Innov. Incidence Geom. 4, 2006, restricted to GF(q)), the points opposite a point p and the lines opposite a line L through p form a q-regular induced subgraph of H(q) of girth 12 on `2q^5` vertices. The incidence equations are in the girth-9 certificates' notes.
+- **Classes:** each point `(a, l, a', l', x)` has lost the line `[a, l, a', l']`, shared with q - 1 others; these q points form a class, and lines form classes dually.
+- **Adding 2-regular structures:** add a 2-regular structure inside every class, with no cycle shorter than 9. Mapping each run of class edges to the 2-path through the deleted element shows that the only cycles of length at most 8 are 8-cycles alternating point-class edges, hexagon edges and line-class edges. Solving the incidence equations gives two families: A, `(d, e, -d, -e)` with equal a and equal k; and B, `(d, e, d, e)` with `e = alpha^2 d / 2`. Family B is empty in characteristic 2.
+- **Translations fail:** translation class cycles `x ~ x +- c` always close family A, so they have girth 8. Every structure invariant under a group regular on the points is of that kind, so the symmetry must be broken across classes.
+- **What works:**
+  - q = 13 and 17: point classes use `x ~ x +- 1`, and line classes use `y ~ y +- D(b)`, with D taking nonsquare values and properly colouring `b -> b + 1`.
+  - q = 11: shift tables found by a search that counts both families exactly.
+  - q = 16: point classes run through `a^-2 SIGMA + l/a^2 + a'/a` and line classes through TAU, for two Hamiltonian cycles SIGMA and TAU of GF(16)'s additive group, checked finitely. Keeping a != 0 and k != 0 gives (17,9) on `2 * 15 * 16^4` vertices, and also dropping a = 1 and k = 1 gives `(16,9) <= 1835008`, against Taghiyev's 1966080.
+- **Dead ends:**
+  - `(q+3, 9)` from class cycles plus point-line pairs through classmates fails: such a pair closes a cycle of length at most 8 with the class path.
+  - `(q+2, 9)` at q = 7 or 8 can't come from 2-regular class structures, since a class has at most 8 points.
+  - "Secondary" class cycles on the classes of further deleted elements would give degree `q + 2 + s` on `2q^4(q - s)` vertices, but simple rules give girth 7 at q = 16.
+- **Matchings at q = 8:** Taghiyev's (9,9) 65536 graph is B(8) plus a perfect matching. One such decomposition has a trivial stabilizer, and translation matchings `p5 -> p5 + c` give girth 4 or 6.
+
 ### Girth 10 and 11: excision and splicing
 
 - **(3,11) from the Tutte 12-cage:** delete an edge with the four other neighbours of its ends, and suppress the 8 vertices left with degree 2 (112 vertices). Deleting a subtree with t vertices leaves t + 2 vertices of degree 2, so t = 6 is the size that leaves 112. Of the four trees on 6 vertices with maximum degree 3, only this one works: no subtree that is a path, or a path of 5 vertices with one more leaf, keeps girth 11 (all 6-vertex subtrees were tried).
