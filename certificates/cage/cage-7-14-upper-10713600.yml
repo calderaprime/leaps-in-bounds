@@ -1,0 +1,21 @@
+constant: cage-7-14
+bound: upper
+value: 10713600
+kind: witness
+witness:
+  format: generator
+  file: cage-7-14-upper-10713600.py
+  output: sparse6
+  output_sha256: "9aba167f7ae7bffbf57cdb4039e0a5f8b2e216922941ad02043969df5e80c8b3"
+  automorphisms: true
+submitted_by: calderaprime
+date: 2026-12-19
+notes: >-
+  The bipartite (8, 14)-graph X of cage-8-14-upper-10713600 (the Cayley graph of PSL(2, 9) x PGL(2, 31) on eight
+  quaternions of norm 3 + sqrt2 from the octahedral order over Q(sqrt2), reduced modulo 3 * P31) with a perfect
+  matching removed: the edges x -- x s for one generator s and x on one side of the bipartition. Every vertex
+  loses one edge, so the graph is 7-regular, and a subgraph has girth at least that of X; the checker finds 14.
+  Improves the Lazebnik-Ustimenko-Woldar value 2 * 7^8 = 11529602. The generator prints the left
+  multiplications by three products of two generators, which preserve the sides and the matching and leave two
+  orbits. Found by Claude Opus 5.5, an AI agent; an independent breadth-first search in C confirms 7-regularity,
+  two orbits and girth 14.

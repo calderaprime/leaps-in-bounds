@@ -1,0 +1,26 @@
+constant: cage-8-14
+bound: upper
+value: 10713600
+kind: witness
+witness:
+  format: generator
+  file: cage-8-14-upper-10713600.py
+  output: sparse6
+  output_sha256: "6550652a9fb4d229373067fb3f88a3e3e4f783a52dcc88aa9b9eb76fce3a6e8b"
+  automorphisms: true
+submitted_by: calderaprime
+date: 2026-12-19
+notes: >-
+  Cayley graph from the octahedral quaternion order over Q(sqrt2), an LPS-type construction for degree 8. The
+  quaternion algebra (-1, -1) over Q(sqrt2) is ramified only at the infinite places, and its maximal order, the
+  Z[sqrt2]-span of the binary octahedral group (48 units), has class number one. The eight elements
+  sqrt2/2 +- (1 + sqrt2/2) i +- u (u = j, k) have norm 3 + sqrt2, a prime of norm 7, are closed under
+  conjugation and take the vertex of the 8-regular tree fixed by the units to its eight neighbours, so they
+  generate a group acting simply transitively on the tree. They are reduced modulo the composite ideal 3 * P31
+  of Z[sqrt2], P31 = (31, sqrt2 - 23): by the Chinese remainder theorem the images lie in PGL(2, 9) x PGL(2, 31),
+  and as 3 + sqrt2 is a square in F_9 and not mod P31 they generate PSL(2, 9) x PGL(2, 31), of order
+  360 * 29760 = 10713600. Bipartite, girth 14. Improves the Lazebnik-Ustimenko-Woldar bound of 76527504 by a
+  factor of 7.1. The generator prints the left multiplications by three generators, which leave one orbit; it
+  runs in about 1 minute. Found by Claude Opus 5.5, an AI agent (a helper subagent swept the 14,853 generating
+  sets of this kind up to conjugation over composite moduli); two independent breadth-first searches (one in C
+  on the generator's output) confirm 8-regularity, one orbit and girth 14.

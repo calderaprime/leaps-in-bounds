@@ -43,6 +43,58 @@ Generators were mostly short Python programs plus a small C program, and aren't 
 - **(7,12) 31556:** the 7-regular induced subgraph of the H(7) incidence graph from the 1-good structure of Bamberg, Bishnoi and Royle. Their (11,12) 314116 hasn't been built.
 - **Bilateral `(1, 0) + (0, 1)` excision in `H(q)`:** in any `r`-regular bipartite incidence system, the union of a point-closed `(s, 0)`-structure and a line-closed `(0, s)`-structure is unconditionally an `s`-good structure with exact line count `|L_1| + |L_2| - |L_1 cap L_2|`. Pair the conic-cone 4-space `S = {e = 0, f = a}` in `Q(6, q)` (`|L_1(S)| = q^4 + 3q^3 + q^2 + q + 1`) with the hyperbolic hyperplane `H_lambda : a + c + lambda f = 0` (`lambda = gamma(gamma - 1)` for `gamma` in `F_q \ {0, 1}` with `2*gamma != 1`, giving `Q^+(5, q)` of `q^3 + 2q^2 + 2q + 1` lines). Then `|L_1(S) cap L_{H_lambda}| = (q + 1)^2` and `n(q, 12) <= 2(q^5 - 3q^3 - q^2)` for every prime power `q >= 4`. A generator for `(7, 12) <= 31458` exists, and the formula improves `k in {7, 11, 13, 16, 19}`. In characteristic 3 (`q = 3^e`), applying the Plucker Tits polarity to `S' = {b = 0, d = a}` gives `|L_2(S')| = 3q^3 + 3q^2 + q + 1` and `|L_1(S) cap L_2(S')| = 3q^2 + 12q + 1`, proving `n(3^e, 12) <= 2(3^{5e} - 5 * 3^{3e} + 11 * 3^e)` (first strict improvement past `k = 20` is `n(27, 12) <= 28501578`). Over every lambda in GF(q) for q = 7, 11 and 13, the deletion leaves a q-regular graph, and its order is the formula's exactly when lambda = gamma(gamma - 1) as above (2 and 6 for q = 7; 1, 2, 6 and 9 for q = 11; 2, 4, 6, 7 and 12 for q = 13). lambda = -1/4, which is gamma = 1/2, gives 2q^2 more vertices: 31556, 314116 and 729404, Bamberg, Bishnoi and Royle's orders for (7,12), (11,12) and (13,12) (the graphs weren't compared). The other nonzero lambda give 4q^2 more, and lambda = 0, where every line of the hyperplane meets S, more still (32242, 316778 and 733798). For q = 16 the formula's order 2072064 comes from the seven lambda = gamma(gamma - 1) = gamma^2 + gamma, numbered 1 to 7 in the generator's GF(16), and there is no gamma = 1/2 in characteristic 2; the other nonzero lambda give 4q^2 more (2073088), and lambda = 0 gives 2080768. Pitfall: the `(7, 12)` generator uses lambda = 6 = -1, which is gamma(gamma - 1) only when gamma^2 - gamma + 1 has a root, as it does for q = 7 and 13 but not 11, where lambda = -1 gives 314358.
 
+### Quaternion graphs over Q(sqrt 2), girth 13 and 14
+
+The quaternion algebra `(-1, -1)` over `K = Q(sqrt 2)` is ramified only at the two infinite places.
+
+- **The order.** Its maximal order is the `Z[sqrt 2]`-span of the binary octahedral group: the 24 Hurwitz units together with the 24 elements `(+-u +- v)/sqrt 2` for distinct `u, v` in `{1, i, j, k}`, 48 units in all.
+- **Class number one (proved).**
+  - Eichler's mass formula gives the mass `2^{1-2} |zeta_K(-1)| = 1/24`, since `zeta_K(-1) = 1/12` by Siegel's formula `(1/60) * sum sigma_1((8 - b^2)/4) = 5/60`.
+  - The unit group modulo `Z[sqrt 2]^x` has order 24 (the octahedral group), so a single class already has the whole mass.
+  - Checked by computer as well: for every prime `pi` tried, of norm `N = 2, 7, 9, 17, 23, 25`, there are exactly `48 (N + 1)` elements of norm `pi`.
+- **The generating sets.**
+  - For `pi = 3 + sqrt 2`, of norm 7, the elements of norm `pi` fall into 8 classes `alpha U`, where U is the unit group.
+  - A generating set takes one element from each class, chosen so that the set is closed under conjugation up to sign.
+  - Such a set takes the vertex of the 8-regular tree fixed by the units to its 8 neighbours. So it generates a group acting simply transitively on the tree, as the Lubotzky–Phillips–Sarnak generators do over Q.
+  - Up to conjugation by the units there are 14853 such sets (331452 in all).
+- **Reduction.**
+  - Reducing the set modulo an ideal of `Z[sqrt 2]` prime to `pi` gives an 8-regular Cayley graph.
+  - Quaternions map to `M_2` of the residue field by `i -> ((0, 1), (-1, 0))`, `j -> ((x, y), (y, -x))` with `x^2 + y^2 = -1`, and `k = i j`.
+  - For a composite ideal, the Chinese remainder theorem makes the group a subgroup of a product of groups `PGL(2, F)`.
+
+**Results**
+
+- **Search.**
+  - All 14853 sets were tried against the single residue fields `F_17` and `F_23` (each with both primes over the rational prime), and against both primes over 31.
+  - The best 400 sets were then tried against every product of up to three coprime residue rings with group order at most 15 million.
+  - The rings were `F_2` (`sqrt 2`), `F_9` (3 is inert), `F_25` (5 is inert), the prime over 7 other than `pi`, the split primes 17, 23, 31, 41 and 47, and `O/4` and `O/9`.
+- **The record set.**
+  - The set that reaches girth 14 is the eight elements `sqrt2/2 + e1 (1 + sqrt2/2) i + e2 u`, with `e1, e2 = +-1` and `u` in `{j, k}`. Conjugation flips both signs.
+  - The set is invariant under conjugation by the units `(1 + i)/sqrt 2` and `j`, which generate a dihedral group of order 8.
+- **(8,14) <= 10713600.**
+  - Reduce modulo `3 * P31`, where `P31 = (31, sqrt 2 - 23)`, so that `Z[sqrt 2]/3 = F_9` and `Z[sqrt 2]/P31 = F_31`.
+  - `3 + sqrt 2` is a square in `F_9` and a non-square mod `P31`, where it is 26. So the images generate `PSL(2, 9) x PGL(2, 31)`, of order `360 * 29760 = 10713600`.
+  - The order was counted by search. It agrees with Goursat's lemma, since `PSL(2, 9)` and `PSL(2, 31)` are non-isomorphic simple groups.
+  - The graph is bipartite with girth exactly 14, by two independent breadth-first searches from the identity, which is enough for a Cayley graph.
+  - The only other hit is modulo `P7 * P41`, where `P7 = (7, sqrt 2 - 3)` is the prime over 7 that doesn't contain `pi`, and `P41 = (41, sqrt 2 - 24)`. It gives girth 14 on 11571840 vertices, the index-2 subgroup of `PGL(2, 7) x PGL(2, 41)`.
+  - No graph of girth 15 or more, and none of odd girth 13, was found below 15 million.
+- **(7,14) <= 10713600 by removing a perfect matching (proved).**
+  - In a bipartite Cayley graph with sides A and B, the edges `{y, y s}` for y in A and a fixed generator s form a perfect matching.
+  - Removing a perfect matching from a k-regular graph leaves a (k-1)-regular graph on the same vertices, and the girth can't go down, because it is a subgraph.
+  - In the (8,14) graph the girth stays exactly 14.
+  - Left multiplication by the even subgroup `PSL(2, 9) x PSL(2, 31)` preserves the sides and the matching, which leaves 2 orbits.
+- **(8,13) <= 10713240 by splicing out a normal subgroup (proved, with the exact girth found by search).**
+  - Splice out `N = PSL(2, 9) x {1}` (360 vertices): delete each `n` in N and join `n s` to `n s^-1` for the four inverse pairs of generators.
+  - Distinct elements of N are at least 8 apart: a path between them maps to a closed walk, with no interior backtracking, in the Cayley graph of `PGL(2, 31)` on the eight images, and that graph has girth 8.
+  - Cycle lengths:
+    - A cycle through new edges at two different deleted vertices has length at least `2 + 2 * 6 = 14`.
+    - A cycle through one new edge is a cycle of the (8,14) graph through a deleted vertex, shortened by 1, so it has length at least 13.
+    - A cycle through two new edges at one deleted vertex has length at least `2 + 2 * 12`.
+  - So the girth is at least 13. A breadth-first search from all 3767 orbit representatives finds exactly 13. The orbits are those of left multiplication by N together with the dihedral unit symmetries.
+- **Over Q, degree 8 does worse.**
+  - All 433 generating sets of norm 7 were tried in the class-number-one orders of discriminant 2, 3, 5 and 13. Over squarefree composite moduli with group order up to 15 million, they reach only girth 12.
+  - Over primes up to 320, girth 13 first appears in `PSL(2, 283)`, with `(1 +- 3i +- 3j +- 3k)/2` (11332452 vertices).
+
 ### Cayley graphs of PSL(2, p), girth 13 to 16
 
 In every group with abelian derived subgroup (including `AGL(1, R)` and every metacyclic group), `[x, y]` and `[x^{-1}, y]` commute, forcing the universal length-7 collision `x y x^{-1} y^{-1} x^{-1} y x = x^{-1} y x y^{-1} x y x^{-1}` and capping girth at `<= 14` whenever two distinct non-involutive generator pairs are present. Switching to `PSL(2, p)` and bipartite coset generators in `PGL(2, p) \ PSL(2, p)` gives `(7, 10) <= 24360` (`p = 29`), `(5, 13) <= 285852` (`p = 83`), `(5, 14) <= 388944` (`p = 73`), `(4, 15) <= 51888` (`p = 47`) and `(4, 16) <= 103776` (`p = 47`), with generators in the repository for `(7, 10)`, `(4, 15)` and `(4, 16)`. Edge-addition on `B_2(0)` in `W(3, 8)` and `W(3, 16)` cannot reach girth 7, because generalized quadrangles have diameter 4.
