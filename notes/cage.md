@@ -32,19 +32,25 @@ Generators were mostly short Python programs plus a small C program, and aren't 
 
 ### Girth 9: class cycles on the split Cayley hexagon
 
-- **The base:** in Van Maldeghem's coordinates (Van Maldeghem, Generalized Polygons, 1998, Section 3.5; the form used is from De Kaey, Offer and Van Maldeghem, Innov. Incidence Geom. 4, 2006, restricted to GF(q)), the points opposite a point p and the lines opposite a line L through p form a q-regular induced subgraph of H(q) of girth 12 on `2q^5` vertices. The incidence equations are in the girth-9 certificates' notes.
-- **Classes:** each point `(a, l, a', l', x)` has lost the line `[a, l, a', l']`, shared with q - 1 others; these q points form a class, and lines form classes dually.
-- **Adding 2-regular structures:** add a 2-regular structure inside every class, with no cycle shorter than 9. Mapping each run of class edges to the 2-path through the deleted element shows that the only cycles of length at most 8 are 8-cycles alternating point-class edges, hexagon edges and line-class edges. Solving the incidence equations from one point (the root elations fixing the flag are transitive on points; done by computer algebra, not written out here) gives two families: A, `(d, e, -d, -e)` with equal a and equal k; and B, `(d, e, d, e)` with `e = alpha^2 d / 2`. Family B is empty in characteristic 2.
-- **Translations fail:** translation class cycles `x ~ x +- c` always close family A, so they have girth 8 (at q = 11, all 88 of the 8-cycles through a point alternate class and hexagon edges). Every structure invariant under a group regular on the points is of that kind, so the symmetry must be broken across classes.
+- **The base:** take Van Maldeghem's coordinates (Generalized Polygons, 1998, Section 3.5, in the form of De Kaey, Offer and Van Maldeghem, Innov. Incidence Geom. 4, 2006).
+  - The points opposite a point p and the lines opposite a line L through p form a q-regular subgraph of H(q), of girth 12 on `2q^5` vertices. The girth-9 certificates' notes give the equations.
+  - Each point `(a, l, a', l', x)` has lost the line `[a, l, a', l']`, and the q points that shared it form a class. Lines form classes dually.
+- **Class cycles:** add a 2-regular structure inside every class.
+  - Replace each run of class edges by the 2-path through the deleted element. This shows that the only cycles of length at most 8 are 8-cycles alternating point-class, hexagon and line-class edges.
+  - These 8-cycles fall into two families, solved from one point by computer algebra. Family A is `(d, e, -d, -e)` with equal a and equal k. Family B is `(d, e, d, e)` with `e = alpha^2 d / 2`, and is empty in characteristic 2.
+  - Translations `x ~ x +- c` always close family A, so they give girth 8. So does any structure invariant under a group regular on the points.
 - **What works:**
-  - q = 13 and 17: point classes use `x ~ x +- 1`, and line classes use `y ~ y +- D(b)`, with D taking nonsquare values and properly colouring `b -> b + 1`.
-  - q = 11: shift tables found by a search that counts both families exactly.
-  - q = 16: point classes run through `a^-2 SIGMA + l/a^2 + a'/a` and line classes through TAU, for two Hamiltonian cycles SIGMA and TAU of GF(16)'s additive group, checked finitely. Keeping a != 0 and k != 0 gives (17,9) on `2 * 15 * 16^4` vertices, and also dropping a = 1 and k = 1 gives `(16,9) <= 1835008`, against Taghiyev's 1966080.
+  - q = 13 and 17: `x ~ x +- 1` on point classes and `y ~ y +- D(b)` on line classes, with D nonsquare and properly colouring `b -> b + 1`.
+  - q = 11: shift tables from an exact count of both families.
+  - q = 16: point classes run through `a^-2 SIGMA + l/a^2 + a'/a` and line classes through TAU, for Hamiltonian cycles SIGMA and TAU of GF(16)'s additive group.
+    - Keeping only a, k != 0 gives degree 17 on `2 * 15 * 16^4` vertices.
+    - Also dropping a = k = 1 gives degree 16 on `2 * 14 * 16^4` vertices.
 - **Dead ends:**
-  - `(q+3, 9)` from class cycles plus point-line pairs through classmates fails: such a pair closes a cycle of length at most 8 with the class path.
-  - `(q+2, 9)` at q = 7 or 8 can't come from 2-regular class structures, since a class has only q <= 8 points, too few for a cycle of length at least 9.
-  - "Secondary" class cycles on the classes of further deleted elements would give degree `q + 2 + s` on `2q^4(q - s)` vertices, but simple rules give girth 7 at q = 16.
-- **Matchings at q = 8:** Taghiyev's (9,9) 65536 graph is B(8) plus a perfect matching. One such decomposition has a trivial stabilizer, and translation matchings `p5 -> p5 + c` give girth 4 or 6.
+  - Point-line pairs through classmates close cycles of length at most 8.
+  - For q <= 8, a class is too small to hold a cycle of length 9.
+  - "Secondary" class cycles on further deleted elements, of degree `q + 2 + s` on `2q^4(q - s)` vertices, give girth 7 with simple rules at q = 16.
+  - Taghiyev's (9,9) matching on B(8) has a trivial stabilizer, and translation matchings give girth 4 or 6.
+  - No 2-factor of far pairs on B(q) is invariant under the unipotent group of order q^4, for q = 4, 5 and 7 (exhaustive search).
 
 ### Girth 10 and 11: excision and splicing
 
