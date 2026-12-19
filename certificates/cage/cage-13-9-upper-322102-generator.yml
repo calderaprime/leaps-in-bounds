@@ -21,7 +21,7 @@ notes: >-
   maximal run of class edges by the 2-path through the deleted element of its class; this gives a closed
   non-backtracking walk in the incidence graph of H(11), of girth 12, which forces an 8-cycle made of a point-class
   edge, a hexagon edge, a line-class edge and a hexagon edge, twice. The root elations of G_2(11) fixing the flag act
-  transitively on points, so it suffices to solve the incidence equations from one point: the 8-cycles form two
+  transitively on points, so it suffices to solve the incidence equations from one point (by computer algebra): the 8-cycles form two
   families, (point shift d, line shift e, -d, -e) through point classes with the same a and line classes with the same
   k whose b differ by d, and (d, e, d, e) with e = alpha^2 d / 2 between point classes whose a differ by alpha; the
   chosen shifts close neither. Found and proved by Claude Opus 5.5, an AI agent. After the sparse6 line the generator
