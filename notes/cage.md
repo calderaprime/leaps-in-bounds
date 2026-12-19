@@ -105,7 +105,6 @@ Random generating sets in `PSL(2, p)` mostly fail through short power relations 
   - In PSL(3, 7), 75% of `k = 5` trials failed by radius 4. Rank-1 groups keep small-order elements rarest.
   - What works for k = 5 is a voltage lift over SL(2, p) of the 2-vertex base with a loop at each vertex and 3 parallel edges. The voltages are one per loop, and the identity and two others on the edges. Search it from (0, I) and (1, I).
   - It passes like a Cayley graph of the same group, with twice the vertices. At g = 15 and p = 97, about one trial in 5 million passed.
-  - At p = 61 and radius 6, keyed by parity, it passed 1.8e-3 of trials, against 7e-5 for the 5-edge dipole.
 - **Metacyclic Frobenius groups `Z_q : Z_m`,** with m prime, have no elements of order below m. Words whose image in `Z_m` is zero commute, which caps the girth at 14.
   - **k = 6, D = 6:** m = 13 never passed radius 5. At order about 2.0e6, m = 101 passed 6e-4 of trials, against 1.5e-4 for SL(2, 127), and m = 211 and 401 passed none of 2e4.
   - **The (6, 14) double cover, m = 101:** sets at orders 816181 and 693769, and none of 3e7 at 632563.
@@ -125,7 +124,7 @@ Random generating sets in `PSL(2, p)` mostly fail through short power relations 
   - **k = 5:** girth 16 at p = 149, and none at 131, 139 or 151. `SL(2, 41) x Z_5` gives a Haar graph of girth 14.
   - **Even k** is impossible, because every subgroup of even order contains `-I`.
   - **k = 6,** with a stabilizer of order 3 (`|SL(2, q)|/3` vertices): girth 13 at q = 125, and girth 15 first at q = 281.
-  - **k = 7, girth 14:** none for `SL(2, p)` with p = 211 to 337, `SL(2, p) x Z_7` with p = 83 to 167, or `SL(2, p) x SL(2, 8)` with p = 29, 41 and 43. All 56 pairs in `SL(2, 343)` with a stabilizer of order 21 have girth 12.
+  - **k = 7, girth 14:** products help. 12 of the 216 pairs in `SL(2, 7) x PSL(2, 7) x SL(2, 7)` work, and 8 of the 1404 in `SL(2, 41) x (F_43 : C_7)`. None of about 150 other products below order 1.9e7 works, nor `SL(2, p)` (p = 211 to 337), `SL(2, p) x Z_7` (p = 83 to 167) or `SL(2, 343)` with a stabilizer of order 21 (girth 12). Factors rich in elements of order 2, 3 or 6 raise the 12-cycle count 2 to 3 times.
 
 ## Cyclic voltage lifts
 

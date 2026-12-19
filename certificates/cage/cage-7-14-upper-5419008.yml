@@ -1,0 +1,30 @@
+constant: cage-7-14
+bound: upper
+value: 5419008
+kind: witness
+witness:
+  format: generator
+  file: cage-7-14-upper-5419008.py
+  output: sparse6
+  output_sha256: "9c7bfbc5c64bb07863da8e6f557c64ab2b5d8f7bcd6de45f386910d471b9bea5"
+  automorphisms: true
+submitted_by: calderaprime
+date: 2026-12-19
+notes: >-
+  The coset graph Cos(G; A, B) of G = SL(2, 7) x PSL(2, 7) x SL(2, 7) (order 336 * 168 * 336 = 18966528) for the cyclic
+  subgroups of order 7 A = <(a1, a2, a3)> and B = <(b1, b2, b3)>, with a1 = [[0, 6], [1, 2]], a2 = [[2, 6], [1, 0]],
+  a3 = [[1, 1], [0, 1]], b1 = [[1, 2], [0, 1]], b2 = [[5, 5], [1, 4]], b3 = [[2, 1], [6, 0]] (matrices over F_7;
+  the middle factor is taken modulo +-1). The vertices are the left cosets gA and gB, and each g in G is an edge joining
+  gA to gB. A and B meet only in the identity, so the graph is 7-regular and bipartite on 2 |G| / 7 = 5419008 vertices.
+  G acts by left multiplication, regularly on the edges; the generator prints the left multiplications by (a1, a2, a3)
+  and (b1, b2, b3), which generate G (a closure computation in G gives all 18966528 elements, and a breadth-first search
+  over the output shows the graph is connected), so the checker searches from one vertex per orbit (2 roots). A cycle of
+  length 2s through the edge 1 is an alternating word a1 b1 ... as bs = 1 with every ai in A and bi in B other than the
+  identity, so the girth is at least 14 exactly when the 1 + 2 (6 + 6^2 + ... + 6^6) = 111961 alternating words of
+  length at most 6 are distinct elements of G. This was tested by two independent programs (a C search over GAP
+  multiplication tables and a Python script with explicit matrices mod 7), and a breadth-first search in C over the
+  sparse6 output (7-regularity, simplicity, connectedness, both permutations being automorphisms, 2 orbits, ball sizes
+  1, 7, 42, 252, 1512, 9072, 54432 and then 304164 < 7 * 6^6) finds girth exactly 14 from both roots. Found by a scan of
+  the coset graphs Cos(SL(2, p) x M1 x M2; A, B) over small groups Mi by Claude (Sonnet 5.5), an AI agent; of the 216
+  candidate pairs (A, B) for SL(2, 7) x PSL(2, 7) x SL(2, 7), 12 have girth 14 (a symmetry (a, b) -> (a^-1, b^-1) and
+  other equivalences pair them up). The generator takes about 15 s and 0.6 GB and prints about 160 MB.
