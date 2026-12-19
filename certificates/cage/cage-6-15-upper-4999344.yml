@@ -1,0 +1,29 @@
+constant: cage-6-15
+bound: upper
+value: 4999344
+kind: witness
+witness:
+  format: generator
+  file: cage-6-15-upper-4999344.py
+  output: sparse6
+  output_sha256: "fd12c337eceb7d545846c1000f960bc642100b4d84c7eb36d80143e820f40c6e"
+  automorphisms: true
+submitted_by: calderaprime
+date: 2026-12-19
+notes: >-
+  The (6, 16)-graph X = X^{5,217} of cage-6-16-upper-4999680 (the Lubotzky-Phillips-Sarnak graph with the composite
+  modulus 217 = 7 * 31: the Cayley graph of G = PGL(2, 7) x PSL(2, 31) with the six quaternions 1 +- 2i, 1 +- 2j,
+  1 +- 2k of norm 5 as generators; bipartite, girth 16) with the 336 vertices of the normal subgroup
+  H = PGL(2, 7) x {1} spliced out: each h in H is deleted and its neighbours h s and h s^-1 are joined, for
+  s = 1 + 2i, 1 + 2j, 1 + 2k (Hashimoto's splice, Zenodo 24858352, Theorem 4.1(a), applied at every vertex of H at
+  once). Every other vertex keeps degree 6. Girth exactly 15: a cycle using one new edge is a cycle of X through a
+  deleted vertex, shortened by 1, so has length at least 15, with equality for a 16-cycle of X through h s^-1, h,
+  h s; a cycle using new edges at two different deleted vertices h, h' has length at least 2 + 2(d(h, h') - 2),
+  which is at least 16 because d(h, h') >= 9 (H is the kernel of the projection onto PSL(2, 31), so a path from h
+  to h' maps to a closed walk in X^{5,31} = Cay(PSL(2, 31)), whose girth is 9); and a cycle using two new edges at
+  the same vertex has length at least 2 + 2 * 14. This improves the Lazebnik-Ustimenko-Woldar bound of 69177612
+  by a factor of 13.8, and is 336 vertices below the (6, 16) value. The generator also prints automorphisms: left
+  multiplication by (1 + 2i, 1), (1 + 2j, 1), (1 + 2k, 1), which generate H, and conjugation by the unit
+  quaternions 1 + i and 1 + i + j + k, which generate the rotation group S4 of the cube that permutes the six
+  generators and normalizes H; they leave 640 orbits. Found by Claude Opus 5.5, an AI agent; an independent
+  breadth-first search in C from the 640 orbit representatives confirms 6-regularity and girth 15.
