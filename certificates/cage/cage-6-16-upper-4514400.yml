@@ -1,0 +1,27 @@
+constant: cage-6-16
+bound: upper
+value: 4514400
+kind: witness
+witness:
+  format: generator
+  file: cage-6-16-upper-4514400.py
+  output: sparse6
+  output_sha256: "dbbcc55263b063511e4b9636d412a0301e493b667c5c4fc2d4134366b773bae2"
+  automorphisms: true
+submitted_by: calderaprime
+date: 2026-12-19
+notes: >-
+  Cayley graph of the six icosahedral involutions phi j +- k, phi i +- j, i +- phi k (icosians of norm 2 + phi,
+  phi = (1 + sqrt 5)/2) reduced modulo the composite ideal P11 * P19 of Z[phi], P11 = (11, phi - 4),
+  P19 = (19, phi - 15). The icosians are the maximal order of the Hamilton quaternions over Q(sqrt 5) (class number
+  one, 120 units); these six take the vertex of the 6-regular tree fixed by the units to its six neighbours, so
+  they generate a group acting simply transitively on it, as the Lubotzky-Phillips-Sarnak generators do over Q.
+  With a composite modulus the group is, by the Chinese remainder theorem, inside PGL(2, 11) x PGL(2, 19); 2 + phi
+  is a non-square mod P11 and a square mod P19, and the images generate PGL(2, 11) x PSL(2, 19), of order
+  1320 * 3420 = 4514400 (PSL(2, 11) and PSL(2, 19) are non-isomorphic simple groups, so by Goursat's lemma the
+  subdirect product is everything). Bipartite, girth 16; the other pairing of the primes over 11 and 19 gives
+  girth 14. Improves the Lazebnik-Ustimenko-Woldar bound of 69177612. The generator prints the left
+  multiplications by the six generators, so the checker searches from one vertex; it runs in about 10 s. Found
+  by Claude Opus 5.5, an AI agent, in a sweep of all 7238 icosian generating sets of this kind (up to
+  conjugation) over products of two residue fields; an independent breadth-first search in C confirms
+  6-regularity, one orbit and girth 16.
