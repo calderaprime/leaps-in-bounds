@@ -1,0 +1,26 @@
+constant: cage-6-13
+bound: upper
+value: 474540
+kind: witness
+witness:
+  format: generator
+  file: cage-6-13-upper-474540.py
+  output: sparse6
+  output_sha256: "75f121a571059543ed5aca795b9b6947af5f09fc95990345f706d75c49ff38bf"
+  automorphisms: true
+submitted_by: calderaprime
+date: 2026-12-19
+notes: >-
+  The (6, 14)-graph X of cage-6-14-upper-475200 (the Cayley graph of the six icosahedral involutions
+  phi j +- k, phi i +- j, i +- phi k modulo the composite ideal 3 * P11 of Z[phi], P11 = (11, phi - 4): the
+  index-2 subgroup G of PGL(2, 9) x PGL(2, 11), order 475200, bipartite, girth 14) with the 660 vertices of the
+  normal subgroup H = {1} x PSL(2, 11) spliced out: each h in H is deleted and its neighbours are joined in pairs,
+  h s to h s' for {s, s'} = {phi j - k, phi j + k}, {phi i - j, phi i + j}, {i - phi k, i + phi k} (Hashimoto's
+  splice, Zenodo 24858352, Theorem 4.1(a), at every vertex of H at once). Girth exactly 13: H is the kernel of the
+  projection onto PGL(2, 9), whose Cayley graph on the six images has girth 8, so distinct vertices of H are at
+  distance at least 8; a cycle through new edges at two of them has length at least 2 + 2 * 6 = 14, a cycle
+  through one new edge comes from a cycle of X through a deleted vertex, shortened by 1, so has length at least
+  13, and two new edges at one vertex give at least 2 + 2 * 12. The generator prints automorphisms: left
+  multiplication by three elements of H and conjugation by the units i and (1 - i - j - k)/2, which permute the
+  generators and the pairs; they leave 69 orbits. Found by Claude Opus 5.5, an AI agent; an independent
+  breadth-first search in C from the 69 orbit representatives confirms 6-regularity and girth 13.
