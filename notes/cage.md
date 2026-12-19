@@ -44,6 +44,10 @@ Generators were mostly short Python programs plus a small C program, and aren't 
 - **Bipartite double covers for even girth:**
   - The tensor product with K_2 of a k-regular graph has girth equal to the least of the graph's even cycle lengths and twice its odd ones. So a graph of odd girth g with a (g + 1)-cycle gives `n(k, g + 1) <= 2 n(k, g)`.
   - This gives `(7, 10)` from the `(7, 9)` graph on 9324 vertices. From the girth-9 graphs of `taghiyev-2026-11-10-girth-9` (`2 q^5` vertices, on Zenodo, over the size limit), it would give `(11, 10) <= 236196`, `(13, 10) <= 644204` and `(15, 10) <= 1485172`.
+  - The covers for `(13, 10) <= 644204` and `(15, 10) <= 1485172` are generators built from explicit girth-9 graphs of the same orders. The base is the part of H(q) opposite a flag, for q = 11 and 13, with a q-cycle added on each point class and on each line class. Its shifts avoid the two families of 8-cycles, which is what proves girth 9.
+    - Each base has a 10-cycle, so each cover has girth exactly 10.
+    - The cover generator prints the base's 4 root elations of G_2(q), applied to both layers, and the layer swap `v <-> v + N`. This gives 32 and 38 vertex orbits, and the checker passes the covers in 13 s and 47 s.
+    - Without automorphisms, the 236196-vertex `(11, 10)` cover took 649 s to check.
 - **Adding a perfect matching to the part of H(q) opposite a flag** (q-regular, bipartite, `2 q^5` vertices, `q^5` points and lines), aiming at `(q + 1, 10) <= 2 q^5`, didn't work:
   - In it, each point has a few lines at distance 9 (48 for q = 4, 40 for q = 5), and random perfect matchings among those pairs close cycles of length 4 to 8 through two matching edges (q = 4).
   - In D(5, q) (girth 10 with the equations l11 - p11 = l1 p1, l12 - p12 = l11 p1, l21 - p21 = l1 p11, l22 - p22 = l1 p12), the matchings p -> [A p + c] with A diagonal reached girth 8 at best in 2000 trials (q = 5).

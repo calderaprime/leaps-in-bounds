@@ -1,0 +1,32 @@
+constant: cage-13-10
+bound: upper
+value: 644204
+kind: witness
+witness:
+  format: generator
+  file: cage-13-10-upper-644204.py
+  output: sparse6
+  output_sha256: "40ade46f6a327212c7173d8d24d86a8745c458bb2de4118f378e8b342946c970"
+  automorphisms: true
+submitted_by: calderaprime
+date: 2026-12-19
+notes: >-
+  The bipartite double cover (the tensor product with K_2) of a 13-regular graph of girth 9 on 2 * 11^5 = 322102
+  vertices, so a 13-regular graph on 644204 vertices. Base graph: the incidence graph of the split Cayley hexagon
+  H(11) on the points opposite a point p and the lines opposite a line L through p, in Van Maldeghem's coordinates
+  (points (a, l, a', l', x), lines [k, b, k', b', y] over GF(11), incident iff x = ka + b, a' = ka^2 + b' + 2ab,
+  l = -ka^3 + y - 3a^2 b - 3ab', l' = k^2 a^3 + k' + 3ab^2 + 3ka^2 b - 3a'x - kl): 11-regular, girth 12. Each point
+  lost the line [a, l, a', l'] of H(11), shared by 11 points (a class); each line lost the point (k, b, k', b'),
+  shared by 11 lines. Added: the 11-cycles x ~ x +- C(a) on the point class (a, l, a', l') and y ~ y +- D(b) on the
+  line class (k, b, k', b'), with C = (10, 10, 5, 1, 10, 9, 6, 6, 5, 9, 5) and D = (1, 7, 2, 5, 10, 4, 2, 8, 4, 9, 3)
+  for a, b = 0..10. This base has girth 9 (it is the graph of the cage-13-9 generator with the same construction,
+  which has the same order as Taghiyev's graph, Zenodo 24114698; the proof replaces each run of class edges in a
+  short cycle by the 2-path through the deleted element of its class, giving a closed non-backtracking walk in the
+  incidence graph of H(11), and solves the resulting 8-cycle equations, which the chosen shifts avoid). Cover: base
+  vertex v becomes v and v + 322102, and each base edge uv becomes u (v + 322102) and (u + 322102) v. The cover is
+  bipartite and covers a graph of girth 9, so every cycle in it has even length at least 9, hence at least 10; the
+  base has a 10-cycle (found by breadth-first search), and an even cycle lifts to a cycle of the same length, so
+  the girth is exactly 10. This gives n(13, 10) <= 2 * 322102. The
+  generator prints 5 automorphisms after the sparse6 line: the 4 root elations of G_2(11) fixing the flag, acting
+  on both layers, and the layer swap v <-> v + 322102, giving 32 vertex orbits. The base was found and proved by
+  Claude Opus 5.5, an AI agent; the cover was built and checked by Claude Opus 5.5, an AI agent, for calderaprime.
