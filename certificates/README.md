@@ -403,6 +403,17 @@ Witnesses can certify lower bounds only. A witness for `R_k(3) >= n` is a colori
 - `format: edge-coloring`: a string of `(n - 1)(n - 2) / 2` colors, those of the edges `(0, 1), (0, 2), …, (0, n - 2), (1, 2), …, (n - 3, n - 2)` in that order, with no monochromatic triangle.
 - `format: coloring`: a string of `n - 2` colors, those of the differences `1, …, n - 2`, where the edge between `u` and `v` gets the color of `|u - v|`. A triangle `a < b < d` is monochromatic when `b - a`, `d - b` and their sum `d - a` have the same color, so this is a Schur coloring of `1, …, n - 2`, and a witness for `S(k) >= n - 2` is also one for `R_k(3) >= n`.
 
+### Three-color Ramsey numbers: `three-color-ramsey-{r}-{s}-{t}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/ThreeColorRamsey.lean`](../formal/LeapsInBounds/Statements/ThreeColorRamsey.lean), where an edge coloring of `K_n` is a function `c : Fin n → Fin n → Fin 3`, with `c a b` the color of the edge between `a < b`:
+
+- `LowerBound r s t n` means `R(r,s,t) >= n`: some coloring of the edges of `K_{n - 1}` with colors `0`, `1` and `2` has no `K_r` in color `0`, no `K_s` in color `1` and no `K_t` in color `2`.
+- `UpperBound r s t n` means `R(r,s,t) <= n`: every such coloring of the edges of `K_n` has one of them.
+
+Constants are listed with `r <= s <= t`, so a witness gives color `0` to the edges avoiding the smallest clique and color `2` to those avoiding the largest.
+
+Witnesses can certify lower bounds only. A witness for `R(r,s,t) >= n` uses `format: edge-coloring`: a string of `(n - 1)(n - 2) / 2` colors from `0` to `2`, those of the edges `(0, 1), (0, 2), …, (0, n - 2), (1, 2), …, (n - 3, n - 2)` of `K_{n - 1}` in that order, with no `K_r` in color `0`, no `K_s` in color `1` and no `K_t` in color `2`. The checker searches each color class for cliques as for [Ramsey numbers](#ramsey-numbers-ramsey-r-s), which is fastest when the coloring is circulant: when the edge between `u` and `v` has a color that depends only on `|u - v| mod (n - 1)`.
+
 ### Optimal Golomb rulers: `golomb-ruler-{n}`
 
 Formal statements are in [`formal/LeapsInBounds/Statements/Golomb.lean`](../formal/LeapsInBounds/Statements/Golomb.lean):
