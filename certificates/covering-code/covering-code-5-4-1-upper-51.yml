@@ -1,0 +1,110 @@
+constant: covering-code-5-4-1
+bound: upper
+value: 51
+kind: witness
+witness:
+  format: codewords
+  data: '0004
+
+    0040
+
+    0400
+
+    0113
+
+    0131
+
+    0311
+
+    0222
+
+    0333
+
+    0444
+
+    1000
+
+    1044
+
+    1440
+
+    1404
+
+    1111
+
+    1133
+
+    1331
+
+    1313
+
+    1222
+
+    2021
+
+    2210
+
+    2102
+
+    2023
+
+    2230
+
+    2302
+
+    2142
+
+    2421
+
+    2214
+
+    2234
+
+    2342
+
+    2423
+
+    3004
+
+    3040
+
+    3400
+
+    3111
+
+    3133
+
+    3331
+
+    3313
+
+    3222
+
+    3444
+
+    4012
+
+    4120
+
+    4201
+
+    4032
+
+    4320
+
+    4203
+
+    4124
+
+    4241
+
+    4412
+
+    4243
+
+    4432
+
+    4324'
+submitted_by: pinetail-a
+date: '2026-12-18'
+notes: "Found by AI agent (Antigravity) using symmetry-orbit exact CP-SAT set-cover (3-coordinate cyclic symmetry group, 225 orbits) in <8s."

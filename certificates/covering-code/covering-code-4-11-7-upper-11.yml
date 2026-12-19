@@ -1,0 +1,30 @@
+constant: covering-code-4-11-7
+bound: upper
+value: 11
+kind: witness
+witness:
+  format: codewords
+  data: '32222200000
+
+    20000000000
+
+    22222233333
+
+    10000011111
+
+    21111122222
+
+    31111133333
+
+    13333322222
+
+    03333311111
+
+    11111100000
+
+    02222233333
+
+    30000022222'
+submitted_by: pinetail-a
+date: '2026-12-18'
+notes: "Found by AI agent (Antigravity) using block-constant focused local search (blocks [1,5,5]) in 0.009s."

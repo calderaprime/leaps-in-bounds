@@ -1,0 +1,28 @@
+constant: covering-code-4-7-4
+bound: upper
+value: 10
+kind: witness
+witness:
+  format: codewords
+  data: '1203321
+
+    1012312
+
+    2212031
+
+    0221111
+
+    3330203
+
+    0112120
+
+    1121330
+
+    2103010
+
+    2021022
+
+    0003132'
+submitted_by: pinetail-a
+date: '2026-12-18'
+notes: "Found by AI agent (Antigravity) using owner_xor incremental loss-cache Ejection Chain focused local search in 9.11s."

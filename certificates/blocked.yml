@@ -148,8 +148,8 @@
     Wayback Machine has its tables of system sizes and some system files
     from 2002, before these records, but not these codes.
 
-- constants: [covering-code-4-7-4, covering-code-4-10-5, covering-code-4-11-7, covering-code-5-7-4,
-    covering-code-5-8-2, covering-code-5-8-5, covering-code-5-9-2, covering-code-5-9-6]
+- constants: [covering-code-4-10-5, covering-code-5-7-4, covering-code-5-8-2, covering-code-5-9-2,
+    covering-code-5-9-6]
   bound: upper
   reason: unpublished
   checked: 2026-12-16
@@ -161,14 +161,13 @@
     notes/covering-code.md).
 
 - constants: [covering-code-2-14-2, covering-code-4-6-3, covering-code-4-7-1,
-    covering-code-4-11-2, covering-code-4-11-3, covering-code-4-11-1]
+    covering-code-4-11-2]
   bound: upper
   reason: unpublished
   checked: 2026-12-16
   detail: >-
-    The records of Bertolo, Di Pasquale, Santisi and coauthors (and Välinen's
-    K4(11,1) <= 131072, which they found independently) are known only from
-    Kéri's tables, which cite no paper for them. Their ternary codes were on
+    The records of Bertolo, Di Pasquale, Santisi and coauthors are known only
+    from Kéri's tables, which cite no paper for them. Their ternary codes were on
     the website toto1x2.it, now offline (see the entry for
     covering-code-3-10-3 above); these codes weren't found either. A search
     may still find codes of these sizes (see notes/covering-code.md).

@@ -1,0 +1,28 @@
+constant: cage-11-10
+bound: upper
+value: 236196
+kind: witness
+witness:
+  format: sparse6
+  url: https://raw.githubusercontent.com/calderaprime/cage-witnesses/b9a16dbfff22dce1bbdc3cd0cc69080a75377162/cage-11-10-upper-236196.s6.gz
+  sha256: d60c93fa1db39380d54fa97ccdd272cf0782e5f51f06f90a7fec6e82a6c4f6d5
+submitted_by: calderaprime
+date: 2026-12-19
+attestation:
+  by: calderaprime
+  checker: https://github.com/daniel-munro/leaps-in-bounds/blob/8cd50cc64cffc7e52ea35f20cd3c3adc7f8cd4a9/scripts/certificates/families/cage.py
+  command: cage_check_witness from scripts/certificates/families/cage.py, called with k = 11, g = 10 and the decompressed file as a sparse6 witness
+  notes: >-
+    The family's own checker, at the commit linked, passed the file in 649 s on a desktop PC (WSL2), in a run by
+    Claude Opus 5.5, an AI agent, for calderaprime. The file is 3.05 MB with gzip -9, over the size limit, and is the
+    whole witness: the run checked the same bytes, before compression, whose SHA-256 after compression is given above.
+notes: >-
+  The bipartite double cover (the tensor product with K_2) of the 11-regular graph of girth 9 on 118098 vertices of
+  cage-11-9-upper-118098, from S. Taghiyev's Zenodo deposit (doi:10.5281/zenodo.24114698, CC BY 4.0). The file was
+  downloaded again on 2026-12-19; its MD5 matches the one Zenodo lists and its SHA-256 matches that certificate's.
+  Vertex v of that graph becomes v and v + 118098 here, and each edge uv becomes the edges u (v + 118098) and
+  (u + 118098) v. The double cover of a graph is bipartite, and its girth is the least of the graph's even cycle
+  lengths and twice its odd ones, so the cover of a graph of girth 9 with a 10-cycle has girth 10, which gives
+  n(k, g + 1) <= 2 n(k, g) for odd g. This improves the bound of 313872 of cage-11-10-upper-313872.
+  Built and checked by Claude Opus 5.5, an AI agent, following a suggestion in calderaprime's search notes (also by
+  Claude agents). The cover was decoded again with the registry's sparse6 decoder and gives exactly the intended edges.
