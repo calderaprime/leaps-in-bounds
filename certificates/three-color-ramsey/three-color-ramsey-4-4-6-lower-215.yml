@@ -1,0 +1,22 @@
+constant: three-color-ramsey-4-4-6
+bound: lower
+value: 215
+kind: witness
+witness:
+  format: edge-coloring
+  file: three-color-ramsey-4-4-6-lower-215.txt
+submitted_by:
+  github: sc0ttbr0wn
+  name: Scott Brown
+  affiliation: Presencis
+date: 2026-12-19
+notes: >
+  Explicit 3-coloring of K_214 with no K_4 in color 0, no K_4 in color 1,
+  and no K_6 in color 2, proving R(4, 4, 6) >= 215 (+11 over the checked
+  203-vertex record and +10 over the 204-vertex submission on
+  ramseygraphs.org/mcell/4-4-6 as of 2026-12-18). Found by AI-assisted
+  search starting from an unfrozen Gaussian integer circulant Z[i]/(14 + 5i)
+  on K_221 (i = 47 mod 221), followed by greedy maximum-clique vertex
+  pruning to 214 vertices and Metropolis simulated annealing edge repair.
+  Archival mirror (with graph6 witness and standalone K_205 Lean proof):
+  https://github.com/Presencis-com/ramsey-4-4-6-proof

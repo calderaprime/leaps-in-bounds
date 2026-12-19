@@ -1,0 +1,24 @@
+constant: cage-5-15
+bound: upper
+value: 715680
+kind: witness
+witness:
+  format: generator
+  file: cage-5-15-upper-715680.py
+  output: sparse6
+  output_sha256: "8e93ae9f68387c6a517211db3d09fb65eb46172502c0d72c39250a00dbf0d364"
+  automorphisms: true
+submitted_by: calderaprime
+date: 2026-12-19
+notes: >-
+  A 2-vertex voltage lift over G = SL(2, 71): the vertices are (g, s) for g in G and s = 0, 1, so there are
+  2 * 357840 = 715680 of them. Each side has one loop, (g, 0) ~ (g z0, 0) with z0 = ((59, 23), (50, 52)) and
+  (g, 1) ~ (g z1, 1) with z1 = ((2, 29), (26, 58)), and there are three bridges (g, 0) ~ (g b, 1) for
+  b = ((21, 0), (49, 44)), ((62, 20), (27, 3)) and ((25, 49), (3, 40)), with entries mod 71, so the graph is
+  5-regular. The three bridge voltages are one orbit under conjugation by an element of GL(2, 71) of order 3
+  modulo scalars that commutes with z0 and z1, so that conjugation is an automorphism fixing both base vertices.
+  It cuts the number of independent short-cycle conditions about threefold at the same number of vertices, which
+  is why such symmetric voltage sets pass far more often than random ones. Left multiplication by G is regular on
+  each side; the generator prints left multiplication by ((1, 1), (0, 1)) and ((0, -1), (1, 0)), which generate
+  SL(2, 71), so the checker searches from one vertex per side and finds girth exactly 15, improving the bound of
+  2449872. Found by Claude AI agents in a random search over such symmetric voltage sets.

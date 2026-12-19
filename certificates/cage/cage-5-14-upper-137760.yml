@@ -1,0 +1,26 @@
+constant: cage-5-14
+bound: upper
+value: 137760
+kind: witness
+witness:
+  format: generator
+  file: cage-5-14-upper-137760.py
+  output: sparse6
+  output_sha256: "2220348d25306f95b75e6685823cf5ca7066ed143c15965dedfd4331defefbf5"
+  automorphisms: true
+submitted_by: calderaprime
+date: 2026-12-19
+notes: >-
+  The coset graph Cos(G; A, B) of G = SL(2, 41) x Z_5 for the cyclic subgroups A = <(a, 1)> and B = <(b, 2)> of
+  order 5, with a = [[0, 40], [1, 6]] and b = [[23, 3], [6, 24]] of order 5 in SL(2, 41): the vertices are the left
+  cosets gA and gB, and each g in G is an edge joining gA to gB. It is bipartite and 5-regular on
+  2 |G| / 5 = 2 |SL(2, 41)| = 137760 vertices. Each coset of A or B has exactly one element with Z_5-part 0, so
+  each side is a copy of SL(2, 41), and h on the A side is joined to h a^z b^(-3z) on the B side for z in Z_5
+  (a Haar graph of SL(2, 41) with connection set {a^z b^(-3z)}). Left multiplication by SL(2, 41) is a group of
+  automorphisms, regular on each side; the generator prints left multiplication by a and by b. A cycle of length 2s
+  is an alternating word a1 b1 ... as bs = 1 in G with letters in A and B other than the identity, so the girth is
+  at least 14 exactly when the alternating words of length at most 6 are distinct; the checker finds girth exactly
+  14. Up to conjugacy the pair depends only on x = tr(ab) (here 18) and the exponent j in B = <(b, j)> (here 2);
+  all such pairs were tested for p = 29, 31 and 41, and only p = 41 (x = 18, j = 2 or 3) gives girth 14. Found by
+  Claude (Fable 5.2), an AI agent, with that exhaustive scan; the graph was then built and checked with the
+  registry's cage checker.

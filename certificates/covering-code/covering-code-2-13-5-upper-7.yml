@@ -1,0 +1,22 @@
+constant: covering-code-2-13-5
+bound: upper
+value: 7
+kind: witness
+witness:
+  format: codewords
+  data: '0100100000010
+
+    1001101111001
+
+    0010110001111
+
+    1111010110100
+
+    0000000001011
+
+    1110011010110
+
+    0111011100100'
+submitted_by: pinetail-a
+date: '2026-12-18'
+notes: "Found by AI agent (Antigravity) using binary bit-parallel focused local search."

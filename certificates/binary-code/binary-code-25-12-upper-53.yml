@@ -1,0 +1,29 @@
+constant: binary-code-25-12
+bound: upper
+value: 53
+kind: lean
+lean:
+  url: https://github.com/moro-no-kimi/leaps-in-bounds/blob/b373845e66fa5ff27cc6cd0f2a154729e1adb172/formal/LeapsInBounds/Proofs/A25/Upper53.lean
+  theorem: A25.upper53
+attestation:
+  by: moro-no-kimi
+  checker: https://github.com/daniel-munro/leaps-in-bounds/blob/2c31a220eb37ba71a8dc1e6a85135c487e6c778a/scripts/check_lean.lean
+  command: sh a25-replay/replay.sh
+  notes: >-
+    Run from the root of the proof commit with elan installed. The script
+    builds all 398 modules in a fresh directory and runs the upstream checker
+    on the exact statement and 25 negative controls. It also audits the axioms
+    of 1,514 declarations. The replay log excerpt is at
+    https://github.com/moro-no-kimi/leaps-in-bounds/blob/268e83e1714711756f07e2bfd49faf07be8f18fe/a25-replay/replay-log.txt
+submitted_by: moro-no-kimi
+date: 2026-12-19
+notes: >-
+  A25.upper53 has exactly the type LeapsInBounds.BinaryCode.UpperBound 25 12 53.
+  The proof takes 54 words from any counterexample and replaces one coordinate
+  by parity. Counting distance-18 neighbors and using orthogonality after
+  puncturing a column reduce the possible numbers of ordered distance-18
+  pairs to 238, 240, 242, 244, 246 and 248. Incidence bounds eliminate the
+  first five. At 248, the remaining configurations lead to contradictions
+  according to whether a distance-22 pair exists. The reduction discharges
+  the parity condition and requires no linearity assumption.
+  OpenAI Codex assisted with the checks and submission.

@@ -1,0 +1,19 @@
+constant: minimum-overlap
+bound: upper
+value: '\frac{25829315208691758628413074326213}{67819307112210272980073621487616}'
+kind: witness
+witness:
+  format: steps
+  file: minimum-overlap-upper-25829315208691758628413074326213over67819307112210272980073621487616.txt.xz
+submitted_by:
+  github: sc0ttbr0wn
+  name: Scott Brown
+  affiliation: Presencis
+date: 2026-12-19
+notes: >-
+  A step function on 13,696 equal steps of [0, 2] with exact rational heights over 2^48
+  (integral 1), found via AI-assisted augmented-Lagrangian L-BFGS-B optimization of a
+  high-beta smooth-max FFT objective initialized by 2x refinement of the 6,848-step
+  certificate (himin397, 0.38085489676521107). Its exact maximum overlap over all shifts
+  is 25829315208691758628413074326213 / 67819307112210272980073621487616
+  (~0.38085489676200797, strictly improving by 3.203e-12).

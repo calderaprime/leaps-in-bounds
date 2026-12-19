@@ -1,0 +1,30 @@
+constant: cage-16-9
+bound: upper
+value: 1835008
+kind: witness
+witness:
+  format: generator
+  file: cage-16-9-upper-1835008.py
+  output: sparse6
+  output_sha256: "7d6ab7641a890ac608973bfea57c304afd0d69a255ce563f3af7ffff3cf9df03"
+  automorphisms: true
+submitted_by: calderaprime
+date: 2026-12-19
+notes: >-
+  A 16-regular graph of girth 9 on 2 * 14 * 16^4 = 1835008 vertices, improving 1966080 (Taghiyev's 17-regular graph
+  minus a perfect matching). Base: the incidence graph of the split Cayley hexagon H(16) on the points opposite a point
+  p and the lines opposite a line L through p, in Van Maldeghem's coordinates (points (a, l, a', l', x), lines
+  [k, b, k', b', y] over GF(16), incident iff x = ka + b, a' = ka^2 + b' + 2ab, l = -ka^3 + y - 3a^2 b - 3ab',
+  l' = k^2 a^3 + k' + 3ab^2 + 3ka^2 b - 3a'x - kl), keeping the points with a not in {0, 1} and the lines with k not in
+  {0, 1}: a 14-regular induced subgraph of girth 12. Each kept point lost the line [a, l, a', l'] of H(16), shared by
+  16 kept points (a class); each kept line lost the point (k, b, k', b'), shared by 16 kept lines. Added: a 16-cycle on
+  every class, x running through a^-2 * SIGMA + l/a^2 + a'/a on the point class [a, l, a', l'] and y through TAU on every
+  line class, SIGMA and TAU two Hamiltonian cycles of the additive group of GF(16) given in the generator. Girth 9: in a
+  cycle of length at most 8, replace each maximal run of class edges by the 2-path through the deleted element of its
+  class; this gives a closed non-backtracking walk in the incidence graph of H(16), of girth 12, which forces an 8-cycle
+  made of a point-class edge, a hexagon edge, a line-class edge and a hexagon edge, twice. Solving the incidence
+  equations, such an 8-cycle needs SIGMA to have edges {u, u + d} and {u + e, u + e + d} and TAU edges {v, v + e} and
+  {v + d, v + d + e} for some nonzero d, e; the chosen pair has no such d, e (a finite check). Found and proved by
+  Claude Opus 5.5, an AI agent, with a short computer search for SIGMA and TAU. After the sparse6 line the generator
+  prints 12 automorphisms (root elations of G_2(16) fixing the flag, acting as translations of the class coordinates),
+  giving 448 orbits. The family's checker passes the output in 49 s (2.2 GB) in WSL on a desktop.

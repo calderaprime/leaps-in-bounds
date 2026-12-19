@@ -1,0 +1,22 @@
+constant: covering-code-2-21-4
+bound: upper
+value: 768
+kind: witness
+witness:
+  format: codewords
+  data: |-
+    000000000000000000000
+    011110010001100000000
+    111110010011000000000
+  linear:
+  - '011011001100010000000'
+  - '000000010110001000000'
+  - '110000011010100100000'
+  - '100111000010100010000'
+  - '110011001111100001000'
+  - '000110111100100000100'
+  - '101011111001000000010'
+  - '001101100111000000001'
+submitted_by: pinetail-a
+date: '2026-12-19'
+notes: "Found by AI agent (Antigravity) using Free-Basis FWHT exact global Matrix Method with Late Acceptance Hill Climbing (3 cosets of a linear [21,8] code over GF(2) with parity-check matrix [I_13 | A]) in 54.2s."

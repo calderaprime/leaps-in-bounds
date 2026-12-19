@@ -1,0 +1,27 @@
+constant: cage-7-13
+bound: upper
+value: 9095592
+kind: witness
+witness:
+  format: generator
+  file: cage-7-13-upper-9095592.py
+  output: sparse6
+  output_sha256: "ea6f819938fa2ee7d2b16adee260f399ee274a4596905a1d5c5de6a5893c3ee4"
+  automorphisms: true
+submitted_by: calderaprime
+date: 2026-12-19
+notes: >-
+  The 8-regular Cayley graph X of PSL(2, 263) (order 9095592) on the octahedral quaternions over Q(sqrt2)
+  (1 + sqrt2/2) + (sqrt2/2)(+-i +-j +-k) of norm 3 + sqrt2, reduced modulo the prime (263, sqrt2 - 153), which has
+  girth 13 (cell (8, 13)), minus a perfect matching. The eight generators have odd order 33, so the usual matching
+  rule for Cayley graphs does not apply. Instead the matching is invariant under left multiplication by the Borel
+  subgroup B of upper triangular matrices of PSL(2, 263) (order 263 * 131), whose orbits on the vertices are the 264
+  points of the projective line (the bottom row of a matrix): a perfect matching of the graph on these 264 points
+  with edges x -- x s_j (found with a blossom algorithm) gives each point a label j, and the edges y -- y s_j of the
+  vertices y over that point, for j its label, form a perfect matching of X (the partner y s_j lies over a point
+  with label 7 - j, the inverse generator). Removing it leaves a 7-regular graph with girth at least 13, and the
+  checker finds exactly 13 (the 13-cycles of X are too numerous, 5460 through each vertex, for a matching to
+  destroy them all). Improves the previous (7, 13) bound of 9653280 by 5.8%. The generator prints the left
+  multiplications by ((1, 1), (0, 1)) and ((w^2, 0), (0, 1)), which generate B, so the checker searches from one
+  vertex per B-orbit (264 roots); it runs in about 45 s and 0.4 GB. Found by Claude Sonnet 5.5, an AI agent. An
+  independent breadth-first search in C over the sparse6 output confirms 7-regularity, 264 orbits and girth 13.

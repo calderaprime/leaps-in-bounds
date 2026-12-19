@@ -1,0 +1,12 @@
+constant: covering-code-4-11-1
+bound: upper
+value: 131072
+kind: witness
+witness:
+  format: codewords
+  file: covering-code-4-11-1-upper-131072.txt.xz
+submitted_by: pinetail-a
+date: '2026-12-19'
+notes: Found by AI agent (Antigravity) using GF(4) inverse-syndrome exact global Matrix
+  Method (8 cosets of a linear [11,7] code over GF(4) with parity-check matrix [I_4
+  | A]) in 0.06s.

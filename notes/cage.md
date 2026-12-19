@@ -22,6 +22,8 @@ Generators were mostly short Python programs plus a small C program, and aren't 
 
 - **(17,7) 8480:** the form of Abreu, Araujo-Pardo, Balbuena, Labbate and Salas's Construction 1: delete a vertex x of the incidence graph of W(3,16), its neighbours and the neighbours of all but two of them, and add perfect matchings among the neighbours of the deleted vertices. The matchings can't be chosen as freely as Lemma 6 of the paper reads. Its proof handles the sets X_ij and X_kj with the same j through a 1-factorization of K_q, and says that for different j the distances between the sets are at least 4. But two deleted points x_ij and x_kl on different lines through x aren't collinear, so they have q common neighbours besides x, and through each of these there is a line of X_ij meeting a line of X_kl. Built with the labels in increasing order and the 1-factorization {infinity, c}, a + b = 2c (mod 15), the graph had girth 6 (one attempt). What works: with x = (1,0,0,0) and the form x0 y1 - x1 y0 + x2 y3 - x3 y2, the lines on a deleted point (a, 0, 1, m) are paired by the involution v -> (v0 + m v1, v1, v2, v3). In suitable labels by GF(16), the correspondence between the lines on two deleted points is then a translation and the matching for m is x ~ x + m, so matchings with different m share no pair. This uses q even, as the paper's theorem does. Both versions of the paper (arXiv v1 and the journal's) were read.
 
+- **`D(3, q)` (`W(q)` opposite a flag) plus a perfect matching never has girth 7:** exact SAT over all cycles of length at most 6 is unsatisfiable for matchings inside classes (q = 4, 8), same-type matchings at distance at least 6 (q = 4), and q = 5. So beating Kiss's `n(q+1, 7) <= 2q^3 + q^2 + 2q` (arXiv:2312.05620, Theorem 11) needs more than `q^2 + 2` vertices of `W(q)` deleted.
+
 ### Girth 8
 
 - **`k = q+1`, q a prime power:** the incidence graph of W(q). Its lines are the totally isotropic lines of PG(3,q) for `x0y1 - x1y0 + x2y3 - x3y2`.
@@ -29,6 +31,28 @@ Generators were mostly short Python programs plus a small C program, and aren't 
 - **k = 15:** also remove a perfect matching. This verified, but was too slow to check at the time.
 - **(16,8) 8032:** Bamberg, Bishnoi and Royle's Theorem 4.1 with a Baer subplane of the plane P^perp of W(3,16), built from the paper as read: 353 points and 353 lines are deleted.
 - Gács-Héger 2008, Theorem 5.2, gives 2(k^3 - 2k) vertices for (k,8); the paper wasn't read, so those graphs for k = 7, 11, 13, 19 weren't built. The survey's n(7,8) <= 672 (Exoo's web page) is above Gács-Héger's 658.
+
+### Girth 9: class cycles on the split Cayley hexagon
+
+- **The base:** take Van Maldeghem's coordinates (Generalized Polygons, 1998, Section 3.5, in the form of De Kaey, Offer and Van Maldeghem, Innov. Incidence Geom. 4, 2006).
+  - The points opposite a point p and the lines opposite a line L through p form a q-regular subgraph of H(q), of girth 12 on `2q^5` vertices. The girth-9 certificates' notes give the equations.
+  - Each point `(a, l, a', l', x)` has lost the line `[a, l, a', l']`, and the q points that shared it form a class. Lines form classes dually.
+- **Class cycles:** add a 2-regular structure inside every class.
+  - Replace each run of class edges by the 2-path through the deleted element. This shows that the only cycles of length at most 8 are 8-cycles alternating point-class, hexagon and line-class edges.
+  - These 8-cycles fall into two families, solved from one point by computer algebra. Family A is `(d, e, -d, -e)` with equal a and equal k. Family B is `(d, e, d, e)` with `e = alpha^2 d / 2`, and is empty in characteristic 2.
+  - Translations `x ~ x +- c` always close family A, so they give girth 8. So does any structure invariant under a group regular on the points.
+- **What works:**
+  - q = 13 and 17: `x ~ x +- 1` on point classes and `y ~ y +- D(b)` on line classes, with D nonsquare and properly colouring `b -> b + 1`.
+  - q = 11: shift tables from an exact count of both families.
+  - q = 16: point classes run through `a^-2 SIGMA + l/a^2 + a'/a` and line classes through TAU, for Hamiltonian cycles SIGMA and TAU of GF(16)'s additive group.
+    - Keeping only a, k != 0 gives degree 17 on `2 * 15 * 16^4` vertices.
+    - Also dropping a = k = 1 gives degree 16 on `2 * 14 * 16^4` vertices.
+- **Dead ends:**
+  - Point-line pairs through classmates close cycles of length at most 8.
+  - For q <= 8, a class is too small to hold a cycle of length 9.
+  - "Secondary" class cycles on further deleted elements, of degree `q + 2 + s` on `2q^4(q - s)` vertices, give girth 7 with simple rules at q = 16.
+  - Taghiyev's (9,9) matching on B(8) has a trivial stabilizer, and translation matchings give girth 4 or 6.
+  - No 2-factor of far pairs on B(q) is invariant under the unipotent group of order q^4, for q = 4, 5 and 7 (exhaustive search).
 
 ### Girth 10 and 11: excision and splicing
 
@@ -57,6 +81,24 @@ Generators were mostly short Python programs plus a small C program, and aren't 
 - **(7,12) 31556:** the 7-regular induced subgraph of the H(7) incidence graph from the 1-good structure of Bamberg, Bishnoi and Royle. Their (11,12) 314116 hasn't been built.
 - **Bilateral `(1, 0) + (0, 1)` excision in `H(q)`:** in any `r`-regular bipartite incidence system, the union of a point-closed `(s, 0)`-structure and a line-closed `(0, s)`-structure is unconditionally an `s`-good structure with exact line count `|L_1| + |L_2| - |L_1 cap L_2|`. Pair the conic-cone 4-space `S = {e = 0, f = a}` in `Q(6, q)` (`|L_1(S)| = q^4 + 3q^3 + q^2 + q + 1`) with the hyperbolic hyperplane `H_lambda : a + c + lambda f = 0` (`lambda = gamma(gamma - 1)` for `gamma` in `F_q \ {0, 1}` with `2*gamma != 1`, giving `Q^+(5, q)` of `q^3 + 2q^2 + 2q + 1` lines). Then `|L_1(S) cap L_{H_lambda}| = (q + 1)^2` and `n(q, 12) <= 2(q^5 - 3q^3 - q^2)` for every prime power `q >= 4`. A generator for `(7, 12) <= 31458` exists, and the formula improves `k in {7, 11, 13, 16, 19}`. In characteristic 3 (`q = 3^e`), applying the Plucker Tits polarity to `S' = {b = 0, d = a}` gives `|L_2(S')| = 3q^3 + 3q^2 + q + 1` and `|L_1(S) cap L_2(S')| = 3q^2 + 12q + 1`, proving `n(3^e, 12) <= 2(3^{5e} - 5 * 3^{3e} + 11 * 3^e)` (first strict improvement past `k = 20` is `n(27, 12) <= 28501578`). Over every lambda in GF(q) for q = 7, 11 and 13, the deletion leaves a q-regular graph, and its order is the formula's exactly when lambda = gamma(gamma - 1) as above (2 and 6 for q = 7; 1, 2, 6 and 9 for q = 11; 2, 4, 6, 7 and 12 for q = 13). lambda = -1/4, which is gamma = 1/2, gives 2q^2 more vertices: 31556, 314116 and 729404, Bamberg, Bishnoi and Royle's orders for (7,12), (11,12) and (13,12) (the graphs weren't compared). The other nonzero lambda give 4q^2 more, and lambda = 0, where every line of the hyperplane meets S, more still (32242, 316778 and 733798). For q = 16 the formula's order 2072064 comes from the seven lambda = gamma(gamma - 1) = gamma^2 + gamma, numbered 1 to 7 in the generator's GF(16), and there is no gamma = 1/2 in characteristic 2; the other nonzero lambda give 4q^2 more (2073088), and lambda = 0 gives 2080768. Pitfall: the `(7, 12)` generator uses lambda = 6 = -1, which is gamma(gamma - 1) only when gamma^2 - gamma + 1 has a root, as it does for q = 7 and 13 but not 11, where lambda = -1 gives 314358.
 
+### Quaternion graphs over Q(sqrt 2), girth 13 and 14
+
+- **The order:** in `(-1, -1)` over `K = Q(sqrt 2)`, the `Z[sqrt 2]`-span of the binary octahedral group (48 units) is a maximal order.
+  - It has class number one (proved). Eichler's mass formula gives `|zeta_K(-1)|/2 = 1/24`, with `zeta_K(-1) = 1/12` by Siegel's formula, and that is already the mass of one class, whose units modulo `Z[sqrt 2]^x` have order 24.
+- **Generating sets:** take `pi = 3 + sqrt 2`, of norm 7.
+  - Choose 8 elements of norm `pi`, one from each class `alpha U` (U the unit group), with the set closed under conjugation up to sign. Such a set generates a group acting simply transitively on the 8-regular tree.
+  - There are 14853 such sets up to conjugation by the units.
+  - To reduce, map `i -> ((0, 1), (-1, 0))` and `j -> ((x, y), (y, -x))` with `x^2 + y^2 = -1`.
+- **Search:** every set modulo every prime with residue field `F_q`, for `q = +-1 mod 8` up to 310; modulo `F_9`, `F_25`, `F_121` and `F_169`; and modulo products of two residue rings, up to 10.7 million vertices. The best 400 sets were also tried modulo products of three rings, up to 15 million.
+  - Odd girth 13 occurs only at q = 263 and 271, both for the cube-invariant set `(1 + sqrt2/2) + (sqrt2/2)(+-i +-j +-k)`.
+  - Girth 14 modulo a single prime occurs only in `PGL(2, q)` for q = 239, 257 and 281, at 13.65 million vertices or more.
+  - Girth 14 on fewer vertices needs a composite modulus: `3 * (31, sqrt 2 - 23)` or `(7, sqrt 2 - 3)(41, sqrt 2 - 24)`, both for the set `sqrt2/2 + e1 (1 + sqrt2/2) i + e2 u`, with `u` in `{j, k}`.
+  - There is no girth 15 below 15 million vertices. Norm 9, giving degree 10, reaches girth 12 at best.
+- **One degree less (proved):**
+  - In a bipartite Cayley graph, the edges `{y, y s}` with y on one side form a perfect matching, and removing it doesn't lower the girth.
+  - When the generators have odd order, instead take a perfect matching of the Schreier graph on the q + 1 points of the projective line. Labelling each point with the generator that matches it, the edges `y -- y s` over all points form a perfect matching of the Cayley graph, invariant under the Borel subgroup.
+- **Over Q, degree 8 does worse:** the 433 norm-7 sets of the class-number-one orders reach girth 12 at best below 15 million vertices. Girth 13 first appears in `PSL(2, 283)`.
+
 ### Cayley graphs of PSL(2, p), girth 13 to 16
 
 In every group with abelian derived subgroup (including `AGL(1, R)` and every metacyclic group), `[x, y]` and `[x^{-1}, y]` commute, forcing the universal length-7 collision `x y x^{-1} y^{-1} x^{-1} y x = x^{-1} y x y^{-1} x y x^{-1}` and capping girth at `<= 14` whenever two distinct non-involutive generator pairs are present. Switching to `PSL(2, p)` and bipartite coset generators in `PGL(2, p) \ PSL(2, p)` gives `(7, 10) <= 24360` (`p = 29`), `(5, 13) <= 285852` (`p = 83`), `(5, 14) <= 388944` (`p = 73`), `(4, 15) <= 51888` (`p = 47`) and `(4, 16) <= 103776` (`p = 47`), with generators in the repository for `(7, 10)`, `(4, 15)` and `(4, 16)`. Edge-addition on `B_2(0)` in `W(3, 8)` and `W(3, 16)` cannot reach girth 7, because generalized quadrangles have diameter 4.
@@ -78,16 +120,52 @@ The girth test was a search over reduced words from the identity, which is exact
 - Degree 4 (p = 3), all 12 sets, q = 11 to 61: nothing. The best are girth 13 in PSL(2, 37) (25308 vertices), 14 in PGL(2, 29) (24360) and in PSL(2, 37) (discriminant 5), 15 in PSL(2, 47) (51888, discriminant 2) and 16 in PGL(2, 43) (79464, discriminant 5), all larger than the records.
 - Q(sqrt 13): the maximal order of the Hamilton quaternions there (24 units, class number one; found by enlarging Hurwitz tensor the integers of the field) gives degree 5 from the inert prime 2 (156 sets) and degree 4 from a prime over 3 (33 sets). Degree 5 has girth 16 in PGL(2, 101) again, the same order as the icosian graph, and at most 12 for q = 29, 43, 53, 61; degree 4 has at most girth 13 in PSL(2, 29) and 14 in PSL(2, 43). Nothing. Over Q(sqrt 21), Q(sqrt 29) and Q(sqrt 37) the order built the same way has class number above one (only 24 elements of norm 2), so this method doesn't apply as it stands.
 
+### Composite moduli and kernel splices
+
+- **Composite moduli:** by the Chinese remainder theorem, the quaternion graphs above can be reduced modulo a product of primes. This gives Cayley graphs of products of groups `PGL(2, F)`.
+  - The girth of `X^{p,n}` is the least m for which some primitive quaternion of norm `p^m` has `a0` odd and `a1, a2, a3` divisible by `2n`. It is often above the LPS bound.
+  - Examples: `X^{5, 7 * 31}` has girth 16 on 4999680 vertices. The six icosian involutions give girth 14 modulo `3 * P11`, the best of all 7238 sets over products of two residue fields, and girth 16 modulo `P11 * P19`.
+- **Kernel splice (proved):** take a Cayley graph of girth 2d and even degree, and a normal subgroup N whose quotient Cayley graph has girth at least d + 1.
+  - Delete each element n of N, and join `n s` to `n s^-1` for each inverse pair s.
+  - The result has girth 2d - 1 on `|G| - |N|` vertices.
+
 ### Cayley graphs of SL(2, q) and their bipartite double covers
 
-Random generating sets in `PSL(2, p)` mostly fail through short power relations `w^m = 1`, since each element order up to about `g / |w|` holds for a fraction of order `1/p` of the group: involutions alone are about `1/p` of `PSL(2, p)`. In `SL(2, q)` (q odd) the only involution is the central `-I`, and `w^2 = -I` isn't a relation, so these terms mostly vanish at the cost of doubling the group. The search draws `r` random pairs from `SL(2, q)`, builds the ball of radius `D` around the identity by reduced words (`k(k-1)^(D-1)` nodes in the last layer) in a hash set, and stops at the first repeat. A ball that is a tree means girth at least `2D + 1`, since the graph is vertex-transitive. Trials that fail early are cheap, so for `k = 6`, `D = 6` it runs about 20000 trials a second on one core. The C code takes about 150 lines, with GF(q) as addition and multiplication tables.
+Random generating sets in `PSL(2, p)` mostly fail through short power relations `w^m = 1`: involutions alone are about `1/p` of the group. In `SL(2, q)` (q odd) the only involution is `-I`, and `w^2 = -I` isn't a relation, so these terms mostly vanish, at the cost of doubling the group. The search draws random sets, grows the ball of radius `D` around the identity by reduced words in a hash set, and stops at the first repeat; a tree means girth at least `2D + 1`. For `k = 6`, `D = 6` it runs about 20000 trials a second on one core, in about 150 lines of C.
 
 - **Model:** with `P(pass) = e^(-E)`, the rates for `k = 6`, `D = 6` at `q = 127, 151, 181` (1.5e-4, 2.6e-3, 1.7e-2) fit `E = 12.05e6 / |SL(2, q)| + 371 / q`. The first term is close to the number of cyclic classes of reduced words of length at most 12, divided by the group order. The second term covers the power relations. `PSL(2, p)` at the same p passed 0 of 20000 trials.
-- **Arithmetic matters more than the model:** rates depend strongly on the element orders, which divide `q - 1` and `q + 1`. For `(4, 15)` (`k = 4`, `D = 7`): `q = 37` passed about 5e-4 of trials, and `q = 31` passed none of 2e7. For the double covers below at `(4, 16)`: `q = 31` passed about 5e-4, and `q = 25`, `27` and `29` passed none of 2e6, 4e7 and 4e7. At `q = 29`, about a third of the last-layer failures were a generator of order 7 or 14 (`q - 1 = 28`), and the rest were aperiodic length-14 relations. For `(6, 13)`, generating sets were found at `q = 97, 101, 103, 107, 109` and `113`, at about one per 1 to 25 million trials for `q = 97..103`. For `(4, 13)`, `q = 17` passed none of 3e7.
-- **Bipartite double cover:** `Cay(G x Z_2, S x {1})`. Its girth is the least of the even relation lengths of `S` and twice the odd ones. Test it with the same ball, keying each node by the element and the parity of its depth: the cover is bipartite, so a tree of radius `D` gives girth at least `2D + 2`. A Cayley graph of girth `2D + 1` therefore gives a cover of girth at least `2D + 2`, and exactly `2D + 2` when it has a cycle of that length, with twice the vertices. SL(2, q) is perfect, so it has no bipartite Cayley graphs of its own.
+- **Arithmetic matters more than the model:** rates depend on the element orders, which divide `q - 1` and `q + 1`.
+  - `(4, 15)`: about 5e-4 at q = 37, and none of 2e7 at q = 31.
+  - `(4, 16)` covers: about 5e-4 at q = 31, and none at q = 25, 27 or 29 (2e6, 4e7 and 4e7 trials). At q = 29 a third of the failures were generators of order 7 or 14.
+  - `(6, 13)`: sets at q = 97 to 113, one per 1 to 25 million trials for q = 97 to 103.
+  - `(4, 13)`: none of 3e7 at q = 17.
+- **Bipartite double cover:** `Cay(G x Z_2, S x {1})` has girth equal to the least of the even relation lengths of `S` and twice the odd ones. The same ball, keyed by element and depth parity, tests it: a tree of radius `D` gives girth at least `2D + 2`. SL(2, q) is perfect, so it has no bipartite Cayley graphs of its own.
 - **PSL(2, 41) and PSL(2, 43), radius 7, k = 4:** 2 pairs, 1 pair with 2 involutions, and 4 involutions each passed none of 3e6 trials.
-- **Odd k:** SL(2, q) has no non-central involution. SL(2, 81) extended by the Frobenius `x -> x^9` (order 1062720) has involutions `h^-1 sigma h` that make few short involution words, but in characteristic 3 the unipotent elements (order 3) are about 1/81 of the group, and random sets for `k = 5`, `D = 7` failed at radius 5 or less in 95% of trials (none of 2e5 passed). In PSL(3, 7), elements of small order are too common: 75% of `k = 5` trials failed by radius 4. Rank-1 groups have the largest tori for their order, so they keep fractions of small-order elements smallest. What works for k = 5 is a voltage lift over SL(2, p) of the 2-vertex base with a loop at each vertex and 3 parallel edges between them (voltages: one per loop, and the identity and two others on the edges). It needs no involutions. SL(2, p) acts transitively on each fibre, so the search tests trees of radius D around (0, I) and (1, I). Its pass rates behave like those of a Cayley graph of the same group, but the lift has twice the vertices. For g = 15 at p = 97, 10.9% of random voltages reached radius 7, and about one in 5 million passed. With the parity of depth in the key, the same search tests the bipartite double cover. At p = 61, radius 6, this base passed 1.8e-3 of trials and the 5-edge dipole (a Haar graph) passed 7e-5.
-- **Metacyclic Frobenius groups `Z_q : Z_m`** (no elements of order below m when m is prime): for `k = 6`, `D = 6`, with m = 13 no trial passed radius 5, since words whose image in `Z_m` is zero commute. At order about 2.0e6, m = 101 passed 6e-4 of trials (SL(2, 127) passed 1.5e-4 at 2.05e6), and m = 211 and 401 passed none of 2e4. At order 1e6, m = 31 and 101 passed none of 2e4. For the double cover at `(6, 14)` (radius 6, keyed by parity), m = 101 gave a set at order 816181 (q = 8081, one in 3e6 trials) and at 693769 (q = 6869, one within 2.5e7), but none of 3e7 at 632563 (q = 6263), and m = 107 none in a short run at 618353 (q = 5779). The commuting relations from `Z_m` give these groups a girth of at most 14 anyway. At girth 9 they do well, because the orders `q m` can be tuned and there are no power relations. For `k = 8`, `D = 4`, groups of order 30k to 38k with m = 13 to 31 passed about one trial in a million. Over orders 24k to 26.5k with m in {13, 17, 23}, none of 2e7 trials per group passed; at 28177 (q = 1483, m = 19) 3 of 1e8 passed, and at 23123 (q = 1217, m = 19) none of 1.5e8. Small orders fail: for `k = 4`, `D = 6` (order 3.2k to 5.7k, m = 13 to 53), for `k = 6`, `D = 4` near order 3k, and for the double cover with `k = 6`, `D = 4` at order 1.7k to 2.4k, none of 2e6 to 3e6 trials passed. With two generators, q must also be large: order 6757 (q = 233, m = 29) passed 1% of `k = 4`, `D = 6` trials, but q = 149, m = 37 passed none.
+- **Odd k:** SL(2, q) has no non-central involution.
+  - SL(2, 81) extended by the Frobenius `x -> x^9` has involutions, but its unipotent elements of order 3 (about 1/81 of the group) stopped 95% of `k = 5`, `D = 7` trials by radius 5, and none of 2e5 passed.
+  - In PSL(3, 7), 75% of `k = 5` trials failed by radius 4. Rank-1 groups keep small-order elements rarest.
+  - What works for k = 5 is a voltage lift over SL(2, p) of the 2-vertex base with a loop at each vertex and 3 parallel edges. The voltages are one per loop, and the identity and two others on the edges. Search it from (0, I) and (1, I).
+  - It passes like a Cayley graph of the same group, with twice the vertices. At g = 15 and p = 97, about one trial in 5 million passed.
+- **Metacyclic Frobenius groups `Z_q : Z_m`,** with m prime, have no elements of order below m. Words whose image in `Z_m` is zero commute, which caps the girth at 14.
+  - **k = 6, D = 6:** m = 13 never passed radius 5. At order about 2.0e6, m = 101 passed 6e-4 of trials, against 1.5e-4 for SL(2, 127), and m = 211 and 401 passed none of 2e4.
+  - **The (6, 14) double cover, m = 101:** sets at orders 816181 and 693769, and none of 3e7 at 632563.
+  - **Girth 9** suits them, since the order `q m` can be tuned. For `k = 8`, `D = 4`, orders 30k to 38k passed about 1e-6 of trials, and 28177 (q = 1483, m = 19) passed 3 of 1e8. Order 23123 passed none of 1.5e8, and 24k to 26.5k none of 2e7 per group.
+  - **Small orders fail:** `k = 4`, `D = 6` at 3.2k to 5.7k; `k = 6`, `D = 4` near 3k, and its double cover at 1.7k to 2.4k.
+  - **q must also be large:** `k = 4`, `D = 6` passed 1% at q = 233, m = 29, and nothing at q = 149, m = 37.
+
+### Symmetric voltages and coset graphs in SL(2, p)
+
+- **Connection sets invariant under conjugation by an element of odd order s** cut the number of independent short-cycle conditions about s-fold.
+  - s = 5 raised the k = 10, girth 9 pass rate over `SL(2, 71)` from 8e-6 to 5.8e-3. Even s doesn't help.
+  - Degree 8, girth 13, with s = 3: pass rates of 1.7e-6 at p = 233, about 1e-7 at 223 and under 1.5e-8 at 211.
+  - The (5, 15) two-vertex lift with s = 3 found nothing at p = 59, 61 or 67, in 2e7 to 4e7 trials each.
+- **Coset graphs `Cos(G; A, B)`,** with A and B of order k meeting trivially, are bipartite, k-regular on `2|G|/k` vertices, and edge-transitive.
+  - The girth is at least `2r + 2` exactly when the alternating words of length at most r are distinct.
+  - In `SL(2, p)`, `tr(ab)` fixes a pair of cyclic subgroups up to conjugacy, so each prime gives about p/2 graphs, all of them scanned.
+  - **k = 5:** girth 16 at p = 149, and none at 131, 139 or 151. `SL(2, 41) x Z_5` gives a Haar graph of girth 14.
+  - **Even k** is impossible, because every subgroup of even order contains `-I`.
+  - **k = 6,** with a stabilizer of order 3 (`|SL(2, q)|/3` vertices): girth 13 at q = 125, and girth 15 first at q = 281.
+  - **k = 7, girth 14:** products help. 12 of the 216 pairs in `SL(2, 7) x PSL(2, 7) x SL(2, 7)` work, and 8 of the 1404 in `SL(2, 41) x (F_43 : C_7)`. None of about 150 other products below order 1.9e7 works, nor `SL(2, p)` (p = 211 to 337), `SL(2, p) x Z_7` (p = 83 to 167) or `SL(2, 343)` with a stabilizer of order 21 (girth 12). Factors rich in elements of order 2, 3 or 6 raise the 12-cycle count 2 to 3 times.
 
 ## Cyclic voltage lifts
 

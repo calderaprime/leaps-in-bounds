@@ -1,0 +1,22 @@
+constant: covering-code-2-17-7
+bound: upper
+value: 7
+kind: witness
+witness:
+  format: codewords
+  data: '11110001000101101
+
+    00001110110011001
+
+    11110001101101101
+
+    11110001100100110
+
+    00011100001000010
+
+    00000111011110010
+
+    11101010011010110'
+submitted_by: pinetail-a
+date: '2026-12-18'
+notes: "Obtained by amalgamated direct sum with the length-3 repetition code (triplicating coordinate 0) from K2(15,6) <= 7 (Antigravity)."
