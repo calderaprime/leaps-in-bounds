@@ -22,6 +22,8 @@ Generators were mostly short Python programs plus a small C program, and aren't 
 
 - **(17,7) 8480:** the form of Abreu, Araujo-Pardo, Balbuena, Labbate and Salas's Construction 1: delete a vertex x of the incidence graph of W(3,16), its neighbours and the neighbours of all but two of them, and add perfect matchings among the neighbours of the deleted vertices. The matchings can't be chosen as freely as Lemma 6 of the paper reads. Its proof handles the sets X_ij and X_kj with the same j through a 1-factorization of K_q, and says that for different j the distances between the sets are at least 4. But two deleted points x_ij and x_kl on different lines through x aren't collinear, so they have q common neighbours besides x, and through each of these there is a line of X_ij meeting a line of X_kl. Built with the labels in increasing order and the 1-factorization {infinity, c}, a + b = 2c (mod 15), the graph had girth 6 (one attempt). What works: with x = (1,0,0,0) and the form x0 y1 - x1 y0 + x2 y3 - x3 y2, the lines on a deleted point (a, 0, 1, m) are paired by the involution v -> (v0 + m v1, v1, v2, v3). In suitable labels by GF(16), the correspondence between the lines on two deleted points is then a translation and the matching for m is x ~ x + m, so matchings with different m share no pair. This uses q even, as the paper's theorem does. Both versions of the paper (arXiv v1 and the journal's) were read.
 
+- **The Wenger graph plus a matching can't give `(q+1, 7)` on `2q^3` vertices.** For even q, Kiss (arXiv:2312.05620, Theorem 11) gives `n(q+1, 7) <= 2q^3 + q^2 + 2q`, which is exactly the records for q = 4, 8 and 16 (152, 1104 and 8480). Adding a perfect matching to `D(3, q)`, the part of `W(q)` opposite a flag, would give `2q^3`, but an exact SAT search over all cycles of length at most 6 finds no such matching. It is unsatisfiable for matchings inside the point and line classes (points sharing their first two coordinates) for q = 4 and 8; for any matching of same-type pairs at distance at least 6 for q = 4, so no 5-regular graph of girth 7 on 128 vertices contains `D(3, 4)`; and for q = 5 (k = 6, 250 vertices). Each encoding was checked to be satisfiable for girth 6. Beating Kiss's bound needs a deletion of more than `q^2 + 2` vertices of `W(q)` with a valid repair.
+
 ### Girth 8
 
 - **`k = q+1`, q a prime power:** the incidence graph of W(q). Its lines are the totally isotropic lines of PG(3,q) for `x0y1 - x1y0 + x2y3 - x3y2`.
@@ -48,6 +50,36 @@ Generators were mostly short Python programs plus a small C program, and aren't 
 In every group with abelian derived subgroup (including `AGL(1, R)` and every metacyclic group), `[x, y]` and `[x^{-1}, y]` commute, forcing the universal length-7 collision `x y x^{-1} y^{-1} x^{-1} y x = x^{-1} y x y^{-1} x y x^{-1}` and capping girth at `<= 14` whenever two distinct non-involutive generator pairs are present. Switching to `PSL(2, p)` and bipartite coset generators in `PGL(2, p) \ PSL(2, p)` gives `(7, 10) <= 24360` (`p = 29`), `(5, 13) <= 285852` (`p = 83`), `(5, 14) <= 388944` (`p = 73`), `(4, 15) <= 51888` (`p = 47`) and `(4, 16) <= 103776` (`p = 47`), with generators in the repository for `(7, 10)`, `(4, 15)` and `(4, 16)`. Edge-addition on `B_2(0)` in `W(3, 8)` and `W(3, 16)` cannot reach girth 7, because generalized quadrangles have diameter 4.
 
 Including involutions among the generators (all-involution or hybrid pair+involution sets) reaches smaller primes in the same groups: `(4, 16) <= 79464` from 4 involutions in `PGL(2, 43) \ PSL(2, 43)` (an exhaustive search over all 235,280 non-involution generator pairs in `PGL(2, 43) \ PSL(2, 43)` found no girth-16 graph), `(5, 13) <= 113460` from 2 inverse pairs and 1 involution in `PSL(2, 61)`, and `(5, 14) <= 300696` from 2 inverse pairs and 1 involution in `PGL(2, 67) \ PSL(2, 67)`.
+
+### LPS graphs with a composite modulus
+
+The Lubotzky–Phillips–Sarnak graph `X^{p,n}` can be built for composite n factor by factor, since `PGL(2, Z/n)` is the product of the `PGL(2, Z/l)` by the Chinese remainder theorem. Its girth is the least m for which there is a primitive quaternion of norm `p^m` with `a0` odd and `a1, a2, a3` divisible by `2n`, which this formula and a direct search agreed on for n = 21, 33, 37, 43, 61, 63, 97, 127, 217, 233 and 311. It is often above the LPS bound for prime n.
+
+- **(6,16) <= 4999680:** p = 5 and n = 217 = 7 * 31, the Cayley graph of `PGL(2, 7) x PSL(2, 31)` with the quaternions `1 +- 2i`, `1 +- 2j`, `1 +- 2k`, bipartite with girth exactly 16. The prime modulus 233 gives girth 16 on 12649104 vertices.
+- **(6,15):** `X^{5,311}`, a Cayley graph of `PSL(2, 311)`, has girth exactly 15 on 15039960 vertices.
+- **(6,14):** `X^{5,127}` has girth 14 on 2048256 vertices.
+
+### Voltage sets invariant under an automorphism of SL(2, p)
+
+Choose the connection set, or the voltages of a small base graph, to be invariant under conjugation by an element of `GL(2, p)` of odd order s modulo scalars. That conjugation is then an automorphism fixing a vertex, so short cycles come in orbits of size s, and the expected number of independent short-cycle conditions drops about s-fold at the same vertex count.
+- **Measured gain:** at k = 10, girth 9 over `SL(2, 71)`, s = 5 raised the pass rate from 8e-6 to 5.8e-3.
+- **Even s doesn't help:** the order-2 part makes twisted-involution cycles with density about `1/p`, and s = 2 and 4 gave no gain at k = 8.
+- **(5,15) <= 715680:** a 2-vertex lift over `SL(2, 71)` with one loop per side and three bridges in one orbit (s = 3). Lifts over p = 61 found nothing in 2e7 trials.
+
+### Coset graphs of SL(2, p) for two cyclic subgroups
+
+The coset graph `Cos(G; A, B)` of a group G with subgroups A and B of order k that meet only in the identity has the left cosets of A and of B as vertices, and each `g` in G as an edge joining `gA` and `gB`. It is bipartite and k-regular on `2|G|/k` vertices, and left multiplication by G is regular on its edges, so a witness with automorphisms checks in seconds. A cycle of length `2s` is an alternating word `a1 b1 ... as bs = 1` with each `ai` in A and `bi` in B other than the identity. So the girth is at least `2r + 2` exactly when the alternating words of length at most r are distinct, which is one hash-set test. For `G = SL(2, p)` and cyclic A and B with given traces, the pair is determined up to conjugacy by `tr(ab)`, so each prime gives about `p/2` graphs, and an exhaustive scan of a prime takes seconds.
+
+- **k = 5, girth 16:** a graph on 1323120 vertices from `SL(2, 149)`, with `tr(ab) = 130` or `76`. Primes 131, 139 and 151 give no girth-16 graph, and 179, 181 and 191 do.
+- **k = 5, girth 14:** `(5,14) <= 137760` from `SL(2, 41) x Z_5` with `A = <(a, 1)>` and `B = <(b, 2)>`, which is a Haar graph of `SL(2, 41)` with connection set `{a^z b^(-3z)}`. Plain `SL(2, p)` for p = 59, 61 and 71, and the twisted form for p = 29 and 31, give none.
+- **Even k is impossible in `SL(2, p)`:** every subgroup of even order contains `-I`, so A and B meet.
+- **k = 6, one subgroup of order 3:** `Cos(SL(2, q), H, HaH u Ha^-1H)` with `H = <tau>` and `tau = ((0, -1), (1, -1))` is 6-regular and vertex-transitive on `|SL(2, q)|/3` vertices. Its pass rate matches a Cayley graph of `SL(2, q)` (0.0022 against 0.0025 at q = 151) with a third of the vertices. It depends only on `(tr a, tr a tau)`, so each q gives about `q^2/6` graphs, and every trace pair was scanned:
+  - Girth 13 on 651000 vertices from `q = 125`: 108 trace pairs work, against none for the primes 127 and 131.
+  - Girth 14 on 1180960 vertices from the bipartite double cover at `q = 121`.
+  - `(6,15)`: girth 15 first appears at `q = 281` (7395920 vertices). There is none for the primes 101 to 277, nor for q = 121, 125, 169 and 243.
+
+  The stabilizer must have odd order, since involutions add many short cycles. Quotients of LPS graphs by an order-3 symmetry lose about 2 in girth.
+- **k = 7, girth 14:** no graph for plain p = 281, 293, 307 and 337 (up to 10.9 million vertices), or for the twisted form with p = 127, 139 and 167. The swap of A and B and inversion seem to make symmetric 10- and 12-cycles appear with probability about `1/p` rather than `1/p^3`.
 
 ## Cyclic voltage lifts
 
