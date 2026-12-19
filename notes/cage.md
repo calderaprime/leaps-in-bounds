@@ -58,67 +58,22 @@ Generators were mostly short Python programs plus a small C program, and aren't 
 
 ### Quaternion graphs over Q(sqrt 2), girth 13 and 14
 
-The quaternion algebra `(-1, -1)` over `K = Q(sqrt 2)` is ramified only at the two infinite places.
-
-- **The order.** Its maximal order is the `Z[sqrt 2]`-span of the binary octahedral group: the 24 Hurwitz units together with the 24 elements `(+-u +- v)/sqrt 2` for distinct `u, v` in `{1, i, j, k}`, 48 units in all.
-- **Class number one (proved).**
-  - Eichler's mass formula gives the mass `2^{1-2} |zeta_K(-1)| = 1/24`, since `zeta_K(-1) = 1/12` by Siegel's formula `(1/60) * sum sigma_1((8 - b^2)/4) = 5/60`.
-  - The unit group modulo `Z[sqrt 2]^x` has order 24 (the octahedral group), so a single class already has the whole mass.
-  - Checked by computer as well: for every prime `pi` tried, of norm `N = 2, 7, 9, 17, 23, 25`, there are exactly `48 (N + 1)` elements of norm `pi`.
-- **The generating sets.**
-  - For `pi = 3 + sqrt 2`, of norm 7, the elements of norm `pi` fall into 8 classes `alpha U`, where U is the unit group.
-  - A generating set takes one element from each class, chosen so that the set is closed under conjugation up to sign.
-  - Such a set takes the vertex of the 8-regular tree fixed by the units to its 8 neighbours. So it generates a group acting simply transitively on the tree, as the Lubotzky–Phillips–Sarnak generators do over Q.
-  - Up to conjugation by the units there are 14853 such sets (331452 in all).
-- **Reduction.**
-  - Reducing the set modulo an ideal of `Z[sqrt 2]` prime to `pi` gives an 8-regular Cayley graph.
-  - Quaternions map to `M_2` of the residue field by `i -> ((0, 1), (-1, 0))`, `j -> ((x, y), (y, -x))` with `x^2 + y^2 = -1`, and `k = i j`.
-  - For a composite ideal, the Chinese remainder theorem makes the group a subgroup of a product of groups `PGL(2, F)`.
-
-**Results**
-
-- **Search.**
-  - All 14853 sets were tried against the single residue fields `F_17` and `F_23` (each with both primes over the rational prime), and against both primes over 31.
-  - The best 400 sets were then tried against every product of up to three coprime residue rings with group order at most 15 million.
-  - The rings were `F_2` (`sqrt 2`), `F_9` (3 is inert), `F_25` (5 is inert), the prime over 7 other than `pi`, the split primes 17, 23, 31, 41 and 47, and `O/4` and `O/9`.
-  - A second, faster sweep in C tried all 14853 sets against every prime of residue field `F_q` with `q = +-1 mod 8` and `7 <= q <= 310` (both primes over each q), against `F_9`, `F_25`, `F_121` and `F_169`, and against all products of two residue fields with group order up to 10.7 million.
-  - **Odd girth 13** appears only for two related sets, at `q = 263` (9095592 vertices, below) and `q = 271` (9951120 vertices).
-  - **Girth 14** appears at `q = 239`, 257 and 281, but there the image is `PGL(2, q)`, which is bipartite and larger: 13651680 vertices or more.
-- **The record set.**
-  - The set that reaches girth 14 is the eight elements `sqrt2/2 + e1 (1 + sqrt2/2) i + e2 u`, with `e1, e2 = +-1` and `u` in `{j, k}`. Conjugation flips both signs.
-  - The set is invariant under conjugation by the units `(1 + i)/sqrt 2` and `j`, which generate a dihedral group of order 8.
-- **(8,14) <= 10713600.**
-  - Reduce modulo `3 * P31`, where `P31 = (31, sqrt 2 - 23)`, so that `Z[sqrt 2]/3 = F_9` and `Z[sqrt 2]/P31 = F_31`.
-  - `3 + sqrt 2` is a square in `F_9` and a non-square mod `P31`, where it is 26. So the images generate `PSL(2, 9) x PGL(2, 31)`, of order `360 * 29760 = 10713600`.
-  - The order was counted by search. It agrees with Goursat's lemma, since `PSL(2, 9)` and `PSL(2, 31)` are non-isomorphic simple groups.
-  - The graph is bipartite with girth exactly 14, by two independent breadth-first searches from the identity, which is enough for a Cayley graph.
-  - The only other hit is modulo `P7 * P41`, where `P7 = (7, sqrt 2 - 3)` is the prime over 7 that doesn't contain `pi`, and `P41 = (41, sqrt 2 - 24)`. It gives girth 14 on 11571840 vertices, the index-2 subgroup of `PGL(2, 7) x PGL(2, 41)`.
-  - The first search found no graph of girth 15 or more, and none of odd girth 13, below 15 million. The second sweep found odd girth 13 at a single prime (below).
-- **(7,14) <= 10713600 by removing a perfect matching (proved).**
-  - In a bipartite Cayley graph with sides A and B, the edges `{y, y s}` for y in A and a fixed generator s form a perfect matching.
-  - Removing a perfect matching from a k-regular graph leaves a (k-1)-regular graph on the same vertices, and the girth can't go down, because it is a subgraph.
-  - In the (8,14) graph the girth stays exactly 14.
-  - Left multiplication by the even subgroup `PSL(2, 9) x PSL(2, 31)` preserves the sides and the matching, which leaves 2 orbits.
-- **(8,13) <= 9095592.**
-  - The generating set is the eight elements `(1 + sqrt2/2) + (sqrt2/2)(+-i +-j +-k)`, invariant under all 24 rotations of the cube (the analogue of `(1 +- 3i +- 3j +- 3k)/2` over Q).
-  - Reduce modulo the prime `(263, sqrt 2 - 153)`. `3 + sqrt 2` maps to 156, a square mod 263, so the images generate `PSL(2, 263)`, of order 9095592.
-  - The graph is not bipartite and has girth exactly 13, with 5460 thirteen-cycles through each vertex. This was checked by a breadth-first search over the whole group and, independently, on the generator's sparse6 output.
-- **(7,13) <= 9095592 by removing a Borel-invariant perfect matching (proved, with the exact girth found by search).**
-  - The generators have odd order 33, so the matching rule above doesn't apply.
-  - Instead, left multiplication by the Borel subgroup B of upper triangular matrices has 264 orbits, one for each point of the projective line.
-  - A perfect matching of the graph on these 264 points, with edges `x -- x s_j`, labels each point with a generator `j`. The edges `y -- y s_j` over each point, for its label j, form a perfect matching of the Cayley graph: the partner `y s_j` lies over the matched point, whose label is the inverse generator.
-  - Removing it leaves a 7-regular graph whose girth is at least 13, and a search from all 264 orbit representatives finds exactly 13.
-- **(8,13) <= 10713240 by splicing out a normal subgroup (proved, with the exact girth found by search; superseded by 9095592 and not submitted).**
-  - Splice out `N = PSL(2, 9) x {1}` (360 vertices): delete each `n` in N and join `n s` to `n s^-1` for the four inverse pairs of generators.
-  - Distinct elements of N are at least 8 apart: a path between them maps to a closed walk, with no interior backtracking, in the Cayley graph of `PGL(2, 31)` on the eight images, and that graph has girth 8.
-  - Cycle lengths:
-    - A cycle through new edges at two different deleted vertices has length at least `2 + 2 * 6 = 14`.
-    - A cycle through one new edge is a cycle of the (8,14) graph through a deleted vertex, shortened by 1, so it has length at least 13.
-    - A cycle through two new edges at one deleted vertex has length at least `2 + 2 * 12`.
-  - So the girth is at least 13. A breadth-first search from all 3767 orbit representatives finds exactly 13. The orbits are those of left multiplication by N together with the dihedral unit symmetries.
-- **Over Q, degree 8 does worse.**
-  - All 433 generating sets of norm 7 were tried in the class-number-one orders of discriminant 2, 3, 5 and 13. Over squarefree composite moduli with group order up to 15 million, they reach only girth 12.
-  - Over primes up to 320, girth 13 first appears in `PSL(2, 283)`, with `(1 +- 3i +- 3j +- 3k)/2` (11332452 vertices).
+- **The order:** in `(-1, -1)` over `K = Q(sqrt 2)`, the `Z[sqrt 2]`-span of the binary octahedral group (48 units) is a maximal order.
+  - It has class number one (proved). Eichler's mass formula gives `|zeta_K(-1)|/2 = 1/24`, with `zeta_K(-1) = 1/12` by Siegel's formula, and that is already the mass of one class, whose units modulo `Z[sqrt 2]^x` have order 24.
+- **Generating sets:** take `pi = 3 + sqrt 2`, of norm 7.
+  - Choose 8 elements of norm `pi`, one from each class `alpha U` (U the unit group), with the set closed under conjugation up to sign. Such a set generates a group acting simply transitively on the 8-regular tree.
+  - There are 14853 such sets up to conjugation by the units.
+  - To reduce, map `i -> ((0, 1), (-1, 0))` and `j -> ((x, y), (y, -x))` with `x^2 + y^2 = -1`.
+- **Search:** every set modulo every prime with residue field `F_q`, for `q = +-1 mod 8` up to 310; modulo `F_9`, `F_25`, `F_121` and `F_169`; and modulo products of two residue rings, up to 10.7 million vertices. The best 400 sets were also tried modulo products of three rings, up to 15 million.
+  - Odd girth 13 occurs only at q = 263 and 271, both for the cube-invariant set `(1 + sqrt2/2) + (sqrt2/2)(+-i +-j +-k)`.
+  - Girth 14 modulo a single prime occurs only in `PGL(2, q)` for q = 239, 257 and 281, at 13.65 million vertices or more.
+  - Girth 14 on fewer vertices needs a composite modulus: `3 * (31, sqrt 2 - 23)` or `(7, sqrt 2 - 3)(41, sqrt 2 - 24)`, both for the set `sqrt2/2 + e1 (1 + sqrt2/2) i + e2 u`, with `u` in `{j, k}`.
+  - There is no girth 15 below 15 million vertices. Norm 9, giving degree 10, reaches girth 12 at best.
+- **Kernel splice:** deleting `N = PSL(2, 9) x 1` from the `3 * P31` graph (the quotient has girth 8) gives girth 13 on 10713240 vertices. That is more than the prime 263 gives.
+- **One degree less (proved):**
+  - In a bipartite Cayley graph, the edges `{y, y s}` with y on one side form a perfect matching, and removing it doesn't lower the girth.
+  - When the generators have odd order, instead take a perfect matching of the Schreier graph on the q + 1 points of the projective line. Labelling each point with the generator that matches it, the edges `y -- y s` over all points form a perfect matching of the Cayley graph, invariant under the Borel subgroup.
+- **Over Q, degree 8 does worse:** the 433 norm-7 sets of the class-number-one orders reach girth 12 at best over composite moduli up to 15 million vertices. Girth 13 first appears in `PSL(2, 283)`.
 
 ### Cayley graphs of PSL(2, p), girth 13 to 16
 
