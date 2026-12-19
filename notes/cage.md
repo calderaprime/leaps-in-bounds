@@ -65,7 +65,7 @@ The Lubotzky–Phillips–Sarnak graph `X^{p,n}` can be built for composite n fa
 Choose the connection set, or the voltages of a small base graph, to be invariant under conjugation by an element of `GL(2, p)` of odd order s modulo scalars. That conjugation is then an automorphism fixing a vertex, so short cycles come in orbits of size s, and the expected number of independent short-cycle conditions drops about s-fold at the same vertex count.
 - **Measured gain:** at k = 10, girth 9 over `SL(2, 71)`, s = 5 raised the pass rate from 8e-6 to 5.8e-3.
 - **Even s doesn't help:** the order-2 part makes twisted-involution cycles with density about `1/p`, and s = 2 and 4 gave no gain at k = 8.
-- **(8,13) <= 12649104:** a Cayley graph of `SL(2, 233)` with `{z^+-1}` and three conjugates `x_i = a^i x_0 a^-i` (s = 3, a commuting with z), girth 13. The check needs about 8 GB of memory.
+- **Degree 8, girth 13:** a Cayley graph of `SL(2, 233)` with `{z^+-1}` and three conjugates `x_i = a^i x_0 a^-i` (s = 3, a commuting with z) has girth 13 on 12649104 vertices, and the same kind of set in `SL(2, 223)` gives 11089344. Both pass the checker, which needs about 8 GB of memory at this size. Neither was submitted, because a quaternion graph over Q(sqrt 2), submitted separately, is smaller.
 - **(5,15) <= 715680:** a 2-vertex lift over `SL(2, 71)` with one loop per side and three bridges in one orbit (s = 3). Lifts over p = 61 found nothing in 2e7 trials.
 
 ### Coset graphs of SL(2, p) for two cyclic subgroups
