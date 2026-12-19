@@ -69,11 +69,10 @@ Generators were mostly short Python programs plus a small C program, and aren't 
   - Girth 14 modulo a single prime occurs only in `PGL(2, q)` for q = 239, 257 and 281, at 13.65 million vertices or more.
   - Girth 14 on fewer vertices needs a composite modulus: `3 * (31, sqrt 2 - 23)` or `(7, sqrt 2 - 3)(41, sqrt 2 - 24)`, both for the set `sqrt2/2 + e1 (1 + sqrt2/2) i + e2 u`, with `u` in `{j, k}`.
   - There is no girth 15 below 15 million vertices. Norm 9, giving degree 10, reaches girth 12 at best.
-- **Kernel splice:** deleting `N = PSL(2, 9) x 1` from the `3 * P31` graph (the quotient has girth 8) gives girth 13 on 10713240 vertices. That is more than the prime 263 gives.
 - **One degree less (proved):**
   - In a bipartite Cayley graph, the edges `{y, y s}` with y on one side form a perfect matching, and removing it doesn't lower the girth.
   - When the generators have odd order, instead take a perfect matching of the Schreier graph on the q + 1 points of the projective line. Labelling each point with the generator that matches it, the edges `y -- y s` over all points form a perfect matching of the Cayley graph, invariant under the Borel subgroup.
-- **Over Q, degree 8 does worse:** the 433 norm-7 sets of the class-number-one orders reach girth 12 at best over composite moduli up to 15 million vertices. Girth 13 first appears in `PSL(2, 283)`.
+- **Over Q, degree 8 does worse:** the 433 norm-7 sets of the class-number-one orders reach girth 12 at best below 15 million vertices. Girth 13 first appears in `PSL(2, 283)`.
 
 ### Cayley graphs of PSL(2, p), girth 13 to 16
 
