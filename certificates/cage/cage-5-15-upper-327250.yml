@@ -1,0 +1,31 @@
+constant: cage-5-15
+bound: upper
+value: 327250
+kind: witness
+witness:
+  format: generator
+  file: cage-5-15-upper-327250.py
+  output: sparse6
+  output_sha256: "715779103269efb8e053832b072bb0e3d86d2b274c5e713a47ac57166ed62e78"
+  automorphisms: true
+submitted_by: calderaprime
+date: 2026-12-19
+notes: >-
+  A kernel splice of the girth-16 coset graph X = Cos(G; A, B) of cage-5-16-upper-327360, with G = PSL(2, 31) x M,
+  M = F_11 : C_5 (maps v -> c v + d of F_11 with c in {1, 3, 4, 5, 9}), A = <(a, a')>, B = <(b, b')> of order 5,
+  a = [[3, 8], [23, 10]], b = [[11, 21], [1, 2]] modulo +-1, a' = (4, 0), b' = (4, 1). X is 5-regular, bipartite,
+  of girth 16 on 327360 vertices. N = 1 x M (order 55) acts freely on X by left multiplication (no nonidentity
+  element of A or B has trivial PSL(2, 31) coordinate), so X -> X / N is a covering onto the coset graph
+  Cos(PSL(2, 31); <a>, <b>) of 5952 vertices, whose girth is 10 (computed by an independent word search). Delete the
+  fibres N A and N B over the two ends of the edge g = 1 (2 * 55 = 110 vertices); then each deleted vertex (1, m) A has
+  the 4 neighbours (1, m) a^i B, i = 1..4, besides its partner (1, m) B, and these are joined in the pairs {1, 4}, {2, 3}
+  (that is, by inversion of the exponent); the neighbours (1, m) b^j A of (1, m) B are joined in the pairs {1, 4},
+  {2, 3}. The result is 5-regular on 327360 - 110 = 327250 vertices, with 5950 orbits under left multiplication by N.
+  Girth at least 15 follows from the kernel splice argument for odd degree, with d = 8 (girth of X = 2d = 16) and
+  quotient girth >= d + 2 = 10: deleted vertices of one fibre are at distance >= 10, a deleted vertex of N A and
+  one of N B other than its partner are at distance >= 9, a new edge closes through its deleted vertex to a cycle of
+  X, and a cycle with r >= 2 new edges has length >= r d >= 16; the exact girth is 15 because a 16-cycle of X
+  through (1, m) A and two of its neighbours becomes a 15-cycle. The generator prints sparse6 and the two
+  permutations (left multiplication by (1, (1, 1)) and (1, (4, 0)) generating N), so the checker searches from
+  one vertex per N-orbit. Found by Claude (Sonnet 5.5), an AI agent, from a scan of coset graphs Cos(S x M; A, B)
+  (the (5,16) graph) and the kernel splice suggested by another Claude agent. The generator takes under 1 s, and the family's checker passed it in 10.7 s.
