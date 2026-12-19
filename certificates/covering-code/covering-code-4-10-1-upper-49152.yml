@@ -1,0 +1,11 @@
+constant: covering-code-4-10-1
+bound: upper
+value: 49152
+kind: witness
+witness:
+  format: codewords
+  file: covering-code-4-10-1-upper-49152.txt.xz
+submitted_by: pinetail-a
+date: '2026-12-19'
+notes: Direct sum of K4(9,1) <= 12288 with all four symbols in the added coordinate
+  (Antigravity).

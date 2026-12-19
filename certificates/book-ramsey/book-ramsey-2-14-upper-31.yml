@@ -1,0 +1,35 @@
+constant: book-ramsey-2-14
+bound: upper
+value: 31
+kind: lean
+lean:
+  url: https://github.com/Laserbear/leaps-in-bounds/blob/7c9bdcfa973fc020c0765993c3caa27761d73a37/lean/BookExtension/Claim2S14.lean
+  theorem: BookExtension.Claims.upper_2_14
+attestation:
+  by: laserbear
+  checker: https://github.com/Laserbear/leaps-in-bounds/blob/7c9bdcfa973fc020c0765993c3caa27761d73a37/Parallel.lean
+  command: >-
+    lake exe cache get && export LEAN_NUM_THREADS=4 &&
+    lake build BookExtension.Claim2S14 &&
+    test "$(lake env lean -j4 --run Parallel.lean claims/2-14.json)" = '{}'
+  notes: >-
+    Run from the repository root at the linked commit. The checker adapts
+    scripts/check_lean.lean at 3b7352a1cb1d744586404448e49373862d1bb6f6 to include
+    the BookExtension modules and replay independent sums in parallel. It checks
+    the type against the registry statement, replays the proof declarations in
+    the Lean kernel and checks that the theorem uses only propext, Classical.choice
+    and Quot.sound. The serial version is Check.lean in the same directory. The
+    proof exceeds the repository size limit and takes several hours to check.
+submitted_by: laserbear
+date: 2026-12-19
+notes: >-
+  The theorem states the upper bound using only Mathlib definitions. An example
+  in the same file proves its equivalence to LeapsInBounds.BookRamsey.UpperBound
+  2 14 31 by Iff.rfl. In a hypothetical avoiding coloring, count extensions of
+  small labeled induced subgraphs. Combine unused page counts, their products,
+  squares of weighted extension counts and squares weighted by unused pages.
+  A search for integer multipliers gives a strictly negative coefficient on
+  every one of the 1301 representatives on eight vertices. Lean checks the
+  transitions and integer arithmetic. The red graph K_(15,15) matches the bound.
+  OpenAI Codex found and formalized this argument under laserbear's direction,
+  using the registry's BookRamseyWeighted lemmas.

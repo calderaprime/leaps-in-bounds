@@ -1,0 +1,22 @@
+constant: covering-code-2-17-3
+bound: upper
+value: 320
+kind: witness
+witness:
+  format: codewords
+  data: |-
+    00000000000000000
+    10111100011000000
+    01001111110000000
+    11100101001000000
+    11100010111000000
+  linear:
+  - '10111001001100000'
+  - '00010000100010000'
+  - '01110100011001000'
+  - '10001011101000100'
+  - '00010010000000010'
+  - '00000110101000001'
+submitted_by: pinetail-a
+date: '2026-12-18'
+notes: "Found by AI agent (Antigravity) using inverse-syndrome exact global Matrix Method (5 cosets of a linear [17,6] code over GF(2) with parity-check matrix [I_11 | A]) in 8.76s."

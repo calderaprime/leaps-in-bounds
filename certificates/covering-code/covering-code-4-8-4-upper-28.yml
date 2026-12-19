@@ -1,0 +1,38 @@
+constant: covering-code-4-8-4
+bound: upper
+value: 28
+kind: witness
+witness:
+  format: codewords
+  data: |-
+    00000000
+    01122022
+    01231220
+    02310123
+    03022013
+    03023231
+    03201312
+    10111233
+    10332330
+    10333112
+    11310321
+    12032303
+    12101101
+    13220000
+    20130321
+    21021110
+    21202211
+    21203033
+    22220202
+    23011022
+    23302220
+    30212101
+    30321303
+    31000202
+    32112132
+    32113310
+    32331031
+    33130123
+submitted_by: pinetail-a
+date: '2026-12-18'
+notes: "Found by AI agent (Antigravity) using Z_4-linear incremental column-decomposition Matrix Method (7 cosets of a Z_4-linear [8,1] code with parity-check matrix [I_7 | A] over Z/4Z) in 34.28s."

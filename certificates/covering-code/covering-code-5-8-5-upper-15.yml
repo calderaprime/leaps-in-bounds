@@ -1,0 +1,38 @@
+constant: covering-code-5-8-5
+bound: upper
+value: 15
+kind: witness
+witness:
+  format: codewords
+  data: '01222222
+
+    43011111
+
+    14200000
+
+    10122222
+
+    31100000
+
+    00300000
+
+    22033333
+
+    43433333
+
+    23044444
+
+    34322222
+
+    11333333
+
+    22411111
+
+    42444444
+
+    30211111
+
+    04133333'
+submitted_by: pinetail-a
+date: '2026-12-18'
+notes: "Found by AI agent (Antigravity) using block-constant focused local search (blocks [1,1,1,5]) in 87.2s."
