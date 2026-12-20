@@ -1,0 +1,16 @@
+# Module-form twin of the attested certificate degree-diameter-3-8-upper-760 in the registry. It is kept on this
+# branch only so that the registry's own checker (scripts/verify_certificates.py) can check the proof here: the
+# modules it imports total about 650 kB, over the registry's 500 kB evidence limit.
+constant: degree-diameter-3-8
+bound: upper
+value: 760
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.DegreeDiameterCubicMPV
+  theorem: LeapsInBounds.Proofs.DegreeDiameterCubicMPV.upper_3_8
+submitted_by: calderaprime
+date: 2026-12-19
+source: miller-pineda-2009
+notes: >-
+  Lean proof written by Claude (Claude Code), an AI agent, and checked by the Lean kernel. See the attested
+  certificate of the same name in the registry for the description.
