@@ -12108,3 +12108,10 @@ maharaj-2026:
   url: "https://arxiv.org/abs/2610.03760"
   notes: "Proves that Z_4-linear quaternary Preparata codes of length 2^m have Hamming covering radius 2 for odd m, so K_4(n, 2) <= 4^(n-m-1) for n >= 2^m; m = 3 is the octacode, giving K_4(8, 2) <= 256 (Corollary 10, improving 352). Table 2 lists a 48-word code showing K_4(6, 2) <= 48 (Proposition 12, improving 52). For n = 9 to 11 the corollary gives nothing better than earlier bounds."
   added_by: sc0ttbr0wn
+
+varfolomeev-2026-book-ramsey:
+  string: "R. Varfolomeev, The book Ramsey number R(B4, B7) = 22, Zenodo preprint (2026)."
+  date: "2026-12-11"
+  doi: "https://doi.org/10.5281/zenodo.25073636"
+  notes: "Not peer reviewed. Proves R(B4, B7) <= 22 (closing [22, 23] with the 21-vertex coloring of Lidicky, McKinley and Pfender) via a computer-assisted census of 199,424 cases plus histogram-tree, degree-7, and 9-regular checks (Python + C, reproducible via code/run.sh). Independently confirmed on 2026-12-19 by C. Hamilton (DOI 10.5281/zenodo.25435254, Hexagon 2612.04608) via a separate dual-encoder CaDiCaL LRAT + cake_lpr proof across 6,247 neighborhood cubes and a 15-case Second Petersen Neighborhood lemma."
+  added_by: hamiltoneyeinc
