@@ -1,0 +1,23 @@
+constant: degree-diameter-19-4
+bound: lower
+value: 28682
+kind: witness
+witness:
+  format: sparse6
+  file: degree-diameter-19-4-lower-28682.s6.xz
+submitted_by: calderaprime
+date: 2026-12-21
+source: rajiv-2026-09c
+notes: >-
+  A compound of six generalized quadrangles in the manner of R. Rajiv's Theorem 3 (Zenodo 10.5281/zenodo.23052995,
+  CC BY 4.0), built from the W(13) labelling in his witness data. Vertices 0 to 23799 are five copies of the incidence
+  graph of the symplectic quadrangle W(13), 2380 points and then 2380 lines each. Vertices 23800 to 28531 are the
+  incidence graph of its Payne derivation at a point x, a generalized quadrangle of order (12, 14): the 2197 points not
+  collinear with x, then 2535 lines (the 2366 lines not through x, and the 169 hyperbolic lines through x without x).
+  With six copies of W(13) the degrees of the compound don't balance; with one derived copy they do, at degree 19. Any
+  two of the six are joined by edges between points and lines and by edges that preserve type, mostly between equal
+  labels. Vertices 28532 to 28681 are attached on slots freed by cutting some of the type-preserving matchings, each to
+  one point and one line of all six quadrangles, and form a 7-regular graph among themselves. The point-line bijections
+  and the attachments were chosen by simulated annealing with an exact count of the far pairs. 19-regular of diameter 4.
+  Found and checked by Claude AI agents (Claude Code): all-pairs BFS with the registry's graph functions and two
+  independent BFS programs.
