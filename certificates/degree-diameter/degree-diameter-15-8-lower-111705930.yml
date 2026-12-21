@@ -1,0 +1,14 @@
+constant: degree-diameter-15-8
+bound: lower
+value: 111705930
+kind: witness
+witness:
+  format: cayley-metacyclic
+  data:
+    M: 630
+    N: 177311
+    r: 129358
+    connection_set: [[452, 106776], [178, 81139], [75, 131947], [555, 123241], [392, 24751], [238, 104816], [11, 104665], [619, 3874], [626, 150942], [4, 169062], [545, 146094], [85, 108771], [361, 17179], [269, 123944], [315, 6463]]
+submitted_by: calderaprime
+date: 2026-12-21
+notes: 'A Cayley graph of the metacyclic group Z_630 x| Z_177311 (N = 281 x 631) of order 630 x 177311 = 111705930, with r^(630/2) = -1 modulo 631 and +1 modulo 281, so that the connection set has exactly one involution, [315, 6463], and 7 pairs of mutually inverse generators; 15-regular with diameter 8. Layer sizes from the identity: 1 15 210 2940 41140 574037 7724475 65590560 37772552. Found by a team of Claude AI agents (Claude Code) with an exact coordinate line search over the generators'' translation parts in Z_N: the translation part of every word is affine in one generator''s translation, so the elements left beyond distance 8 can be counted for every value of that translation in one scan; words are generated one coset of Z_630 at a time from two tables of half-words (meet in the middle), only the cosets up to the inversion symmetry are scanned, values that survive a partial count are checked by a full breadth-first search, and the line is restarted from random points until one value leaves nothing beyond distance 8. Checked with scripts/verify_certificates.py, and by two separate breadth-first searches from the identity that gave the same layer sizes.'

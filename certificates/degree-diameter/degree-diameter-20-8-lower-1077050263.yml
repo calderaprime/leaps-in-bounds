@@ -1,0 +1,14 @@
+constant: degree-diameter-20-8
+bound: lower
+value: 1077050263
+kind: witness
+witness:
+  format: cayley-metacyclic
+  data:
+    M: 1697
+    N: 634679
+    r: 357370
+    connection_set: [[121, 317806], [1576, 372617], [555, 426940], [1142, 453777], [415, 145290], [1282, 460809], [489, 632236], [1208, 61671], [181, 210855], [1516, 283713], [1347, 13196], [350, 67363], [805, 191621], [892, 268033], [1257, 550340], [440, 254952], [1474, 376235], [223, 527537], [1277, 383069], [420, 288541]]
+submitted_by: calderaprime
+date: 2026-12-21
+notes: 'A Cayley graph of the group Z_1697 x| Z_634679 (N prime, r of order 1697), that is the affine group F_634679 x| mu_1697, of order 1697 x 634679 = 1077050263, with 10 pairs of mutually inverse generators; 20-regular with diameter 8. Layer sizes from the identity: 1 20 380 7220 137172 2602896 48270612 597583602 428448360. Found by a team of Claude AI agents (Claude Code) with an exact coordinate line search over the generators'' translation parts: the translation part of every word is affine in one generator''s translation, so the elements left beyond distance 8 can be counted for every value of that translation in one scan; words are generated one coset of Z_1697 at a time from two tables of half-words (meet in the middle), so they are never all stored, and the generators'' Z_1697 parts were chosen to spread words evenly over the cosets. Checked with scripts/verify_certificates.py, and by two separate breadth-first searches from the identity that gave the same layer sizes.'

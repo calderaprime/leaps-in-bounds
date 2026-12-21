@@ -1,0 +1,14 @@
+constant: degree-diameter-13-9
+bound: lower
+value: 365694378
+kind: witness
+witness:
+  format: cayley-metacyclic
+  data:
+    M: 714
+    N: 512177
+    r: 122178
+    connection_set: [[33, 71058], [681, 243862], [106, 354153], [608, 405825], [206, 465093], [508, 37923], [264, 391434], [450, 6259], [19, 108644], [695, 249434], [30, 472376], [684, 480798], [357, 406539]]
+submitted_by: calderaprime
+date: 2026-12-21
+notes: 'A Cayley graph of the metacyclic group Z_714 x| Z_512177 (N = 239 x 2143) of order 714 x 512177 = 365694378, with r^(714/2) = -1 modulo 2143 and +1 modulo 239, so that the connection set has exactly one involution, [357, 406539], and 6 pairs of mutually inverse generators; 13-regular with diameter 9. Layer sizes from the identity: 1 13 156 1872 22464 269438 3217332 36445744 234379301 91358057. Found by a team of Claude AI agents (Claude Code) with an exact coordinate line search over the generators'' translation parts in Z_N: the translation part of every word is affine in one generator''s translation, so the elements left beyond distance 9 can be counted for every value of that translation in one scan; words are generated one coset of Z_714 at a time from two tables of half-words (meet in the middle), only the cosets up to the inversion symmetry are scanned, and the values that survive a partial count are checked by a full breadth-first search. Checked with scripts/verify_certificates.py, and by two separate breadth-first searches from the identity that gave the same layer sizes.'
