@@ -1,0 +1,28 @@
+constant: cage-6-13
+bound: upper
+value: 471900
+kind: witness
+witness:
+  format: generator
+  file: cage-6-13-upper-471900.py
+  output: sparse6
+  output_sha256: "4c4c16dc85b7d1e74a1df4342558075a231fadec1bb032f52cceeb88c509e4da"
+  automorphisms: true
+submitted_by: calderaprime
+date: 2026-12-21
+notes: >-
+  A 6-regular graph of girth 13 obtained from the 6-regular graph X of girth 14 on 475,200 vertices of the certificate
+  cage-6-14-upper-475200 (the Cayley graph of the six icosahedral involutions phi j +- k, phi i +- j, i +- phi k modulo
+  the composite ideal 3 * P11 of Z[phi], whose group G is the index-2 subgroup of PGL(2, 9) x PGL(2, 11)) by deleting
+  3,300 vertices and adding 9,900 edges, equivariantly under H = {1} x PSL(2, 11), of order 660. H acts on X freely by
+  left multiplication. The generator deletes the H-orbits of five vertices; the six neighbours of each deleted vertex
+  are joined in three pairs, and the H-images of those 15 edges are added, so the graph stays 6-regular and keeps H as
+  automorphisms. The five vertices and 15 edges are listed in the file. They were found one orbit at a time by a
+  randomised greedy search: an orbit was removed only if its new edges could be chosen with no other path of length
+  at most 11 between the ends of any of them, so that the girth stays at least 13. The generator prints the left
+  multiplications by two generators of H, which leave 715 vertex orbits, and the checker searches from one vertex of
+  each. An independent breadth-first search in C from the 715 orbit representatives confirms that the graph is simple,
+  connected, 6-regular and of girth exactly 13, and that the two generators are automorphisms. The excision idea of
+  this form is Hashimoto's splice (Zenodo 24858352), which cage-6-13-upper-474540 applies to one orbit of 660 vertices
+  of the same X; here the deleted orbits are different and there are five of them. Found by Claude (Sonnet 5.6), an AI
+  agent. The generator takes about 3 s and 200 MB, and prints 11 MB.

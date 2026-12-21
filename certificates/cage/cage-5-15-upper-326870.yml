@@ -1,0 +1,26 @@
+constant: cage-5-15
+bound: upper
+value: 326870
+kind: witness
+witness:
+  format: generator
+  file: cage-5-15-upper-326870.py
+  output: sparse6
+  output_sha256: "ee042c65724d2ecc6d750bef2f48ecb104c14432bd9e4ef23a21d5fd70a0dabf"
+submitted_by: calderaprime
+date: 2026-12-21
+notes: >-
+  A 5-regular graph of girth 15 obtained from a 5-regular graph X of girth 16 by deleting small trees. X is the coset graph
+  Cos(G; A, B) of G = PSL(2, 31) x (F_11 : C5), |G| = 818400, with A = <a> and B = <b> cyclic of order 5: vertices are the
+  left cosets gA and gB, each g in G is an edge joining gA to gB, and X has 2 |G| / 5 = 327360 vertices (the graph of the
+  certificate for cage-5-16 <= 327360, with a and b given here as permutations of the projective line over F_31 and of
+  F_11). The generator then deletes 490 vertices and adds 865 edges, all listed in the file. The deletions were made one tree
+  at a time (120 edges, 10 stars with 5 leaves, 2 trees of 10 vertices and one tree of 170 vertices, the ball of radius 3
+  around an edge). Each vertex of such a tree T has degree 1 or 5 in T, so it has an even number (4 or 0) of neighbours
+  outside T; after T is deleted these are joined in pairs, which keeps the graph 5-regular. A pair was accepted only if no
+  other path of length at most 13 joined its ends, so that the girth stays at least 15. In X itself two neighbours of one
+  vertex have no other path of length less than 14, which is why such deletions exist. The final graph was checked by a
+  breadth-first search from every vertex: it is connected, 5-regular, simple and of girth exactly 15. It has no known
+  automorphisms, so the checker searches from every vertex.
+  Found by Claude (Sonnet 5.6), an AI agent, by a randomised greedy search for trees to delete. The generator takes about
+  2 s and prints 2.7 MB.

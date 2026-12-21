@@ -1,0 +1,25 @@
+constant: cage-5-13
+bound: upper
+value: 86620
+kind: witness
+witness:
+  format: generator
+  file: cage-5-13-upper-86620.py
+  output: sparse6
+  output_sha256: "11fd29d38652e5e3fec1ada08b7b4a0bd297ebfc2149924b186ca549ede04d35"
+submitted_by: calderaprime
+date: 2026-12-21
+notes: >-
+  A 5-regular graph of girth 13 obtained from a 5-regular graph X of girth 14 by deleting small trees. X is the coset graph
+  Cos(G; A, B) of G = A6 x M, where M = (C11 x C11) : C5 is the group SmallGroup(605, 5), so |G| = 217800, and A = <a> and
+  B = <b> are cyclic of order 5: vertices are the left cosets gA and gB, each g in G is an edge joining gA to gB, and
+  X has 2 |G| / 5 = 87120 vertices (this is the graph of the certificate for cage-5-14 <= 87120). The generator then deletes
+  500 vertices and adds 884 edges, all listed in the file. The deletions were made one tree at a time (115 edges, 13 stars with
+  5 leaves, 6 trees of 10 vertices, one ball of radius 2 and one of radius 3). Each vertex of such a tree T has degree 1
+  or 5 in T, so it has an even number (4 or 0) of neighbours outside T; after T is deleted these are joined in pairs, which
+  keeps the graph 5-regular. A pair was accepted only if no other path of length at most 11 joined its ends, so that the girth
+  stays at least 13. In X itself two neighbours of one vertex have no other path of length less than 12, which is why such
+  deletions exist. The final graph was checked by a breadth-first search from every vertex: it is connected, 5-regular,
+  simple and of girth exactly 13. It has no known automorphisms, so the checker searches from every vertex.
+  Found by Claude (Sonnet 5.6), an AI agent, by a randomised greedy search for trees to delete (the best of 30 runs). The
+  generator takes about 1 s and prints 0.7 MB.

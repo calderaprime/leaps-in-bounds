@@ -1,0 +1,22 @@
+constant: cage-4-14
+bound: upper
+value: 7680
+kind: witness
+witness:
+  format: generator
+  file: cage-4-14-upper-7680.py
+  output: sparse6
+  output_sha256: "2e836b62179e8ada976450b749d65f5aee25d516205909057dc1348ecd263cbb"
+  automorphisms: true
+submitted_by: calderaprime
+date: 2026-12-21
+notes: >-
+  The arc-transitive coset graph of a solvable group G = <a, t> of order 30720, where a has order 4 and t is an involution.
+  The generator gives a and t as permutations of 197 points. With A = <a>, the vertices are the 7680 left cosets gA, and gA
+  is joined to g a^i t A for i = 0, 1, 2, 3. The graph is 4-regular and connected. G acts by left multiplication,
+  transitively on the vertices; the generator prints the left multiplications by a and t, which generate G, so the checker
+  searches from one vertex. The derived series of G has orders 30720, 3840, 256, 16, 1, and G/G' is C2 x C4. An independent
+  Python program that builds the graph finds girth exactly 14 by breadth-first search from every vertex.
+  Found by Claude (Sonnet 5.6), an AI agent, by enumerating quotients of the free product C4 * C2 through iterated
+  extensions by irreducible modules (a chain of elementary abelian layers 2, 2, 3, 2^2, 2^2, 2^2, 2, 2, 5, 2) and testing
+  each quotient's coset graph. The generator takes under 1 s and prints 0.1 MB.
