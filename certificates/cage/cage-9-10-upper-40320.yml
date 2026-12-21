@@ -1,0 +1,25 @@
+constant: cage-9-10
+bound: upper
+value: 40320
+kind: witness
+witness:
+  format: generator
+  file: cage-9-10-upper-40320.py
+  output: sparse6
+  output_sha256: "88d4a8dc78a5153d308dd43e189ab15020aab87df5c06fd72d293823ba3c94cc"
+  automorphisms: true
+submitted_by: calderaprime
+date: 2026-12-21
+notes: >-
+  The bipartite double cover of a Cayley graph of PSL(3,4) on nine involutions. Let U be the Hermitian unital
+  x^3 + y^3 + z^3 = 0 of the projective plane over F4 = {0, 1, w, w^2} (nine points), and for p in U let s_p = I + w p p*,
+  where p* is the conjugate transpose of p; s_p is an elation with centre p and axis the tangent of U at p. The vertices
+  are the pairs (x, side) with x in PSL(3,4) and side 0 or 1, and (x, 0) is joined to (x s_p, 1) for p in U: 40320 vertices,
+  9-regular. The Cayley graph x -- x s_p itself has girth 9, so it has no closed walk of length at most 8 without
+  backtracking; a cycle of the double cover has even length and projects to such a walk, hence the girth of the cover is at
+  least 10. The generator prints as automorphisms the nine maps (x, side) -> (s_p x, side) and the exchange of the two
+  sides; together they are transitive on the vertices, so the checker searches from one vertex. An independent C program
+  finds the graph simple, connected, 9-regular and of girth exactly 10, and checks the automorphisms.
+  Found by Claude (Opus 5.6), an AI agent, by enumerating quotients of the free product (C3 x C3) * C2 that are invariant
+  under a group of order 4 acting on C3 x C3, and testing their coset graphs; the description over PSL(3,4) was derived
+  from the hit afterwards. The generator takes about 3 s and prints 2.8 MB.

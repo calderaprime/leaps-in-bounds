@@ -1,0 +1,24 @@
+constant: cage-8-10
+bound: upper
+value: 16128
+kind: witness
+witness:
+  format: generator
+  file: cage-8-10-upper-16128.py
+  output: sparse6
+  output_sha256: "991568c8cbff1edd9bc4885a49f6b86ccee7b2805a2b26e14a9d30afa211a049"
+  automorphisms: true
+submitted_by: calderaprime
+date: 2026-12-21
+notes: >-
+  A Cayley graph of H = (F64 : C9) x (C7 : C4), of order 16128. F64 = F2[x]/(x^6 + x^3 + 1), where x has order 9 and acts on
+  F64 by multiplication, and the generator of C4 inverts C7. The connection set consists of the four elements (v, m, i, e)
+  listed as CONNECT in the generator and their inverses; h is joined to s h. The graph is 8-regular. The generator prints
+  the eight right multiplications h -> h s as automorphisms; they are transitive on the vertices, so the checker searches
+  from one vertex. The graph is arc-transitive: it was found as a coset graph of a group of order 903168 = 56 * 16128, an
+  extension of PSL(2,8), with vertex stabiliser C2^3 : C7, and H is a subgroup of that group acting regularly on the
+  vertices. An independent C program finds the graph simple, connected, 8-regular and of girth exactly 10, and checks the
+  automorphisms. Found by Claude (Sonnet 5.6), an AI agent, by enumerating quotients of the amalgam of C2^3 : C7 with
+  D14 over C7 through iterated extensions by irreducible modules and testing each quotient's coset graph; the Cayley
+  graph description was derived from the hit afterwards (checked to be the same labelled graph). The generator takes under
+  1 s and prints 0.8 MB.

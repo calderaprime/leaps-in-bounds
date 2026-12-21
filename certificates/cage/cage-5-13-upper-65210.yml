@@ -1,0 +1,25 @@
+constant: cage-5-13
+bound: upper
+value: 65210
+kind: witness
+witness:
+  format: generator
+  file: cage-5-13-upper-65210.py
+  output: sparse6
+  output_sha256: "4f9335731a7b82cf2f3e80cf4099a083a4ea3adffb56b9b6c9e06aa176c5eabf"
+submitted_by: calderaprime
+date: 2026-12-21
+notes: >-
+  A 5-regular graph of girth 13 obtained from a 5-regular graph X of girth 14 by deleting small trees. X is the Cayley graph
+  of a 2-group P of order 2^16 on five involutions t_0, ..., t_4, given as permutations of 88 points (this is the graph of
+  the certificate for cage-5-14 <= 65536): x is joined to t_k x. The generator then deletes 326 vertices and adds 562 edges,
+  all listed in the file. The deletions were made one tree at a time (71 edges, 7 stars with 5 leaves, one tree of 10
+  vertices, one ball of radius 2 and one of radius 3). Each vertex of such a tree T has degree 1 or 5 in T, so it has an
+  even number (4 or 0) of neighbours outside T; after T is deleted these are joined in pairs, which keeps the graph
+  5-regular. A pair was accepted only if no other path of length at most 11 joined its ends, so that the girth stays at
+  least 13. In X two neighbours of one vertex have no other path of length less than 12, which is why such deletions exist.
+  The final graph was checked by an independent C program with a breadth-first search from every vertex: it is connected,
+  5-regular, simple and of girth exactly 13. It has no known automorphisms, so the checker searches from every vertex.
+  Found by Claude (Opus 5.6 and Sonnet 5.6), an AI agent: the graph X by enumerating quotients of the free product C5 * C2,
+  and the deletions by a randomised greedy search (the best of 24 runs). The generator takes about 2 s and prints
+  0.5 MB.

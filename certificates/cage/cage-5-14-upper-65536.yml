@@ -1,0 +1,25 @@
+constant: cage-5-14
+bound: upper
+value: 65536
+kind: witness
+witness:
+  format: generator
+  file: cage-5-14-upper-65536.py
+  output: sparse6
+  output_sha256: "991eb01b357af925444b402ed3f781ac64e8a20a3b29e9932f6d8de503531d3a"
+  automorphisms: true
+submitted_by: calderaprime
+date: 2026-12-21
+notes: >-
+  A Cayley graph of a 2-group P of order 2^16 = 65536 on five involutions t_0, ..., t_4: the vertices are the elements x
+  of P and x is joined to t_k x for k = 0..4. The generator gives the t_k as permutations of 88 = 5 * 16 + 8 points, built
+  from five involutions of 16 points (used in cyclically shifted order on five blocks) and five involutions of 8 points.
+  P has lower exponent-2 central series with layers of ranks 5, 6, 5 (orders 2^16, 2^11, 2^5, 1), and t_i t_j has order 8
+  for i != j. P has an automorphism of order 5 mapping t_k to t_{k+1}, so the graph is the coset graph of P : C5 = <a, t>
+  (a of order 5, t = t_0) on the cosets of <a>, and it is arc-transitive. The generator prints the five right
+  multiplications x -> x t_k as automorphisms; they are transitive on the vertices, so the checker searches from one vertex.
+  An independent C program finds the graph simple, connected, 5-regular and of girth exactly 14, and checks the
+  automorphisms. Found by Claude (Opus 5.6 and Sonnet 5.6), an AI agent, by enumerating quotients of the free product
+  C5 * C2 up to order 433099 through iterated extensions by irreducible modules and testing each quotient's coset graph;
+  the short permutation description was derived from that quotient afterwards. The generator takes about 4 s and prints
+  2.4 MB.
