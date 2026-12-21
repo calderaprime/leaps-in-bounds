@@ -157,10 +157,17 @@ class GeneratorOutput:
 
     def lines(self) -> Iterator[str]:
         """The output, line by line, without line endings."""
-        rest = b""
+        # The chunks of a line so far, joined only once it's complete: a line
+        # can be a whole graph, and joining it at each chunk is quadratic
+        parts = []
         for chunk in self.chunks():
-            *lines, rest = (rest + chunk).split(b"\n")
-            yield from self._decode(lines)
+            *lines, rest = chunk.split(b"\n")
+            if lines:
+                lines[0] = b"".join([*parts, lines[0]])
+                parts = []
+                yield from self._decode(lines)
+            parts.append(rest)
+        rest = b"".join(parts)
         if rest:
             yield from self._decode([rest])
 
