@@ -261,7 +261,6 @@ A witness can give automorphisms of its graph (see the Cages section of `certifi
 - Araujo-Pardo-Balbuena-Héger 2010, Theorem 4, gives 1958400 for (15,12), not the survey's 1957376.
 - Exoo 1996 (EJC 3, #R30) gives cubic graphs of girths 14, 15, 16 on 492, 1120 and 1400 vertices, which it calls smallest known, but Hoare's 406, S(31)'s 620 and Biggs's 990 were smaller.
 - Royle's page dates several records earlier than the sources first used: (4,7) 76, 70, 67; (5,7) 272, 160, 152; (6,7) 504, 294; (7,7) 1332; (4,9) 504, 275; (8,5) 80 (Royle 2001); (12,5) 203; (4,10) 384. Its girth-5 entries before 2001 for k >= 8 are worse than Brown 1967.
-- No graph was found for Exoo's 2012 value (5,10) 1296.
 
 ## Untried
 

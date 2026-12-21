@@ -1,0 +1,21 @@
+constant: book-ramsey-10-12
+bound: lower
+value: 45
+kind: witness
+witness:
+  format: graph6
+  data: 'khEILFPYLgzPzP\gvYMzPZlEvYIvYHZlCUzPavYGBQzoEduoEduwBQzM?sntoEdmv?YUzm?sdrm?sdtv?YQx\oEcmJm?sdsmwBAVH\oFCmh\oDCmsmw?aVLJm@Gdph\oHCmEdvAcQwLJmLGdoLJm\GdoEdvMcQw'
+submitted_by: weiwenlan
+date: 2026-12-19
+source: wesley-2024
+notes: >-
+  Wesley's 2-block-circulant graph for R(B_10, B_12) >= 45 (arXiv:2410.03625v1, Appendix A):
+  two copies of Z_22 with D11 = {1, 5, 7, 8, 10, 11, 12, 14, 15, 17, 21}, D12 = {1, 2, 3, 5, 6, 7,
+  9, 12, 14, 15} and D22 the complement of D11 in Z_22 minus 0. Vertex x of the first block is
+  vertex x here, and vertex x of the second block is 22 + x; x in the first block is joined to y
+  in the second when y - x is in D12. A graph on 44 vertices with 451 edges and degrees 20 and 21.
+  The ends of every edge have at most 9 common neighbours, and the ends of every non-edge at most
+  11 common non-neighbours. Built from the paper's sets by GitHub Copilot CLI (Claude Opus 5.5, an
+  AI agent), for weiwenlan; it is the same graph6 string as the witness of
+  book-ramsey-10-13-lower-45, which uses this graph by monotonicity. With the upper bound of Dai
+  and Lin (2026), R(B_10, B_12) = 45. Not a new result: the construction and bound are Wesley's.

@@ -1,0 +1,19 @@
+constant: book-ramsey-1-12
+bound: lower
+value: 27
+kind: witness
+witness:
+  format: graph6
+  data: 'Y?????????????~~~~v~{~~b~}F~{F~{B~}?~~_F~{?^~o?~~_?~~_??'
+submitted_by: weiwenlan
+date: 2026-12-19
+source: rousseau-sheehan-1978
+notes: >-
+  The complete bipartite graph K_{13,13}, vertices 0-12 on one side and 13-25 on the other. It has
+  no triangle, so the ends of every edge have 0 common neighbours (no B_1). The ends of every
+  non-edge lie on the same side and have the other 11 vertices of that side as their common
+  non-neighbours, fewer than 12, so the complement, two disjoint copies of K_13, has no B_12. This
+  is the lower bound of r(B_1, B_n) = 2n + 3, Rousseau and Sheehan (1978, Theorem 1, p. 81), for n =
+  12. Built from this description by GitHub Copilot CLI (Claude Opus 5.5, an AI agent), for
+  weiwenlan. Not a new result: the value is Rousseau and Sheehan's. The paper wasn't available to
+  confirm which graph it uses; this is the standard one.

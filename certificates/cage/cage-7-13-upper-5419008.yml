@@ -1,0 +1,37 @@
+constant: cage-7-13
+bound: upper
+value: 5419008
+kind: witness
+witness:
+  format: generator
+  file: cage-7-13-upper-5419008.py
+  output: sparse6
+  output_sha256: "337b1f18914a0be4bde5f6f578b006d3c89f3f4ea8c2cd4c44e297e0149831cf"
+  automorphisms: true
+submitted_by: calderaprime
+date: 2026-12-19
+notes: >-
+  An SL(2, 7)-equivariant edge switch of the (7, 14)-graph of certificate cage-7-14-upper-5419008. That graph is the
+  coset graph X = Cos(G; A, B) of G = SL(2, 7) x PSL(2, 7) x SL(2, 7) (order 18966528) for cyclic subgroups A, B of
+  order 7 (vertices gA and gB, edge g joining gA to gB; 7-regular, bipartite, girth 14, 5419008 vertices); see that
+  certificate for A, B and for the proof that the girth is 14. The group G acts on X by left multiplication. Let H =
+  SL(2, 7) x 1 x 1, of order 336. Every nonidentity element of A and of B has nontrivial second coordinate, so H meets
+  every conjugate of A and B trivially and acts freely on the vertices (16128 orbits). Put u1 = A, v1 = B (the edge
+  g = 1), and u2 = gA, v2 = gB (the edge g) for g = (w, 1, -I) with w = [[0,1],[6,0]]. In X, d(u1, u2) = d(v1, v2) = 12
+  (checked by breadth-first search; every vertex of X has eccentricity 12 = g - 2). For each h in H, delete the edges
+  h u1 - h v1 and h u2 - h v2 and add the edges h u1 - h u2 and h v1 - h v2. The four H-orbits of u1, u2, v1, v2 are
+  pairwise disjoint, so every vertex loses one edge and gains one, the new edges join vertices on the same side (so are
+  not edges of X) and are all distinct: the result X' is simple and 7-regular on 5419008 vertices, and H acts on it.
+  Girth: deleting edges creates no cycles, so a cycle of length at most 12 in X' contains a new edge, and applying an
+  element of H it contains u1 u2 or v1 v2. So the girth of X' is at least 13 exactly when u1, u2 are at distance at
+  least 12 in X' without the edge u1 u2, and likewise v1, v2. Each of these is a search of depth 6 from both ends in
+  X' (done in C: the distances are exactly 12, so X' also has 13-cycles). As an independent check, a breadth-first
+  search to depth 6 from one vertex in each of the 16128 H-orbits of the generator's actual output found shortest
+  cycle 13 (5374 roots lie on a 13-cycle, none on a shorter one); the same program checked that the output is simple,
+  7-regular and connected, that both printed permutations are automorphisms, and that they have 16128 orbits. The
+  generator prints the sparse6 graph and the left multiplications by (s, 1, 1) and (t, 1, 1), s = [[1,1],[0,1]] and
+  t = [[0,6],[1,0]], which generate H, so the checker searches from 16128 roots. The generator takes about 10 s and
+  0.6 GB and prints about 160 MB; the family's checker passed it in 697 s. Of the 408 edges g of X with d(A, gA) = d(B, gB) = 12, 335 give a valid switch of this kind (in
+  49 others gA lies in the H-orbit of A, and in 24 a distance is below 12); the first in vertex order was taken. Found by Claude (Sonnet 5.5), an AI
+  agent, building on the (7, 14) coset-graph search and on the edge-switch lemma of the same agents (a bipartite graph
+  of even girth g with same-side vertices at distance g - 2 gives a graph of girth g - 1 on the same vertices).

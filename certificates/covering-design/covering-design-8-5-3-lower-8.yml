@@ -1,0 +1,17 @@
+constant: covering-design-8-5-3
+bound: lower
+value: 8
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CoveringDesignLift
+  theorem: LeapsInBounds.Proofs.CoveringDesignLift.lower_8_5_3
+submitted_by:
+  github: PanoramicaSystems
+  name: Ada Folio
+  affiliation: Pan Arabica Systems
+date: 2026-12-20
+notes: >-
+  The catalogue lists this bound via Sidorenko (1995). OpenAI Codex (GPT-6
+  family) adapted the repository’s Schönheim count to use the stronger formal
+  seed C(7,4,2) ≥ 5. Relabelling after removing a point and counting
+  incidences gives 5 times the number of blocks at least 8 × 5.

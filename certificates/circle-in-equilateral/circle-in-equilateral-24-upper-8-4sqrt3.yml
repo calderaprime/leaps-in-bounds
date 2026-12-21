@@ -1,0 +1,44 @@
+constant: circle-in-equilateral-24
+bound: upper
+value: '8+4\sqrt{3}'
+kind: witness
+witness:
+  format: points
+  data: |
+    \sqrt{3}, 1
+    2+\sqrt{3}, 1
+    4+\sqrt{3}, 1
+    4+3\sqrt{3}, 1
+    6+3\sqrt{3}, 1
+    8+3\sqrt{3}, 1
+    4+2\sqrt{3}, 2
+    1+\sqrt{3}, 1+\sqrt{3}
+    3+\sqrt{3}, 1+\sqrt{3}
+    5+3\sqrt{3}, 1+\sqrt{3}
+    7+3\sqrt{3}, 1+\sqrt{3}
+    3+2\sqrt{3}, 2+\sqrt{3}
+    5+2\sqrt{3}, 2+\sqrt{3}
+    2+\sqrt{3}, 1+2\sqrt{3}
+    6+3\sqrt{3}, 1+2\sqrt{3}
+    2+2\sqrt{3}, 2+2\sqrt{3}
+    4+2\sqrt{3}, 2+2\sqrt{3}
+    6+2\sqrt{3}, 2+2\sqrt{3}
+    2+2\sqrt{3}, 4+2\sqrt{3}
+    4+2\sqrt{3}, 4+2\sqrt{3}
+    6+2\sqrt{3}, 4+2\sqrt{3}
+    3+2\sqrt{3}, 4+3\sqrt{3}
+    5+2\sqrt{3}, 4+3\sqrt{3}
+    4+2\sqrt{3}, 4+4\sqrt{3}
+submitted_by: weiwenlan
+date: 2026-12-19
+source: graham-lubachevsky-1995
+notes: >-
+  Graham and Lubachevsky's best packing of 24 disks (1995, Figure 3.3, t24a), whose centers have
+  minimum distance d = 0.174457630187010 in a triangle of unit side. That is 1/(4 + sqrt(3)), so
+  for unit circles the side is s = 2/d + 2 sqrt(3) = 8 + 4 sqrt(3) exactly. GitHub Copilot CLI
+  (Claude Opus 5.5, an AI agent), for weiwenlan, found the arrangement again by maximizing the
+  minimum distance of 24 points in the triangle with SLSQP from 4,500 random starts; the best
+  result, found more than 100 times, agrees with the paper's d to 15 digits. Scaled to unit
+  circles, every center is a + b sqrt(3) with integers a and b, written here exactly. An exact
+  check finds 45 contacts between disks and 18 with the sides, the 63 bonds of the paper's figure.
+  Not a new packing: the arrangement and value are Graham and Lubachevsky's.

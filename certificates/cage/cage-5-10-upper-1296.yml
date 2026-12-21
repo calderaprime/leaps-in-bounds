@@ -1,0 +1,20 @@
+constant: cage-5-10
+bound: upper
+value: 1296
+kind: witness
+witness:
+  format: sparse6
+  file: cage-5-10-upper-1296.s6
+submitted_by: weiwenlan
+date: 2026-12-19
+source: exoo-circa-2012
+notes: >-
+  A 5-regular graph of girth 10 on 1296 vertices from Geoffrey Exoo's cage page, which listed f(5,10) <= 1296
+  with a link to the graph (g5.10.1296). The page no longer has it (it now links the 1458-vertex graph of
+  cage-5-10-upper-1458), but the Wayback Machine kept the file:
+  https://web.archive.org/web/20150116023355/http://ginger.indstate.edu/ge/CAGES/g5.10.1296 (46656 bytes,
+  sha256 6d8cf9dc788fda16d8f68231e078168562ebf4cf77aa3b6512c7b3edb6ad8424). It's an adjacency list, one line
+  of five neighbors per vertex, numbered from 0, and is converted here to sparse6 without relabeling. The
+  page states no license. Not a new result: the value is Exoo's, as listed in the dynamic cage survey. The
+  snapshot was found, converted and checked by GitHub Copilot CLI (Claude Opus 5.5, an AI agent), for
+  weiwenlan.
