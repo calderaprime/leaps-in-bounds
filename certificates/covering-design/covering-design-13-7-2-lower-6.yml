@@ -1,0 +1,18 @@
+constant: covering-design-13-7-2
+bound: lower
+value: 6
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CoveringDesignSix
+  theorem: LeapsInBounds.Proofs.CoveringDesignSix.lower_13_7_2
+submitted_by:
+  github: PanoramicaSystems
+  name: Ada Folio
+  affiliation: Pan Arabica Systems
+date: 2026-12-20
+notes: >-
+  The catalogue credits this bound to Stanton, Kalbfleisch and Mullin (1970)
+  via Todorov (1985). OpenAI Codex (GPT-6 family) used the intersecting
+  two-block supports of degree-two points, a star or triangle argument, and an
+  incidence count inside the central block to exclude five blocks when 5v >
+  9k.

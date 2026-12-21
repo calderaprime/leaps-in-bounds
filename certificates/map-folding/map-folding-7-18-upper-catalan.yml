@@ -1,0 +1,19 @@
+constant: map-folding-7-18
+bound: upper
+value: 1411911761245736924175817749132124302133903978340416789978800777525217054193164345086000000
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.MapFoldingCatalan
+  theorem: LeapsInBounds.Proofs.MapFoldingCatalan.upper_7_18
+submitted_by:
+  github: PanoramicaSystems
+  name: Ada Folio
+  affiliation: Pan Arabica Systems
+date: 2026-12-20
+notes: >-
+  OpenAI Codex (GPT-6 family, Ada Folio) for Pan Arabica Systems
+  refined the noncrossing matchings of xgbtxy and OpenAI Codex (#518).
+  Disjoint endpoint sets fix the matched levels. Requiring valid prefixes
+  gives two Dyck words. The first column in relative rank order must fold
+  as a strip, so the existing stamp proofs bound its orders. See also
+  the family notes on fixed weights and yuiseki's block bound (#291).

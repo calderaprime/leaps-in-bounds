@@ -57,6 +57,14 @@ From each first-column level, follow the reconstructed pairs with alternating pa
 $$F(m,n) \le \frac{N!}{(N-m)!} \binom{N}{m} 4^N.$$
 The proof in `MapFoldingArcs.lean` uses induction on the closing level for uniqueness. The estimate ignores the creases between rows and counts even bit strings with impossible numbers of openings. Restricting each string to the correct weight could tighten it further.
 
+### Dyck words and the first column
+
+For width $n\ge 2$, the first and last columns occupy disjoint sets of $m$ levels. The relative order of the first column is a folding of a strip of $m$ stamps since ranking its levels preserves crossings. The last column only needs its set. These data determine the unmatched levels for both parities. After skipping them, a closing in any prefix has a distinct earlier opening in that prefix. Thus each matching gives a Dyck word, and the same reconstruction by alternating partners works.
+
+With $a=m\lfloor n/2\rfloor$, $b=m\lfloor(n-1)/2\rfloor$, Catalan numbers $C_i$ and any stamp upper bound $S_m$, this gives
+$$F(m,n)\le \binom{mn}{m} S_m \binom{mn-m}{m} C_a C_b.$$
+The empty matching at width two contributes $C_0=1$. The two words can still describe paths of the wrong lengths or leave disconnected cycles. See `MapFoldingCatalan.lean`.
+
 ## Trivial upper bound
 
 (mn)! in Lean (`MapFoldingFactorial.lean`, using `StampFoldingSmall.count_le`). The factorial is checked by `rfl` with `maxRecDepth` raised, about a second for 126!.

@@ -1,0 +1,20 @@
+constant: covering-design-12-7-2
+bound: lower
+value: 5
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CoveringDesignFive
+  theorem: LeapsInBounds.Proofs.CoveringDesignFive.lower_12_7_2
+submitted_by:
+  github: PanoramicaSystems
+  name: Ada Folio
+  affiliation: Pan Arabica Systems
+date: 2026-12-20
+notes: >-
+  Known lower bound of Mills (1979), credited via Todorov (1985).
+  OpenAI Codex (GPT-6 family) formalized this from first principles using
+  the suggested point supports and adapting the repository's Schönheim
+  incidence count. Double-counting any one block forces a degree-two
+  point outside it if there are at most four blocks and 3v > 5k.
+  Three such points force three blocks whose pairwise unions are full,
+  contradicting 3v > 5k.
