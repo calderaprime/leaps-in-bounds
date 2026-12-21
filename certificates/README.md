@@ -403,6 +403,33 @@ Witnesses can certify lower bounds only. A witness for `R_k(3) >= n` is a colori
 - `format: edge-coloring`: a string of `(n - 1)(n - 2) / 2` colors, those of the edges `(0, 1), (0, 2), …, (0, n - 2), (1, 2), …, (n - 3, n - 2)` in that order, with no monochromatic triangle.
 - `format: coloring`: a string of `n - 2` colors, those of the differences `1, …, n - 2`, where the edge between `u` and `v` gets the color of `|u - v|`. A triangle `a < b < d` is monochromatic when `b - a`, `d - b` and their sum `d - a` have the same color, so this is a Schur coloring of `1, …, n - 2`, and a witness for `S(k) >= n - 2` is also one for `R_k(3) >= n`.
 
+### Finite unions numbers: `finite-unions-{m}-{k}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/FiniteUnions.lean`](../formal/LeapsInBounds/Statements/FiniteUnions.lean), where a coloring of the subsets of a set of `n` elements is a function `c : Finset (Fin n) → Fin k` (the color of the empty set doesn't matter), and `m` subsets are a function `X : Fin m → Finset (Fin n)`, with the union of those indexed by `I : Finset (Fin m)` written `I.biUnion X`:
+
+- `LowerBound m k n` means `FU_m(k) >= n`: some coloring of the subsets of a set of `n - 1` elements with `k` colors has no `m` pairwise disjoint nonempty subsets whose unions, of one or more of them, all have the same color.
+- `UpperBound m k n` means `FU_m(k) <= n`: every such coloring of the subsets of a set of `n` elements has `m` such subsets.
+
+For `m = 2`, these are two disjoint nonempty subsets `X` and `Y` such that `X`, `Y` and `X ∪ Y` have the same color.
+
+Witnesses can certify lower bounds only, and are checked only for `m = 2` so far. A coloring of all `2^(n - 1) - 1` nonempty subsets is too large to give or check beyond small `n`, so a witness gives one whose color depends only on how many elements a subset has in each of a few blocks. A witness for `FU_2(k) >= n` uses `format: block-coloring`, with `blocks`, the sizes `s_1, …, s_r` of the blocks, summing to `n - 1`. The data is a string of `(s_1 + 1) ⋯ (s_r + 1) - 1` colors from `0` to `k - 1` (see [Colorings](#colorings)), those of the nonzero vectors `(a_1, …, a_r)` with `0 <= a_i <= s_i`, in lexicographic order: the color of every subset with `a_i` elements in block `i`. Two disjoint subsets with vectors `a` and `b` exist exactly when `a + b <= s`, and their union has vector `a + b`, so the checker checks that no nonzero `a` and `b` with `a + b <= s` have `a`, `b` and `a + b` of the same color. It takes a fraction of a second for tens of thousands of vectors.
+
+With one block, of size `n - 1`, the color depends only on a subset's size, and the data is a Schur coloring of `1, …, n - 1`, so a witness for `S(k) >= n - 1` gives one for `FU_2(k) >= n`. With `n - 1` blocks of size 1, the data is the color of every subset, in the order of their binary representations, with the first element as the most significant bit. For example, `FU_2(2) >= 5`, from the Schur coloring `0110`, either way:
+
+```yaml
+witness:
+  format: block-coloring
+  blocks: [4]
+  data: '0110'
+```
+
+```yaml
+witness:
+  format: block-coloring
+  blocks: [1, 1, 1, 1]
+  data: '001011101111110'
+```
+
 ### Three-color Ramsey numbers: `three-color-ramsey-{r}-{s}-{t}`
 
 Formal statements are in [`formal/LeapsInBounds/Statements/ThreeColorRamsey.lean`](../formal/LeapsInBounds/Statements/ThreeColorRamsey.lean), where an edge coloring of `K_n` is a function `c : Fin n → Fin n → Fin 3`, with `c a b` the color of the edge between `a < b`:

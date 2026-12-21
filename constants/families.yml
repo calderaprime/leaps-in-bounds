@@ -527,6 +527,21 @@ multicolor-ramsey-triangle:
   parameter_values: [[[3, 9]]]
   added_by: daniel-munro
 
+finite-unions:
+  name: "Finite unions numbers"
+  description: "The finite unions number $FU_m(k)$ is the smallest number $n$ such that every coloring of the nonempty subsets of $\\{1, \\ldots, n\\}$ with $k$ colors has $m$ pairwise disjoint nonempty subsets whose unions (of one or more of them) all have the same color. For $m = 2$, these are two disjoint nonempty subsets $X$ and $Y$ such that $X$, $Y$ and $X \\cup Y$ all have the same color."
+  external_ids:
+    msc: 05D10
+  display_type: grid
+  display_rows: [2]
+  display_columns: [1, 2, 3, 4, 5]
+  id_template: "finite-unions-{m}-{k}"
+  name_template: "Finite unions number $FU_{{{m}}}({k})$"
+  description_template: "The smallest number $n$ such that every coloring of the nonempty subsets of $\\{{1, \\ldots, n\\}}$ with ${k}$ colors has ${m}$ pairwise disjoint nonempty subsets whose unions (of one or more of them) all have the same color."
+  parameters: [m, k]
+  parameter_values: [[2, [1, 5]]]
+  added_by: flound1129
+
 three-color-ramsey:
   name: "Three-color Ramsey numbers"
   description: "The three-color Ramsey number $R(r,s,t)$ is the smallest number $n$ such that any coloring of the edges of the complete graph $K_n$ with three colors contains a monochromatic $K_r$ in the first color, a monochromatic $K_s$ in the second color or a monochromatic $K_t$ in the third color. It doesn't change when $r$, $s$ and $t$ are permuted, so only $r \\le s \\le t$ are listed. $R(3,3,3)$ is in the family of multicolor Ramsey numbers for triangles, as $R_3(3)$. The table covers $t \\le 10$, and $t \\le 16$ for $R(3,3,t)$."

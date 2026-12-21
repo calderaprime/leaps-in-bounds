@@ -31,6 +31,7 @@
 - msc: "05D"
   name: "Extremal combinatorics"
   families:
+    - finite-unions
     - multicolor-ramsey-triangle
     - ramsey
     - ramsey-multiplicity
