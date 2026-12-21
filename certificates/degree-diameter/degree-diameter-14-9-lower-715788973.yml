@@ -1,0 +1,14 @@
+constant: degree-diameter-14-9
+bound: lower
+value: 715788973
+kind: witness
+witness:
+  format: cayley-metacyclic
+  data:
+    M: 1171
+    N: 611263
+    r: 192751
+    connection_set: [[470, 14245], [701, 566464], [483, 495085], [688, 603504], [479, 515996], [692, 345060], [515, 137081], [656, 114244], [983, 401408], [188, 563206], [76, 140220], [1095, 121496], [227, 267297], [944, 605642]]
+submitted_by: calderaprime
+date: 2026-12-21
+notes: 'A Cayley graph of the metacyclic group Z_1171 x| Z_611263 (N = 611263, a prime) of order 1171 x 611263 = 715788973, whose connection set is 7 pairs of mutually inverse generators; 14-regular with diameter 9. Layer sizes from the identity: 1 14 182 2366 30758 399794 5178102 63986670 456627340 189563746. Found by a team of Claude AI agents (Claude Code) with an exact coordinate line search over the generators'' translation parts in Z_N: the translation part of every word is affine in one generator''s translation, so the elements left beyond distance 9 can be counted for every value of that translation in one scan; words are generated one coset of Z_1171 at a time from two tables of half-words (meet in the middle), only the cosets up to the inversion symmetry are scanned, and the values that survive a partial count are checked by a full breadth-first search. Checked with scripts/verify_certificates.py, and by two separate breadth-first searches from the identity that gave the same layer sizes.'

@@ -1,0 +1,14 @@
+constant: degree-diameter-15-9
+bound: lower
+value: 1333237986
+kind: witness
+witness:
+  format: cayley-metacyclic
+  data:
+    M: 1062
+    N: 1255403
+    r: 505991
+    connection_set: [[195, 321219], [867, 1176617], [229, 35950], [833, 892877], [94, 1241552], [968, 349847], [481, 1031334], [581, 119928], [96, 756519], [966, 1037717], [403, 1197892], [659, 265555], [589, 881595], [473, 844440], [531, 119281]]
+submitted_by: calderaprime
+date: 2026-12-21
+notes: 'A Cayley graph of the metacyclic group Z_1062 x| Z_1255403 (N = 1181 x 1063) of order 1062 x 1255403 = 1333237986, with exactly one involution, [531, 119281], and 7 pairs of mutually inverse generators in the connection set; 15-regular with diameter 9. Layer sizes from the identity: 1 15 210 2940 41160 575919 8030660 107309149 843063680 374214252. Found by a team of Claude AI agents (Claude Code) with an exact coordinate line search over the generators'' translation parts in Z_N: the translation part of every word is affine in one generator''s translation, so the elements left beyond distance 9 can be counted for every value of that translation in one scan; words are generated one coset of Z_1062 at a time from two tables of half-words (meet in the middle), only the cosets up to the inversion symmetry are scanned, and the values that survive a partial count are checked by a full breadth-first search. Checked with scripts/verify_certificates.py, and by two separate breadth-first searches from the identity that gave the same layer sizes.'
