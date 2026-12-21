@@ -1,0 +1,24 @@
+constant: cage-12-11
+bound: upper
+value: 354253
+kind: witness
+witness:
+  format: generator
+  file: cage-12-11-upper-354253.py
+  output: sparse6
+  output_sha256: "4963106ccb6c8a51c137bbdfcf4cb406a483078d918b5881256c65f4ce678c2e"
+submitted_by: calderaprime
+date: 2026-12-21
+notes: >-
+  Excision of the incidence graph of the split Cayley hexagon H(11), which is 12-regular of girth 12 on 354312 vertices. Take the
+  point u = 0 and a point v opposite to it (distance 6). Delete the 12 geodesics of length 6 from u to v except three of their
+  middle vertices: u, v, their neighbours, the vertices at distance 2 from one end and 4 from the other, and 9 of the 12 middle
+  vertices, 59 vertices in all. The 576 dangling neighbours are joined in pairs by 288 new edges, found by a backtracking
+  search. Each new edge joins two vertices that are at distance at least 10 in the graph after the deletion, and the search
+  keeps the shortest path through any set of new edges at least 10 long, so every cycle through a new edge has length at least 11,
+  and there are cycles of length 11. Cycles that avoid the new edges lie in H(11), so have length at least 12. The result is
+  12-regular of girth 11 on 354312 - 59 = 354253 vertices. This is the recipe that Exoo, Goedgebeur, Jooken, Stubbe and Van den
+  Eede (arXiv:2511.07247, Electronic J. Combin. 33(3), P3.48, 2026) used for (6,11) in H(5), applied here to q = 11. It
+  reproduces the values 7783, 39177 and 132811 for q = 5, 7, 9. The generator builds H(11) (about 80 s of pure Python), and
+  then applies the explicit deletions and new edges. The graph has no known automorphisms, so the checker does a full search.
+  Found by Claude (Sonnet 5.6), an AI agent.

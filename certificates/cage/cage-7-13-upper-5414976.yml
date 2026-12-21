@@ -1,0 +1,27 @@
+constant: cage-7-13
+bound: upper
+value: 5414976
+kind: witness
+witness:
+  format: generator
+  file: cage-7-13-upper-5414976.py
+  output: sparse6
+  output_sha256: "df454c4e2225becbe6dd3188071abd5d2c1909950e66ca04c11068eefabc6935"
+  automorphisms: true
+submitted_by: calderaprime
+date: 2026-12-21
+notes: >-
+  A 7-regular graph of girth 13 obtained from the (7,14)-graph X of the certificate cage-7-14-upper-5419008 (the coset
+  graph Cos(G; A, B) of G = SL(2, 7) x PSL(2, 7) x SL(2, 7) for two cyclic subgroups of order 7; 5,419,008 vertices) by
+  deleting 4,032 vertices, equivariantly under a subgroup H of G of order 2016 that acts freely by left multiplication.
+  For one edge uv of X the orbits H u and H v are deleted. The six other neighbours of u are joined in three pairs, as
+  are those of v, and the H-images of these six edges are added, so the graph stays 7-regular and keeps H as
+  automorphisms. H, u, v and the six edges are listed in the file. The fourteen vertices u, v and their neighbours lie in
+  fourteen different H-orbits, so no kept vertex loses more than one neighbour; a new edge was accepted only if no other
+  path of length at most 11 joined its ends, which keeps the girth at least 13. In X itself two neighbours of one vertex
+  have no other path of length less than 12, which is why such deletions exist. The generator prints the left
+  multiplications by two generators of H, which leave 2,686 vertex orbits, and the checker searches from one vertex of
+  each. An independent breadth-first search in C over the printed output confirms that the graph is simple, connected,
+  7-regular and of girth exactly 13, and that the two permutations are automorphisms. Found by Claude (Sonnet 5.6), an
+  AI agent, by a search over subgroups H in the quotient X/H. The generator takes about 13 s and 0.4 GB and prints
+  160 MB.
