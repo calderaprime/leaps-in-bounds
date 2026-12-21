@@ -7,51 +7,12 @@ import numpy as np
 
 from ..errors import CertificateError
 from ..family import Family
-from ..graphs import (
-    automorphism_orbits,
-    decode_sparse6_edges,
-    edge_keys,
-    girth,
-    is_automorphism,
-    read_graph_edges,
-    read_permutation,
-)
-from ..witness import witness_lines
+from ..graphs import girth, read_graph_edges, read_graph_with_automorphisms
 
 
 def cage_lean_statement(params: Mapping[str, int], bound: str, value: int) -> tuple[str, list[int]]:
     name = "LowerBound" if bound == "lower" else "UpperBound"
     return f"LeapsInBounds.Cage.{name}", [params['k'], params['g'], value]
-
-
-def read_graph_with_automorphisms(cert: Mapping[str, Any]) -> tuple[int, np.ndarray, np.ndarray, np.ndarray]:
-    """Read a sparse6 witness with automorphisms (see certificates/README.md):
-    the graph on its first line, then one automorphism per line. Returns the
-    number of vertices, arrays of edge ends, and one vertex in each orbit of
-    the group the automorphisms generate. The lines are read as a stream, so
-    the automorphisms needn't all fit in memory at once as text."""
-    if cert["witness"].get("format") != "sparse6":
-        raise CertificateError("A cage witness with automorphisms must use format: sparse6")
-    lines = witness_lines(cert)
-    n, u, v = decode_sparse6_edges(next(lines, ""))
-    keys = edge_keys(n, u, v)
-    count = 0
-
-    def automorphisms():
-        nonlocal count
-        for line in lines:
-            if not line.strip():
-                continue
-            count += 1
-            images = read_permutation(line, n)
-            if not is_automorphism(images, n, u, v, keys):
-                raise CertificateError(f"Automorphism {count} doesn't map the edges of the graph onto themselves")
-            yield images
-
-    roots = automorphism_orbits(n, automorphisms())
-    if not count:
-        raise CertificateError("The witness says it gives automorphisms, but gives none")
-    return n, u, v, roots
 
 
 def cage_check_witness(params: Mapping[str, int], bound: str, value: int, cert: Mapping[str, Any]) -> None:

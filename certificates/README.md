@@ -264,6 +264,8 @@ Formal statements are in [`formal/LeapsInBounds/Statements/DegreeDiameter.lean`]
 
 Witnesses can certify lower bounds only. A witness for `N(d,k) >= n` is a graph on `n` vertices with maximum degree at most `d` and diameter at most `k`.
 
+The checker runs a breadth-first search from every vertex, 512 at a time, which takes about `n^2 d k / 64` word operations: hours for a graph of a few million vertices. A witness can give automorphisms of its graph to make this much faster, exactly as for [cages](#cages-cage-k-g): `automorphisms: true`, `format: sparse6` (or a [generator](#generators) with `output: sparse6`), the graph on the first line, and one automorphism per line after it. The checker checks them and then searches only from the least vertex of each orbit of the group they generate. An automorphism maps the vertices at each distance from a vertex to those at the same distance from its image, so if every vertex is within distance `k` of one vertex, the same holds for every vertex in its orbit.
+
 Graphs too large for sparse6 within the [size limit](#size-limit) can use `format: hamming-lines` if they have this structure. It's a binary file, by convention with the extension `.h4l`:
 
 - The base graph has `F` fibers, each with 256 vertices `(x0, x1, x2, x3)`, coordinates from 0 to 3, so vertex `256 f + x0 + 4 x1 + 16 x2 + 64 x3`. Each fiber has 256 lines of 4 vertices: line `256 f + 64 a + i` varies coordinate `a` and fixes the other three, in increasing order, to the base-4 digits of `i`, least significant first. Each line has a partner line, the partners pairing up all `256 F` lines, and each line is joined completely to its partner (a `K_{4,4}`). There are no other edges.

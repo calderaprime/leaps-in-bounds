@@ -5,7 +5,7 @@ from typing import Any, Iterator, Mapping
 import numpy as np
 
 from .errors import CertificateError
-from .witness import read_witness_data
+from .witness import read_witness_data, witness_lines
 
 
 def decode_values(data: str, header: str) -> list[int]:
@@ -400,6 +400,36 @@ def automorphism_orbits(n: int, generators: Iterator[np.ndarray]) -> np.ndarray:
     return np.flatnonzero(parent == np.arange(n))
 
 
+def read_graph_with_automorphisms(cert: Mapping[str, Any]) -> tuple[int, np.ndarray, np.ndarray, np.ndarray]:
+    """Read a sparse6 witness with automorphisms (see certificates/README.md):
+    the graph on its first line, then one automorphism per line. Returns the
+    number of vertices, arrays of edge ends, and one vertex in each orbit of
+    the group the automorphisms generate. The lines are read as a stream, so
+    the automorphisms needn't all fit in memory at once as text."""
+    if cert["witness"].get("format") != "sparse6":
+        raise CertificateError("A graph witness with automorphisms must use format: sparse6")
+    lines = witness_lines(cert)
+    n, u, v = decode_sparse6_edges(next(lines, ""))
+    keys = edge_keys(n, u, v)
+    count = 0
+
+    def automorphisms():
+        nonlocal count
+        for line in lines:
+            if not line.strip():
+                continue
+            count += 1
+            images = read_permutation(line, n)
+            if not is_automorphism(images, n, u, v, keys):
+                raise CertificateError(f"Automorphism {count} doesn't map the edges of the graph onto themselves")
+            yield images
+
+    roots = automorphism_orbits(n, automorphisms())
+    if not count:
+        raise CertificateError("The witness says it gives automorphisms, but gives none")
+    return n, u, v, roots
+
+
 def edge_arrays(adj: list[int]) -> tuple[np.ndarray, np.ndarray]:
     """The edges of a graph given by adjacency bitsets, as arrays of ends."""
     edges = [(u, v) for u in range(len(adj)) for v in bits(adj[u]) if u < v]
@@ -418,30 +448,48 @@ def check_simple(n: int, u: np.ndarray, v: np.ndarray) -> None:
         raise CertificateError("Graph has a repeated edge")
 
 
-def diameter_at_most(n: int, u: np.ndarray, v: np.ndarray, k: int) -> bool:
-    """Check whether every two vertices of a graph, given by arrays of edge
-    ends, are within distance k. Runs a breadth-first search from 512 vertices
-    at a time, as bits of a word per vertex."""
+def diameter_at_most(n: int, u: np.ndarray, v: np.ndarray, k: int, roots: np.ndarray | None = None) -> bool:
+    """Check whether every two vertices of a simple graph, given by arrays of
+    edge ends, are within distance k. Runs a breadth-first search from 512
+    vertices at a time, as bits of a row of words per vertex, and takes the
+    neighbors slot by slot, as girth does.
+
+    The searches can be limited to some roots, such as one vertex in each
+    orbit of a group of automorphisms (see automorphism_orbits). An
+    automorphism that maps x to y maps the vertices at each distance from x to
+    those at the same distance from y, so if every vertex is within distance k
+    of x, the same holds for every vertex of x's orbit."""
     if n <= 1:
         return True
     ends = np.concatenate([u, v])
     degrees = np.bincount(ends, minlength=n)
     if not degrees.all():
         return False
-    neighbors = np.concatenate([v, u])[np.argsort(ends, kind="stable")]
-    starts = np.concatenate([[0], np.cumsum(degrees)[:-1]])
+    order = np.argsort(ends, kind="stable")
+    slots = np.arange(len(ends)) - np.concatenate([[0], np.cumsum(degrees)[:-1]])[ends[order]]
+    # Row j of the table holds each vertex's jth neighbor, or the vertex
+    # itself, which adds nothing, if it has fewer than j + 1 neighbors
+    table = np.tile(np.arange(n), (int(degrees.max()), 1))
+    table[slots, ends[order]] = np.concatenate([v, u])[order]
+    del ends, order, slots
+    roots = np.arange(n) if roots is None else np.asarray(roots, dtype=np.int64)
     words = 8
     batch = 64 * words
-    for first in range(0, n, batch):
-        roots = np.arange(first, min(first + batch, n))
-        positions = roots - first
-        reached = np.zeros((n, words), dtype=np.uint64)
-        reached[roots, positions // 64] = np.left_shift(np.uint64(1), (positions % 64).astype(np.uint64))
+    reached, wider, neighbor = (np.empty((n, words), dtype=np.uint64) for _ in range(3))
+    for first in range(0, len(roots), batch):
+        starts = roots[first:first + batch]
+        positions = np.arange(len(starts))
+        reached.fill(0)
+        reached[starts, positions // 64] = np.left_shift(np.uint64(1), (positions % 64).astype(np.uint64))
         for _ in range(k):
-            reached |= np.bitwise_or.reduceat(reached[neighbors], starts, axis=0)
+            wider[:] = reached
+            for row in table:
+                np.take(reached, row, axis=0, out=neighbor, mode="clip")
+                wider |= neighbor
+            reached, wider = wider, reached
         # Bits of the roots in this batch, which every vertex must have reached
         expected = np.zeros(batch, dtype=np.uint8)
-        expected[:len(roots)] = 1
+        expected[:len(starts)] = 1
         expected = np.packbits(expected, bitorder="little").view(np.uint64)
         if np.any((reached & expected) != expected):
             return False
