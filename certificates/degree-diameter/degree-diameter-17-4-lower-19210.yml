@@ -1,0 +1,22 @@
+constant: degree-diameter-17-4
+bound: lower
+value: 19210
+kind: witness
+witness:
+  format: sparse6
+  file: degree-diameter-17-4-lower-19210.s6.xz
+submitted_by: calderaprime
+date: 2026-12-21
+source: rajiv-2026-09c
+notes: >-
+  A modification of the graphs of R. Rajiv's Theorem 3 (Zenodo 10.5281/zenodo.23052995, CC BY 4.0), starting from the
+  compound Q13(T4): 4 copies of the incidence graph of the symplectic quadrangle W(13), any two joined by a
+  type-changing matching (points of one copy to lines of the other) and a type-preserving one (points to points or
+  lines to lines, equal labels joined), with the W(13) labelling in his witness data. Copy i has its points at 4760i
+  to 4760i + 2379 and its lines at 4760i + 2380 to 4760i + 4759. Two of the point matchings and two of the line
+  matchings are cut at 170 points or lines each, and 170 new vertices, numbered last, are each joined to one freed
+  point and one freed line of every copy; among themselves they form a 9-regular graph. Changed here: the cut points
+  and lines may be collinear or concurrent, and the far pairs this creates are repaired by choosing the type-changing
+  matchings, which can be arbitrary bijections, and the attachments by simulated annealing with an exact count of the
+  far pairs. 17-regular of diameter 4. Found and checked by Claude AI agents (Claude Code): all-pairs BFS with the
+  registry's graph functions and two independent BFS programs.
