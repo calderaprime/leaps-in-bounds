@@ -1,0 +1,33 @@
+import LeapsInBounds.Proofs.Z14129.C8
+namespace D0a
+§ky(e:¤)(p:LN)(ad:K):K×Q×K:=
+ C8.ba e.1 e.2.1 e.2.2.1 0 zf (an CC.dn CC.z0) 10 0 e.2.2.2 p ad
+ojx
+!s0 ¢ 27 666666666 38
+!s1 0 4 766666655 39
+!s2 ¢ 27 666666665 39
+!s3 0 4 766666663 40
+!s4 0 4 766666654 40
+!s5 0 4 766666555 40
+!s6 ¢ 27 666666664 40
+!s7 ¢ 27 666666655 40
+!s8 0 4 766666662 41
+!s9 0 4 766666653 41
+!s10 0 4 766666644 41
+!s11 0 4 766666554 41
+!s12 0 4 766665555 41
+!s13 ¢ 27 666666663 41
+!s14 ¢ 27 666666654 41
+!s15 ¢ 27 666666555 41
+!s16 0 4 766666652 42
+!s17 0 4 766666643 42
+!s18 0 4 766666553 42
+!s19 0 4 766666544 42
+!s20 0 4 766665554 42
+!s21 "$yA43hn7#}+_6~coZD]<w</3m`</(plE9LSruGv7&*W*BZ5ryhJJhL]Wj`9-pg5078gqPVw/}>}l|'@6F~u?_(#2VqUM+t:lxgg#/!tbO%0>:qG4(vcHR:Pn2bHN{!7pGD{Fy+zyR.|RVN@7gINp~W~iS=98(&Q|G$O<%E4/=&[%NDL:45v>63_N[wi(,Ocq[RRW:RvitW?uf0SH*|M?F%dRz5t9:vvM}#ms" 1487 766655555 42
+!s22 ¢ 27 666666662 42
+!s23 ¢ 27 666666653 42
+!s24 ¢ 27 666666644 42
+!s25 ¢ 27 666666554 42
+!s26 "#u'RBzIiJeIG}hu0EtWB[YE!vnZbM7Pz3K.,$AZ~nw)RwmEO#/O*&=tA>SXU7'T6n![v'769=~!Fq8-=||GCmUIsr~@Hsb&=Ypo0B3lyKC)rqh@L/j;qW>zIjbd.g0S>o$<U#+aDJs$*aH{~zt+=J5MP:=<P54G~JYXjSNVa2b*K$Go}k)!" 1167 666665555 42
+end D0a
