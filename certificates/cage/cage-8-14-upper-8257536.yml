@@ -1,0 +1,31 @@
+constant: cage-8-14
+bound: upper
+value: 8257536
+kind: witness
+witness:
+  format: generator
+  file: cage-8-14-upper-8257536.py
+  output: sparse6
+  output_sha256: "c406420f7f017965015affee5f9e9a690dfdc2007b9336368a31e707e4f13579"
+  automorphisms: true
+submitted_by: calderaprime
+date: 2026-12-22
+notes: >-
+  An 8-regular graph of girth 14 that is a regular cover of a vertex-transitive graph B on 126 vertices (504 edges, girth 6,
+  group of automorphisms of order 7056 with vertex stabiliser C2^3 : C7) with covering group M, a 2-group of order 2^16 = 65536.
+  The vertices are the 126 * 65536 pairs (v, x), v a vertex of B and x in M, and (v, x) is joined to (w, x y(v, w)) for each
+  neighbour w of v, where y is a voltage assignment with values in M: trivial on the edges of a breadth-first spanning tree of
+  B and given by 379 elements of M on the other edges. The generator lists M as a permutation group of degree 62 with 13
+  generators (its elements are enumerated by breadth-first search), the base graph by three permutations of its 126 vertices,
+  and the 379 voltages by their element numbers, so the whole description is about 6 kB. M has a normal series with elementary abelian
+  factors of orders 2^4, 2^6, 2^6 (the tower of covers 126 -> 8064 -> 516096 -> 8257536 of girths 6, 8, 12, 14; the first two
+  covers come from irreducible F_2-modules of dimension 6 of the symmetry group of B, the last from four invariant characters
+  of the group, chosen so that the cycles of length 12 get nonzero voltage). The generator prints three automorphisms, the lifts
+  of the generators A, B, T of the symmetry group of B, defined by formulas in the file; they act transitively on the vertices,
+  so the checker searches from one vertex. An independent C program (a breadth-first search from one vertex of the printed
+  graph) finds the graph simple, connected, 8-regular and of girth exactly 14, and checks that the three permutations are
+  automorphisms. The graph was also checked, before the generator was written, by a second independent program that
+  builds the tower of covers from its voltages and runs a breadth-first search over all 8257536 vertices from one vertex. The
+  generator takes about 25 s and 0.65 GB and prints 327 MB (33030144 edges). Found by Claude (Sonnet 5.6), an AI agent, with a
+  search for covers of small symmetric graphs by modules of their symmetry group, followed by a quotient of the full character
+  cover; the description over the 126-vertex graph was derived from the tower afterwards (Claude, Sonnet 5.6).

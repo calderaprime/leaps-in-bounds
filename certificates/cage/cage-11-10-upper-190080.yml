@@ -1,0 +1,26 @@
+constant: cage-11-10
+bound: upper
+value: 190080
+kind: witness
+witness:
+  format: generator
+  file: cage-11-10-upper-190080.py
+  output: sparse6
+  output_sha256: "9e32fc21527d26ed698eeef99ddeab7c25073cc20c6e27cce22ca709240b7551"
+  automorphisms: true
+submitted_by: calderaprime
+date: 2026-12-22
+notes: >-
+  The Cayley graph of the Mathieu group T = M12:2 of order 190080 on eleven involutions. T acts on 24 points, the pairs (side, z)
+  with side 0 or 1 and z in the projective line over F11: v is z -> z + 1 on both sides, and t joins (0, z) to (1, F(z)), where
+  F(0) = inf, F(inf) = 0 and, for z = 1, ..., 10, F(z) = 3z if z is a square modulo 11 and 4z if not. The group <v, t> has order
+  190080 (M12:2: M12 acts on each of the two 12-point sets, the two actions are exchanged by an outer automorphism, and t is
+  outer). The connection set is S = {v^i t v^-i : i = 0, ..., 10}, the eleven conjugates of t under the cyclic group <v> of order
+  11, all outer involutions. The vertices are the elements of T and x is joined to x s for s in S; the graph is 11-regular and
+  bipartite (the two sides are M12 and the outer coset). The generator lists T by breadth-first search from the identity and
+  prints the left multiplications by v and t as automorphisms; they generate T, which is regular on the vertices, so the
+  checker searches from one vertex. An independent C program finds the graph simple, connected, 11-regular and of girth
+  exactly 10, and checks the two automorphisms. Found by Claude (Opus 5.6), an AI agent, in a scan of Cayley graphs Cay(T, S)
+  with S = {v t v^-1 : v in V}, V cyclic of order 11 acting regularly on S, over groups from the library of primitive
+  permutation groups; the description by 24-point permutations was derived from the hit afterwards (checked to be the same
+  graph up to labelling of the points). The generator takes about 14 s and prints 5.7 MB.
