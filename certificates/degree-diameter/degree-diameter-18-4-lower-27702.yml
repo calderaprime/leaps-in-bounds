@@ -1,0 +1,22 @@
+constant: degree-diameter-18-4
+bound: lower
+value: 27702
+kind: witness
+witness:
+  format: sparse6
+  file: degree-diameter-18-4-lower-27702.s6.xz
+submitted_by: calderaprime
+date: 2026-12-22
+source: rajiv-2026-12-04
+notes: >-
+  The method is from earlier work: a route-chart lift, as in R. Rajiv (Zenodo 10.5281/zenodo.24817972 and
+  10.5281/zenodo.24762305), K. Hashimoto (Zenodo 10.5281/zenodo.24732729) and, earlier, R. Mizuno (arXiv:2606.15860).
+  The controller graph and its charts were found by our own search. The controller is a 6-regular voltage graph with
+  two base vertices 0, 1 over the semidirect product H of Z_19 by Z_9, with (a, b)(c, d) = (a + 7^b c, b + d): 342
+  vertices (u, h), with (u, h) joined to (w, hg) for the edges u, w, g = 0, 0, (3, 7); 1, 0, (7, 0); 0, 1, (7, 6); 0,
+  1, (17, 8); 1, 1, (18, 4); 0, 1, (0, 1). The vertex (u, (a, b)) is blown up to the 81 vectors x of GF(3)^4, numbered
+  81(171u + 9a + b) + x, and an edge with chart (M, v), which depends only on the edge of the base graph, joins (u, h,
+  x) to (w, hg, Mx + tv) for t = 0, 1, 2. The charts were found by simulated annealing on the number of pairs of
+  controller vertices whose fibres are not joined completely by walks of length 4. 18-regular of diameter 4. Found and
+  checked by Claude AI agents (Claude Code): all-pairs BFS with the registry's graph functions and two independent BFS
+  programs.
