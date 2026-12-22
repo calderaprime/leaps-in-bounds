@@ -1,0 +1,21 @@
+constant: zarankiewicz-14-4
+bound: upper
+value: 129
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.Z14129
+  theorem: LeapsInBounds.Proofs.Z14129.upper_14_4_129
+submitted_by: moshe48372
+date: 2026-12-22
+notes: >-
+  Case split on minimum line degree with computer-checked profile
+  exclusions, formalized as a Lean kernel-checked certificate
+  (no sorry/native_decide, standard axioms only). Two submodules are
+  generated at elaboration time from compressed blobs (decoder and
+  format documented in Z14129.GenMod) purely to fit the 500 kB
+  evidence cap, as in BookRamseyMore and B315; the decoded text is
+  ordinary Lean source and the kernel replays every declaration.
+  Found and proved with AI assistance (ChatGPT, Muse, Gemini,
+  Claude), directed by Moshe Barak; preprint
+  DOI 10.5281/zenodo.25423323, independently confirmed by
+  Robert Foster (github.com/capnrob97/zarankiewicz-14x14).

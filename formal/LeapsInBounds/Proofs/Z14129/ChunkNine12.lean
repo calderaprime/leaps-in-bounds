@@ -1,0 +1,3 @@
+import LeapsInBounds.Proofs.Z14129.DN open DN
+namespace knc
+# (95,504500462430,39844,0xa430005a001f800661,51894) (504504,4194320,51939)
