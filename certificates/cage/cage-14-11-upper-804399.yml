@@ -1,0 +1,34 @@
+constant: cage-14-11
+bound: upper
+value: 804399
+kind: witness
+witness:
+  format: generator
+  file: cage-14-11-upper-804399.py
+  output: sparse6
+  output_sha256: "2dea307b81b3888487146233d35c70c04ebe886ecce6d39dd2871e9b3e72c001"
+submitted_by: calderaprime
+date: 2026-12-21
+notes: >-
+  Excision of the incidence graph of the split Cayley hexagon H(13), which is 14-regular of girth 12 on 804468 vertices. Take
+  the point u = 0 and a point v opposite to it (distance 6). Delete the 14 geodesics of length 6 from u to v except three of
+  their middle vertices: u, v, their neighbours, the vertices at distance 2 from one end and 4 from the other, and 11 of the 14
+  middle vertices, 69 vertices in all. The 810 dangling neighbours are joined in pairs by 405 new edges, found by a
+  backtracking search. Each new edge joins two vertices that are at distance at least 10 in the graph after the deletion, and
+  the search keeps the shortest path through any set of new edges at least 10 long, so every cycle through a new edge has length
+  at least 11, and there are cycles of length 11. Cycles that avoid the new edges lie in H(13), so have length at least 12.
+  The result is 14-regular of girth 11 on 804468 - 69 = 804399 vertices. This is the recipe that Exoo, Goedgebeur, Jooken,
+  Stubbe and Van den Eede (arXiv:2511.07247, Electronic J. Combin. 33(3), P3.48, 2026) used for (6,11) in H(5), applied here to
+  q = 13; the same code reproduces their 7783 for q = 5 and the registry's 39177 and 132811 for q = 7, 9. The generator builds
+  H(13) with the code of cage-14-10-upper-803830 (pure Python, about 160 s and 1.1 GB), then applies the explicit deletions
+  and new edges. The graph has no known automorphisms, so the checker does a full search. An independent C program found the
+  graph 14-regular, simple and connected, and found for each new edge that no other path of length at most 9 joins its ends
+  (the nearest is at distance 10), and the generator's output decodes to exactly that edge set. Found by Claude (Sonnet 5.6),
+  an AI agent.
+attestation:
+  by: calderaprime
+  checker: https://github.com/daniel-munro/leaps-in-bounds/blob/2c31a220eb37ba71a8dc1e6a85135c487e6c778a/scripts/verify_certificates.py
+  command: python scripts/verify_certificates.py --dry-run cage-14-11-upper-804399
+  notes: >-
+    The repository's own checker, at the commit linked, ran the generator in its sandbox and passed the output (no
+    hash warning) in 11239 s on a desktop PC (WSL2), in a run by Claude, an AI agent, for calderaprime.
