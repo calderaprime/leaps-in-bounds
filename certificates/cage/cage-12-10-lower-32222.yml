@@ -1,0 +1,26 @@
+constant: cage-12-10
+bound: lower
+value: 32222
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CageEven_12_10
+  theorem: LeapsInBounds.Proofs.CageEven.lower_12_10
+submitted_by: calderaprime
+date: 2026-12-23
+notes: >-
+  Lean proof found, written and checked by Claude AI agents (Claude Code), and checked by the Lean kernel. M is the
+  Moore bound for degree k and girth g. Here g = 2D. Every order M + e from the Moore bound up to the bound is
+  excluded. First, 4De < M forces a k-regular graph of girth g with M + e vertices to be bipartite: otherwise there is
+  a closed walk of odd length at most 4D - 1, every vertex is equally far from both ends of one of its edges, at
+  distance at least D, and only e vertices are that far from a given edge. For a bipartite graph let H be the sum of
+  the non-backtracking walk polynomials F_(D-1), F_(D-3), ... Then H(A) = P - B, where P is the 0/1 matrix of the
+  pairs whose distance has the parity of D - 1 and B is a 0/1 matrix with row sums e/2. So every eigenvalue x other
+  than k and -k has |H(x)| <= e/2, which puts x^2 in one of a few short intervals, and the number of eigenvalues
+  belonging to each is an even integer. The traces of F_i(A) are known exactly for i < 2D, and those of F_i(A) B^2 are
+  nonnegative with a bounded sum, which gives linear inequalities for these integers. Certificates with integer
+  coefficients show that no integers satisfy them; one certificate serves a range of e, and Lean's kernel evaluates
+  them (decide +kernel; no native code). Counting eigenvalues in intervals with exact linear certificates is Sitjar's
+  method for graphs of diameter 3 below the Moore bound (zenodo 25207252); Garbe (arXiv:2611.26037) used clusters of
+  eigenvalues with traces against the squared excess matrix for girths 7 and 11. Biggs and Ito (1980) proved that an
+  excess of at most k - 2 forces a graph of even girth to be bipartite, and Filipovski (arXiv:2612.29653) bounds the
+  order of non-bipartite ones.
