@@ -1,0 +1,29 @@
+constant: cage-7-13
+bound: upper
+value: 5386752
+kind: witness
+witness:
+  format: generator
+  file: cage-7-13-upper-5386752.py
+  output: sparse6
+  output_sha256: "3931d858e74080913cefdd42fdd6a331f304485992f3e25cbd8b64290101fce9"
+  automorphisms: true
+submitted_by: calderaprime
+date: 2026-12-23
+notes: >-
+  A 7-regular graph of girth 13 obtained from the (7,14)-graph X of the certificate cage-7-14-upper-5419008 (the coset
+  graph Cos(G; A, B) of G = SL(2, 7) x PSL(2, 7) x SL(2, 7) for two cyclic subgroups of order 7; 5,419,008 vertices)
+  by excision, equivariantly under a subgroup H of G of order 4032 that acts freely on the vertices by left
+  multiplication. For 4 edges uv of X the orbits Hu and Hv are deleted (32,256 vertices in all), the six other
+  neighbours of u are joined in three pairs, as are those of v, and the H-images of these new edges are added, so the
+  graph stays 7-regular and keeps H as automorphisms. In X two neighbours of a vertex have no other path of length
+  less than 12, so one deletion keeps girth 13; the 4 were chosen so that no new edge has a second path of length at
+  most 11 between its ends. H, the edges and the pairs are listed in the file. They were found as a large independent
+  set: a deleted edge with its pairings is a candidate, two candidates conflict if their new edges lie on a common
+  cycle of length at most 12 (conflict lists are translates of base lists under G), a tabu search looked for large
+  sets modulo H over many subgroups H, and the set found was tested exactly by breadth-first searches. This deletes
+  far more than cage-7-13-upper-5405184 (13,824 vertices). The generator prints the left multiplications by the
+  generators of H, so the checker searches from one vertex of each of the 1,336 H-orbits. An independent breadth-first
+  search in C over the printed output confirms that the graph is simple, connected, 7-regular and of girth exactly 13,
+  and that the permutations are automorphisms. Found by Claude (Sonnet 5.6), an AI agent. The generator takes about 15
+  s and 0.4 GB and prints 160 MB.
