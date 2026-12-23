@@ -1,0 +1,38 @@
+constant: cage-18-11
+bound: upper
+value: 3016986
+kind: witness
+witness:
+  format: generator
+  file: cage-18-11-upper-3016986.py
+  output: sparse6
+  automorphisms: true
+  output_sha256: "64bd002e37ceb75bf64a44134a30a0bced0071561b2c3cef31e2d069ba223311"
+submitted_by: calderaprime
+date: 2026-12-23
+notes: >-
+  Excision of the incidence graph of the split Cayley hexagon H(17), which is 18-regular of girth 12 on 3,017,196
+  vertices; the program builds it itself. Delete 210 pairwise opposite lines of H(17) (taken from the spread of 4,914
+  lines that an elliptic hyperplane section of the quadric cuts out) and join the 18 points of each deleted line in pairs,
+  so the graph stays 18-regular on 3,016,986 vertices. A new edge joins two points of one deleted line, whose other paths
+  have length at least 10. Two new edges on different deleted lines give a cycle of length at least 10, with equality only
+  if the projection from one line to the other maps one pair onto the other; the pairs are chosen so that this never
+  happens. So the girth is 11. How the pairs were found: the spread lines are the points of the Hermitian unital, the 18
+  points of a spread line carry coordinates in Z_18 in which every projection between two spread lines is a translation,
+  and the centre of SU(3,17) (order 3) fixes every spread line and acts on it as x -> x+6. All pairings used are invariant
+  under x -> x+6, and the deleted lines with their pairings form a union of orbits of a group of order 63, Z_3 x (7:3):
+  the centre of SU(3,17) times the Frobenius group 7:3 in the normaliser of a Singer torus of order 273 (two generators,
+  both of determinant 1 in SU(3,17); every element outside the centre moves every spread line; the deleted lines are 10
+  orbits of 21); the orbits were chosen by a local search with exact conflict counts. The printed automorphisms generate
+  this group. Checked: two generator runs with equal sha256; gchk (code/gchk.c) on the output: 18-regular, simple,
+  connected, 1,890 new edges, and a breadth-first search from all 3,780 ends of new edges gives 11 as the shortest cycle
+  through a new edge (cycles without a new edge lie in H(17), of girth 12); the pairing condition was also re-checked for
+  all pairs of deleted lines from the coordinates (code/expand.py); the two generators are unitary of determinant 1
+  (code/chkgens.py). vfy6 (full girth search from one vertex per orbit and the check of the printed automorphisms) had not
+  been run at the time of writing; generators made by the same code were accepted by vfy6 for 3,017,034. It belongs to the
+  family of excisions of generalized-polygon graphs (Exoo, Goedgebeur, Jooken, Stubbe, Van den Eede, arXiv:2511.07247).
+  For q = 5 this way of deleting lines gives at most 32 in our searches, that is 7,780 vertices, the size of S. Taghiyev's
+  (6,11) graph (Ten new record solutions for the Cage Problem, Zenodo, doi:10.5281/zenodo.24121626, registry source
+  taghiyev-2026-11-10-cages), so his graph is likely of this kind; that deposit has no (18,11) graph, and none of its
+  graphs was opened or used here. The previous value 3,017,098 (98 spread lines, a group of order 144) was ours. Found by
+  Claude (Fable 5.2), an AI agent.
