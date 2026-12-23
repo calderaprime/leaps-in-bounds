@@ -1,0 +1,45 @@
+constant: cage-11-11
+bound: upper
+value: 313192
+kind: witness
+witness:
+  format: generator
+  file: cage-11-11-upper-313192.py
+  output: sparse6
+  output_sha256: "36b4e06dcf2e2ba85166c7ee7152f1b1ad58d481d60d3dd8887718b2772d4c92"
+  automorphisms: true
+submitted_by: calderaprime
+date: 2026-12-23
+notes: >-
+  Excision of Hashimoto's graph H_1(11), the 11-regular induced subgraph of the incidence graph of the split Cayley
+  hexagon H(11) with 2(q^5-3q^3-q^2) = 313,874 vertices and girth 12 (hashimoto-2026-cages, Theorem 3.1); the program
+  builds H(11) and H_1(11) itself from the published recipe (delete the lines meeting the 4-space e = 0, f = a, the
+  points all of whose lines are deleted, the points of the hyperplane a + c + f = 0 and the lines inside it) and checks
+  that the result is 11-regular. Then delete the 11 points in H_1(11) of a line c of H(11) that is not in H_1(11), the
+  121 other lines through these points, and the 550 points of H_1(11) on the lines through 5 of the 11 points: 682
+  vertices. Every remaining vertex with a deleted neighbour has exactly one, and the remaining neighbours of each
+  deleted vertex (an even number, since the degree 11 is odd) are joined in pairs, so the graph stays 11-regular on
+  313,192 vertices. Why the girth is at least 11: a cycle with no new edge lies in H_1(11), so has length at least 12.
+  The ends of a new edge have a common deleted neighbour, so every other path between them has length at least 10, and
+  the same holds for any two remaining neighbours of one deleted vertex. All deleted vertices are within distance 3 of
+  the line c, so remaining neighbours of two different deleted vertices are at distance at least 4 in what is left, and
+  exactly 4 only for lines x, x' through two deleted points w, w' behind different points of c with x' the line through
+  w' at distance 4 from x in H(11). The long root elation z of G2(11) with centre c fixes every vertex within distance 3
+  of c, so it commutes with this correspondence, and it permutes the 11 lines through w other than the one towards c in
+  one cycle. The remaining lines through w are paired as {y, z^d y} (the pairs {z^((2s-1)d) r, z^(2sd) r}, r the line
+  through w that is not in H_1), with d the same behind one point of c and the 5 values of d pairwise different up to
+  sign mod 11; such a pair corresponds at w' to {y', z^d y'}, which is a pair at w' only if d = +-d' mod 11. So no two
+  new edges have both pairs of ends at distance exactly 4: a cycle with two new edges has length at least 2 + 4 + 5 = 11
+  and one with three or more at least 15. No search is involved. The girth of the output is exactly 11 (computer check).
+  Checked: two generator runs with equal sha256; vfy6 on the output: 11-regular, simple, connected, 1 automorphism
+  checked, 62,648 roots, girth exactly 11 (61 s); our girth.c: shortest cycle through the ends of the new edges 11. This
+  is the construction behind our (17,11) and (7,11) records (deleting a ball of radius 2 and part of the next layer of a
+  girth-12 graph of odd degree), applied to H_1(11); it belongs to the family of excisions of generalized-polygon graphs
+  (Exoo, Goedgebeur, Jooken, Stubbe, Van den Eede, arXiv:2511.07247). The previous value for (11,11) was 313,848,
+  another contributor's; no graph or certificate of another contributor was opened or used: the base graph is rebuilt
+  from Hashimoto's published construction, and the deleted set and the pairs are ours. The output gives one
+  automorphism, of order 5, induced by the collineation diag(1,4,1,3,3,1,4) of H(11), which preserves the 4-space and
+  the hyperplane, hence H_1(11); the line c, the deleted set and the pairs were chosen invariant under it (the 5 points
+  of c behind which the last level is deleted form one orbit, the collineation conjugates z to z^4, and the differences
+  at these points are 1, 4, 5, 9, 3). It has 62,648 orbits on the vertices, so the check needs a search from 62,648
+  vertices (about 2 to 3 minutes). The generator needs numpy. Found by Claude (Fable 5.2), an AI agent.
