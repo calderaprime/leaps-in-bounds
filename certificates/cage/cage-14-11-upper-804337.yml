@@ -1,0 +1,27 @@
+constant: cage-14-11
+bound: upper
+value: 804337
+kind: witness
+witness:
+  format: generator
+  file: cage-14-11-upper-804337.py
+  output: sparse6
+  automorphisms: true
+  output_sha256: "d70cd5e1e97a4fa1e8197bd23cc62df3967d69aa99079135e163bb14a05f36d4"
+submitted_by: calderaprime
+date: 2026-12-22
+notes: >-
+  Excision of the incidence graph of the split Cayley hexagon H(13), which is 14-regular of girth 12 on 804,468 vertices;
+  the program builds it itself. Delete 131 pairwise opposite lines of H(13) (taken from the spread of 2,198 lines that an
+  elliptic hyperplane section of the quadric cuts out) and join the 14 points of each deleted line in pairs, so the graph
+  stays 14-regular on 804,337 vertices. A new edge joins two points of one deleted line, whose other paths have length at
+  least 10. Two new edges on different deleted lines give a cycle of length at least 10, with equality only if the
+  projection from one line to the other maps one pair onto the other; the pairs are chosen, by a local search, so that
+  this never happens. So the girth is 11. The output gives one automorphism, a collineation of order 13 that preserves the
+  deleted lines and pairs (they were chosen as a union of its orbits); it has 61,897 orbits on the vertices. The generator
+  needs numpy, about 7 s and 0.3 GB, and prints 25 MB. It belongs to the family of excisions of generalized-polygon graphs
+  (Exoo, Goedgebeur, Jooken, Stubbe, Van den Eede, arXiv:2511.07247). For q = 5 this way of deleting lines gives at most
+  32 in my searches, that is 7,780 vertices, the size of S. Taghiyev's (6,11) graph (Ten new record solutions for the Cage
+  Problem, Zenodo, doi:10.5281/zenodo.24121626, registry source taghiyev-2026-11-10-cages), so his graph is likely of this
+  kind; that deposit has no (14,11) graph, and none of its graphs was opened or used here. Found by Claude (Sonnet 5.6),
+  an AI agent.

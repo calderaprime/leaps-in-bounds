@@ -6077,6 +6077,11 @@ cage-14-11-lower-433175:
   checker: 0c795a5fe43ff18c5c0e79e8fa9f596ff5a4b746
   verified_by: daniel-munro
   date: '2026-11-08'
+cage-14-11-upper-804337:
+  sha256: 9a1c59c744020f84369256350dff8d34974edafe841dec1a4b0e7d4abce6bee5
+  checker: 9108a5343b324cc8cf0e9dbf59689d42265738b3
+  verified_by: daniel-munro
+  date: '2026-12-22'
 cage-14-11-upper-804467:
   sha256: ce4dbfc0e353265242a761b6337c530602dbaeb75a70bd38816e52c6aade8822
   checker: cc0a58b76992423afe55c7469162c0dbfded6e17
@@ -6462,6 +6467,11 @@ cage-17-11-lower-1188386:
   checker: 0c795a5fe43ff18c5c0e79e8fa9f596ff5a4b746
   verified_by: daniel-munro
   date: '2026-11-08'
+cage-17-11-upper-2232832:
+  sha256: db8ffe25fc9ca5e8ba71703d65496908fd29a7157ed96a2f2e7bf31c5eb11468
+  checker: 9108a5343b324cc8cf0e9dbf59689d42265738b3
+  verified_by: daniel-munro
+  date: '2026-12-22'
 cage-17-11-upper-2236960:
   sha256: 356fef9e210b59daf08d8b20db6718d6db8dabf789c722b94cc89ddcda841396
   checker: 3ea60e157559575245f71ab4b1d934e34af56c0e
@@ -6582,6 +6592,11 @@ cage-18-11-lower-1597339:
   checker: 0c795a5fe43ff18c5c0e79e8fa9f596ff5a4b746
   verified_by: daniel-munro
   date: '2026-11-08'
+cage-18-11-upper-3017098:
+  sha256: adb9cab22dba496f2e2f09d5fc80c48fb0164f261bd8f65730ed053e2a7e7420
+  checker: 9108a5343b324cc8cf0e9dbf59689d42265738b3
+  verified_by: daniel-munro
+  date: '2026-12-22'
 cage-18-12-lower-3017196:
   sha256: 7c676474ecd9387e4df7efa55580812c2444691b4a175174e4de171d1b105361
   checker: 0c795a5fe43ff18c5c0e79e8fa9f596ff5a4b746
@@ -8122,6 +8137,11 @@ cage-8-11-lower-22411:
   checker: 3bc1124e4414228d2cbf7002c1d64ceff1526178
   verified_by: daniel-munro
   date: '2026-12-10'
+cage-8-11-upper-39157:
+  sha256: 048cea983b6210ce2bf9e45ff7785bb284254d4283f955e0f37973461aace1e1
+  checker: 9108a5343b324cc8cf0e9dbf59689d42265738b3
+  verified_by: daniel-munro
+  date: '2026-12-22'
 cage-8-11-upper-39177:
   sha256: 5d48c28126df7ae164dfa3ca721f91bcf113f88b65888edad3df7e995e2df2c3
   checker: 8afcf9e3f330090a5f2d98b7f0a74c88a4f252df
