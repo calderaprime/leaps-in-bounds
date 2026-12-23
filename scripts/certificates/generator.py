@@ -11,10 +11,9 @@ output all at once, up to the limit for a decompressed witness file; a checker
 that reads it as a stream, line by line, can read any amount.
 
 The generator's output is checked, so its correctness doesn't have to be
-trusted. Running it does: a maintainer reads a generator before running it to
-verify it, as for a Lean proof, and it runs in a sandbox with no network, able
-to write only to its own temporary directory, and with limits on its time and
-output.
+trusted. Running it runs the submission's code, so it runs in a sandbox (see
+sandbox.py) with no network, able to write only to its own temporary directory,
+and with limits on its time and output.
 """
 
 import hashlib
@@ -30,6 +29,7 @@ import time
 from typing import Any, Iterator, Mapping
 
 from .errors import CertificateError
+from .sandbox import sandbox_command
 from .witness import MAX_UNCOMPRESSED_BYTES
 
 
@@ -41,33 +41,13 @@ from .witness import MAX_UNCOMPRESSED_BYTES
 GENERATOR_SECONDS = 3600
 GENERATOR_OUTPUT_BYTES = MAX_UNCOMPRESSED_BYTES
 
+# Where Python and its packages are, which the sandbox lets a generator read
+PYTHON_PATHS = sorted({
+    path for prefix in [sys.base_prefix, sys.prefix] for path in [pathlib.Path(prefix), pathlib.Path(prefix).resolve()]
+})
+
 # Fields of a generator witness, which don't pass on to the generated witness
 GENERATOR_FIELDS = ["format", "file", "output", "output_sha256"]
-
-# macOS sandbox profile: no network, and writes only to the working directory
-MACOS_PROFILE = """\
-(version 1)
-(allow default)
-(deny network*)
-(deny file-write*)
-(allow file-write* (subpath "{work}") (literal "/dev/null"))
-"""
-
-
-def sandbox_command(work: pathlib.Path, command: list[str]) -> list[str]:
-    """Wrap a command to run in a sandbox with no network, which can write only
-    to the directory work: sandbox-exec on macOS, or bubblewrap on Linux."""
-    if sys.platform == "darwin" and shutil.which("sandbox-exec"):
-        return ["sandbox-exec", "-p", MACOS_PROFILE.format(work=work), *command]
-    if sys.platform.startswith("linux") and shutil.which("bwrap"):
-        return [
-            "bwrap", "--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc", "--bind", str(work), str(work),
-            "--unshare-all", "--die-with-parent", "--new-session", "--chdir", str(work), *command,
-        ]
-    raise CertificateError(
-        "Running a generator needs a sandbox: sandbox-exec on macOS, or bubblewrap (bwrap) on Linux"
-    )
-
 
 def limit_resources() -> None:
     """In the generator's process: limit its CPU time and the size of the files
@@ -119,7 +99,7 @@ class GeneratorOutput:
         command = [sys.executable, "-s", "-P", "-B", "generator.py"]
         env = {"PATH": os.defpath, "LC_ALL": "C", "PYTHONHASHSEED": "0", "HOME": str(work), "TMPDIR": str(work)}
         self.process = subprocess.Popen(
-            sandbox_command(work, command), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=self.errors,
+            sandbox_command(command, cwd=work, writable=[work], readable=PYTHON_PATHS), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=self.errors,
             cwd=work, env=env, preexec_fn=limit_resources,
         )
         return self

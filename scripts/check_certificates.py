@@ -164,12 +164,11 @@ def format_summary(
     else:
         if pending:
             lines.append(
-                "The certificates are well formed. CI doesn't run the checkers, so a maintainer will verify the "
-                "evidence when merging."
+                "The certificates are well formed. Their evidence is verified separately, before merging."
             )
         lines.append(
-            "A maintainer will also review the description. A certificate for a new bound "
-            "should say in `notes` how it was found."
+            "The pull request will also be [reviewed](https://github.com/daniel-munro/leaps-in-bounds/blob/main/.github/PIPELINE.md). "
+            "A certificate for a new bound should say in `notes` how it was found."
         )
     return "\n".join(lines) + "\n"
 

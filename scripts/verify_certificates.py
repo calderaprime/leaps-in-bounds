@@ -88,12 +88,12 @@ def main() -> None:
     parser.add_argument("--all", action="store_true", help="check every certificate except attested ones")
     parser.add_argument("--base", default="origin/main", help="branch whose manifest entries are trusted (default origin/main)")
     parser.add_argument("--jobs", type=int, default=1, help="witnesses to check in parallel")
-    parser.add_argument("--verifier", help="GitHub account to record (default: the only trusted verifier)")
+    parser.add_argument("--verifier", help="GitHub account to record (default: the maintainer)")
     parser.add_argument("--dry-run", action="store_true", help="check without writing the manifest")
     parser.add_argument("-v", "--verbose", action="store_true", help="list every certificate, not just slow or failed ones")
     args = parser.parse_args()
 
-    verifier = args.verifier or (TRUSTED_VERIFIERS[0] if len(TRUSTED_VERIFIERS) == 1 else None)
+    verifier = args.verifier or TRUSTED_VERIFIERS[0]
     if verifier not in TRUSTED_VERIFIERS and not args.dry_run:
         sys.exit(f"Give --verifier, one of the trusted verifiers: {', '.join(TRUSTED_VERIFIERS)}")
 

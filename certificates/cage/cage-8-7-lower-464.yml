@@ -1,0 +1,23 @@
+constant: cage-8-7
+bound: lower
+value: 464
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CageRange_8_7
+  theorem: LeapsInBounds.Proofs.CageRange.lower_8_7
+submitted_by: calderaprime
+date: 2026-12-23
+notes: >-
+  Lean proof found, written and checked by Claude AI agents (Claude Code), and checked by the Lean kernel. M is the
+  Moore bound for degree k and odd girth g = 2D + 1. Every order M + e from the Moore bound up to the bound is
+  excluded, by certificates that each cover a range of e. In a k-regular graph of girth g with M + e vertices, the
+  non-backtracking walk matrices F_0(A), ..., F_D(A) are 0/1 with disjoint supports, so G(A) = J - B, where G = F_0 +
+  ... + F_D, J is the all-ones matrix and B is the 0/1 matrix of the pairs at distance more than D, with row sums e.
+  So every eigenvalue x other than k has |G(x)| <= e, which puts it in one of D short intervals, and the number of
+  eigenvalues in each is an integer. The traces of F_i(A) and F_i(A) B are known exactly for i <= D, and those of
+  F_i(A) B^2 are nonnegative with a bounded sum, which gives linear inequalities for these integers. Certificates with
+  integer coefficients, each a combination of walk polynomials and powers of G bounded below by a weight on every
+  interval, show that no integers satisfy them; Lean's kernel evaluates them (decide +kernel; no native code).
+  Counting eigenvalues in intervals with exact linear certificates is Sitjar's method for graphs of diameter 3 below
+  the Moore bound (zenodo 25207252); Garbe (arXiv:2611.26037) used the clusters of eigenvalues, with traces against
+  the squared excess matrix, for girths 7 and 11.

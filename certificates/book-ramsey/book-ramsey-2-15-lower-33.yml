@@ -1,0 +1,19 @@
+constant: book-ramsey-2-15
+bound: lower
+value: 33
+kind: witness
+witness:
+  format: graph6
+  data: '_????????????????????~~~~~v~~f~~b~~o~~{F~~_^~}?~~{?~~{?^~}?F~~_?~~{?B~~o?F~~_?F~~_??'
+submitted_by: weiwenlan
+date: 2026-12-22
+source: faudree-rousseau-sheehan-1982
+notes: >-
+  The complete bipartite graph K_{16,16}, vertices 0-15 on one side and 16-31 on the other. It has
+  no triangle, so the ends of every edge have 0 common neighbours (no B_2). The ends of every
+  non-edge lie on the same side and have the other 14 vertices of that side as their common
+  non-neighbours, fewer than 15, so the complement, two disjoint copies of K_16, has no B_15. This
+  gives the lower bound R(B_2, B_n) >= 2n + 3 of Faudree, Rousseau and Sheehan (1982, Theorem 3, p.
+  224) for n = 15. Built from this description by GitHub Copilot CLI (Claude Opus 5.5, an AI agent),
+  for weiwenlan. Not a new result: the bound is Faudree, Rousseau and Sheehan's, and this standard
+  graph also gives R(B_1, B_n) >= 2n + 3. The paper wasn't available to confirm which graph it uses.

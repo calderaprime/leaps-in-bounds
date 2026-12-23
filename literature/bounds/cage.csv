@@ -301,6 +301,7 @@ cage-5-16,43690,,erdos-sachs-1963,
 cage-5-16,43694,,biggs-ito-1980,
 cage-6-7,188,,hoffman-singleton-1960,erdos-sachs-1963
 cage-6-7,189,,bannai-ito-1981,
+cage-6-7,190,,filipovski-alam-2026,
 cage-6-7,,504,royle-cages-1999,
 cage-6-9,937,,erdos-sachs-1963,
 cage-6-9,938,,damerell-1973,
@@ -322,6 +323,7 @@ cage-6-16,195312,,erdos-sachs-1963,
 cage-6-16,195316,,biggs-ito-1980,
 cage-7-7,303,,hoffman-singleton-1960,erdos-sachs-1963
 cage-7-7,304,,bannai-ito-1981,
+cage-7-7,306,,filipovski-alam-2026,
 cage-7-7,,640,exoo-circa-2012,
 cage-7-7,,1332,royle-cages-1999,
 cage-7-8,518,,erdos-sachs-1963,
@@ -350,6 +352,7 @@ cage-8-3,9,,trivial,erdos-sachs-1963
 cage-8-4,16,,erdos-sachs-1963,
 cage-8-7,458,,hoffman-singleton-1960,erdos-sachs-1963
 cage-8-7,459,,bannai-ito-1981,
+cage-8-7,460,,filipovski-alam-2026,
 cage-8-8,800,,erdos-sachs-1963,
 cage-8-9,3201,,erdos-sachs-1963,
 cage-8-9,3202,,damerell-1973,
@@ -374,6 +377,7 @@ cage-9-3,10,,trivial,erdos-sachs-1963
 cage-9-4,18,,erdos-sachs-1963,
 cage-9-7,659,,hoffman-singleton-1960,erdos-sachs-1963
 cage-9-7,660,,bannai-ito-1981,
+cage-9-7,662,,filipovski-alam-2026,
 cage-9-8,1170,,erdos-sachs-1963,
 cage-9-9,5266,,erdos-sachs-1963,
 cage-9-9,5267,,damerell-1973,
@@ -398,6 +402,7 @@ cage-10-3,11,,trivial,erdos-sachs-1963
 cage-10-4,20,,erdos-sachs-1963,
 cage-10-7,912,,hoffman-singleton-1960,erdos-sachs-1963
 cage-10-7,913,,bannai-ito-1981,
+cage-10-7,914,,filipovski-alam-2026,
 cage-10-8,1640,,erdos-sachs-1963,
 cage-10-9,8201,,erdos-sachs-1963,
 cage-10-9,8202,,damerell-1973,
@@ -422,6 +427,7 @@ cage-11-3,12,,trivial,erdos-sachs-1963
 cage-11-4,22,,erdos-sachs-1963,
 cage-11-7,1223,,hoffman-singleton-1960,erdos-sachs-1963
 cage-11-7,1224,,bannai-ito-1981,
+cage-11-7,1226,,filipovski-alam-2026,
 cage-11-8,2222,,erdos-sachs-1963,
 cage-11-9,12222,,erdos-sachs-1963,
 cage-11-9,12223,,damerell-1973,
@@ -447,6 +453,7 @@ cage-12-3,13,,trivial,erdos-sachs-1963
 cage-12-4,24,,erdos-sachs-1963,
 cage-12-7,1598,,hoffman-singleton-1960,erdos-sachs-1963
 cage-12-7,1599,,bannai-ito-1981,
+cage-12-7,1600,,filipovski-alam-2026,
 cage-12-8,2928,,erdos-sachs-1963,
 cage-12-9,17569,,erdos-sachs-1963,
 cage-12-9,17570,,damerell-1973,
@@ -471,6 +478,7 @@ cage-13-3,14,,trivial,erdos-sachs-1963
 cage-13-4,26,,erdos-sachs-1963,
 cage-13-7,2043,,hoffman-singleton-1960,erdos-sachs-1963
 cage-13-7,2044,,bannai-ito-1981,
+cage-13-7,2046,,filipovski-alam-2026,
 cage-13-8,3770,,erdos-sachs-1963,
 cage-13-9,24506,,erdos-sachs-1963,
 cage-13-9,24507,,damerell-1973,
@@ -496,6 +504,7 @@ cage-14-3,15,,trivial,erdos-sachs-1963
 cage-14-4,28,,erdos-sachs-1963,
 cage-14-7,2564,,hoffman-singleton-1960,erdos-sachs-1963
 cage-14-7,2565,,bannai-ito-1981,
+cage-14-7,2566,,filipovski-alam-2026,
 cage-14-8,4760,,erdos-sachs-1963,
 cage-14-9,33321,,erdos-sachs-1963,
 cage-14-9,33322,,damerell-1973,
@@ -520,6 +529,7 @@ cage-15-3,16,,trivial,erdos-sachs-1963
 cage-15-4,30,,erdos-sachs-1963,
 cage-15-7,3167,,hoffman-singleton-1960,erdos-sachs-1963
 cage-15-7,3168,,bannai-ito-1981,
+cage-15-7,3170,,filipovski-alam-2026,
 cage-15-8,5910,,erdos-sachs-1963,
 cage-15-8,,7552,abreu-araujopardo-balbuena-labbate-2015,
 cage-15-9,44326,,erdos-sachs-1963,
@@ -546,6 +556,7 @@ cage-16-3,17,,trivial,erdos-sachs-1963
 cage-16-4,32,,erdos-sachs-1963,
 cage-16-7,3858,,hoffman-singleton-1960,erdos-sachs-1963
 cage-16-7,3859,,bannai-ito-1981,
+cage-16-7,3860,,filipovski-alam-2026,
 cage-16-8,7232,,erdos-sachs-1963,
 cage-16-8,,8032,bamberg-bishnoi-royle-2017,
 cage-16-9,57857,,erdos-sachs-1963,
@@ -572,6 +583,7 @@ cage-17-3,18,,trivial,erdos-sachs-1963
 cage-17-4,34,,erdos-sachs-1963,
 cage-17-7,4643,,hoffman-singleton-1960,erdos-sachs-1963
 cage-17-7,4644,,bannai-ito-1981,
+cage-17-7,4646,,filipovski-alam-2026,
 cage-17-8,8738,,erdos-sachs-1963,
 cage-17-9,74274,,erdos-sachs-1963,
 cage-17-9,74275,,damerell-1973,
@@ -596,6 +608,7 @@ cage-18-3,19,,trivial,erdos-sachs-1963
 cage-18-4,36,,erdos-sachs-1963,
 cage-18-7,5528,,hoffman-singleton-1960,erdos-sachs-1963
 cage-18-7,5529,,bannai-ito-1981,
+cage-18-7,5530,,filipovski-alam-2026,
 cage-18-8,10440,,erdos-sachs-1963,
 cage-18-9,93961,,erdos-sachs-1963,
 cage-18-9,93962,,damerell-1973,
@@ -620,6 +633,7 @@ cage-19-3,20,,trivial,erdos-sachs-1963
 cage-19-4,38,,erdos-sachs-1963,
 cage-19-7,6519,,hoffman-singleton-1960,erdos-sachs-1963
 cage-19-7,6520,,bannai-ito-1981,
+cage-19-7,6522,,filipovski-alam-2026,
 cage-19-8,12350,,erdos-sachs-1963,
 cage-19-9,117326,,erdos-sachs-1963,
 cage-19-9,117327,,damerell-1973,
@@ -645,6 +659,7 @@ cage-20-3,21,,trivial,erdos-sachs-1963
 cage-20-4,40,,erdos-sachs-1963,
 cage-20-7,7622,,hoffman-singleton-1960,erdos-sachs-1963
 cage-20-7,7623,,bannai-ito-1981,
+cage-20-7,7624,,filipovski-alam-2026,
 cage-20-8,14480,,erdos-sachs-1963,
 cage-20-9,144801,,erdos-sachs-1963,
 cage-20-9,144802,,damerell-1973,

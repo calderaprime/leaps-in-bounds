@@ -1,0 +1,33 @@
+constant: covering-design-14-8-4
+bound: lower
+value: 24
+kind: lean
+lean:
+  url: https://github.com/edwares/covering-numbers-lean/blob/3672812269d3599c38a43ef4f5851eb035008a88/C1484/LeapsInBounds/Proofs/C1484.lean
+  theorem: C1484.leaps_lower24
+attestation:
+  by: edwares
+  checker: https://github.com/edwares/covering-numbers-lean/blob/3672812269d3599c38a43ef4f5851eb035008a88/C1484/check_leaps.py
+  command: cd C1484 && LEAPS=1 EXPORTS=0 bash verify.sh
+  notes: >-
+    Verification performed by OpenAI Codex on behalf of Eric Dwares.
+    Lean and Mathlib v4.36.0. The command builds the proof from source, runs
+    the axiom and enumeration audits, and replays Exact and Solution over their
+    imports. It checks the statement file byte for byte and runs the unmodified
+    scripts/check_lean.lean from Leaps in Bounds at
+    14e8c25cb9b6b4b2600d0d7e2f0927f4baa4d52d on the lower-bound module.
+    The proof sources exceed the 500 kB limit.
+submitted_by:
+  github: edwares
+  name: Eric Dwares
+date: 2026-12-22
+source: dwares-2026-c1484
+notes: >-
+  Eric Dwares directed the work. OpenAI ChatGPT and Codex developed the
+  two-link argument and the Lean proof. In a putative 23-block covering,
+  two points of degree 13 share six blocks. For every compatible alignment
+  of their links, the missed quadruples require at least 27 incidences in
+  three remaining blocks that supply only 24. C1484.leaps_lower24 states
+  LowerBound 14 8 4 24 with IsCovering unfolded into Mathlib definitions.
+  The adjacent Iff.rfl check confirms the definitional match. The proof
+  applies the lower half of covering_14_8_4 to the two covering hypotheses.

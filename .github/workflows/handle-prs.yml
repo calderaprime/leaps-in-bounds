@@ -1,0 +1,140 @@
+name: Handle pull requests
+
+# Has new versions of contributors' pull requests checked by verify-pr.yml,
+# reviews those that passed, with Claude, and merges them, asks for changes, or
+# leaves them for the maintainer. See .github/PIPELINE.md, including for how to
+# turn it off.
+#
+# The three jobs are separate so that the one with Claude, which reads
+# untrusted text, can't change anything on GitHub.
+#
+# It runs after the site has been built for a pull request, which happens for
+# every push to one, and is started by verify-pr.yml after each check.
+on:
+  workflow_run:
+    workflows: [Site]
+    types: [completed]
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Only say what would be done
+        type: boolean
+        default: false
+
+permissions: {}
+
+# One at a time. A run that's waiting is replaced by a newer one, which does
+# the same work.
+concurrency:
+  group: handle-prs
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    # The Site workflow also runs for main and for the pipeline's own branches
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+      issues: read
+      pull-requests: read
+      statuses: read
+    outputs:
+      count: ${{ steps.plan.outputs.count }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Find what's ready to review
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: scripts
+        run: python -m pipeline.act plan --todo todo.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: todo
+          path: todo.json
+          retention-days: 7
+
+  review:
+    needs: plan
+    if: needs.plan.outputs.count != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    # Even a failed review shouldn't stop the others from being handled
+    continue-on-error: true
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: npm install -g @anthropic-ai/claude-code
+      - uses: actions/download-artifact@v8
+        with:
+          name: todo
+      - name: Review
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          REVIEW_MODEL: ${{ vars.REVIEW_MODEL }}
+          PYTHONPATH: scripts
+        run: python -m pipeline.review --todo todo.json --output verdicts
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: verdicts
+          path: verdicts
+          if-no-files-found: ignore
+
+  act:
+    needs: [plan, review]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+      actions: write
+      issues: write
+      pull-requests: write
+      statuses: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v8
+        if: needs.review.result == 'success'
+        continue-on-error: true
+        with:
+          name: verdicts
+          path: verdicts
+      - name: Handle the pull requests
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AUTOMERGE: ${{ vars.AUTOMERGE }}
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+          PYTHONPATH: scripts
+        run: python -m pipeline.act run --verdicts verdicts $DRY_RUN

@@ -5,9 +5,8 @@ name: Certificates
 # as strong as existing ones. Certificates awaiting verification (with no
 # matching entry in certificates/verified.yml) are reported but don't fail it.
 # It never runs the checkers on the evidence, or any code from a submission:
-# a maintainer verifies new certificates locally with
-# scripts/verify_certificates.py and adds them to the manifest, on the pull
-# request's branch or in a pull request of their own after merging.
+# verify-pr.yml does that, or a maintainer locally with
+# scripts/verify_certificates.py.
 on:
   pull_request:
     paths: &paths
@@ -63,6 +62,9 @@ jobs:
         with:
           name: certificate-summary
           path: certificate-summary.md
+
+      - name: Test the pull request pipeline
+        run: PYTHONPATH=scripts python -m unittest pipeline.tests
 
       - name: Flag changes to trusted files
         if: github.event_name == 'pull_request'

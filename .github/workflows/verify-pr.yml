@@ -1,0 +1,157 @@
+name: Verify pull request
+
+# Checks one version of a contributor's pull request: first the rules on what
+# it may change, then its evidence, with the checkers from main. Started by
+# handle-prs.yml for each new version. See .github/PIPELINE.md.
+#
+# This runs from main, so a pull request can't change what it does. The job
+# that handles the pull request's files has no secrets and a read-only token,
+# reads the files as data, and runs submitted code only in a sandbox.
+on:
+  workflow_dispatch:
+    inputs:
+      number:
+        description: Pull request to check
+        required: true
+
+permissions: {}
+
+concurrency:
+  group: verify-pr-${{ inputs.number }}
+  cancel-in-progress: true
+
+jobs:
+  # Find when this version was pushed, which decides who gets the credit when
+  # two pull requests improve the same bound (see received_at in
+  # scripts/pipeline/queue.py)
+  receive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      pull-requests: read
+      issues: read
+      statuses: write
+    outputs:
+      head: ${{ steps.receive.outputs.head }}
+      author: ${{ steps.receive.outputs.author }}
+      received: ${{ steps.receive.outputs.received }}
+      approved: ${{ steps.receive.outputs.approved }}
+      draft: ${{ steps.receive.outputs.draft }}
+    steps:
+      - name: Find when it was received
+        id: receive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ inputs.number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          case "$NUMBER" in *[!0-9]* | '') echo "Not a number"; exit 1 ;; esac
+          gh api "repos/$REPO/pulls/$NUMBER" > pr.json
+          head=$(jq -r .head.sha pr.json)
+          noted=$(gh api "repos/$REPO/commits/$head/statuses?per_page=100" --paginate --jq \
+            '.[] | select(.context == "contribution/received" and .creator.login == "github-actions[bot]") | .created_at')
+          if [ -z "$noted" ]; then
+            # Take the time from the reply: the new status may not be listed yet
+            noted=$(gh api "repos/$REPO/statuses/$head" -f state=success -f context=contribution/received \
+              -f description="Received" --jq .created_at)
+          fi
+          builds=$(gh api "repos/$REPO/actions/runs?head_sha=$head&event=pull_request&per_page=100" --jq '.workflow_runs[].created_at')
+          received=$(printf '%s\n' "$noted" "$builds" | grep . | sort | head -n 1)
+          [ -n "$received" ]
+          # The maintainer's approval counts only for the version it was given to
+          approved=$(gh api "repos/$REPO/issues/$NUMBER/events?per_page=100" --paginate --jq \
+            '.[] | select((.event == "labeled" or .event == "unlabeled") and .label.name == "approved")
+             | "\(.created_at) \(.event) \(.actor.login)"' | tail -n 1 |
+            awk -v received="$received" '$1 > received && $2 == "labeled" && $3 == "daniel-munro" { print "true" }')
+          if [ "$(jq -r .draft pr.json)" = false ]; then
+            gh api "repos/$REPO/statuses/$head" -f state=pending -f context=contribution/checked \
+              -f description="Checking" -f target_url="$RUN_URL" > /dev/null
+          fi
+          {
+            echo "head=$head"
+            echo "author=$(jq -r .user.login pr.json)"
+            echo "draft=$(jq -r .draft pr.json)"
+            echo "received=$received"
+            echo "approved=$approved"
+          } >> "$GITHUB_OUTPUT"
+
+  check:
+    needs: receive
+    if: needs.receive.outputs.draft == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      # No pip cache: a cache saved here would be used by jobs on main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install the checkers' tools
+        run: |
+          pip install -r requirements.txt
+          sudo apt-get update -q && sudo apt-get install -yq bubblewrap
+          # Ubuntu doesn't let bubblewrap make a sandbox by default
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          curl -sSfL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Check it
+        env:
+          PYTHONPATH: scripts
+          NUMBER: ${{ inputs.number }}
+          HEAD: ${{ needs.receive.outputs.head }}
+          AUTHOR: ${{ needs.receive.outputs.author }}
+          RECEIVED: ${{ needs.receive.outputs.received }}
+          APPROVED: ${{ needs.receive.outputs.approved }}
+        run: |
+          git fetch --quiet origin "pull/$NUMBER/head"
+          python -m pipeline.check --head "$HEAD" --author "$AUTHOR" --received "$RECEIVED" \
+            ${APPROVED:+--approved} --worktree "$RUNNER_TEMP/merged" --output checks.json
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: contribution-${{ inputs.number }}
+          path: checks.json
+
+  report:
+    needs: [receive, check]
+    if: always() && needs.receive.outputs.draft == 'false' && needs.check.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      statuses: write
+    steps:
+      - name: Note the result
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          HEAD: ${{ needs.receive.outputs.head }}
+          RESULT: ${{ needs.check.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ "$RESULT" = success ]; then
+            state=success description="Checked: see the run for the result"
+          else
+            state=error description="The check didn't finish"
+          fi
+          gh api "repos/$REPO/statuses/$HEAD" -f state="$state" -f context=contribution/checked \
+            -f description="$description" -f target_url="$RUN_URL" > /dev/null
+
+      # Started here rather than by a workflow_run trigger, which doesn't fire
+      # for a workflow that another one started
+      - name: Have it handled
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: gh workflow run handle-prs.yml --repo "$REPO"

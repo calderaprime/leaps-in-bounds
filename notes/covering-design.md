@@ -8,6 +8,12 @@ The repository's coverings (la-jolla-covering-repository: covers.json in Zenodo 
 
 `formal/LeapsInBounds/Proofs/CoveringDesignSchonheim.lean` proves C(v,k,t) >= schonheim v k t for every v, k and t, with schonheim the iterated bound ceil(v/k ceil((v-1)/(k-1) ...)). The induction is on t, over a ground set `S : Finset α` in any type rather than `Fin v`, so that the blocks through a point x, with x erased, are again a covering design of `S.erase x` with no change of type. Each constant then needs only `lowerBound_of_le_schonheim (by decide)`, which evaluates the bound in the kernel; all of them build in about two seconds.
 
+## Matching two point links
+
+In a hypothetical 23-block (14,8,4) covering, two points of degree 13 must occur together in six blocks (dwares-2026-c1484, Section 2). Delete both points. The six common rows and each side’s seven private rows must cover all triples on the remaining twelve points. For each common family, take orbit representatives on one side and all labelled choices on the other. A permutation used to normalize the first side must also act on the second. Reducing the two sides independently can discard distinct alignments.
+
+For the quadruples still uncovered, let s(i,j) count the distinct third points appearing with i and j in such a quadruple. Each additional block through that pair supplies at most six third points. For each i, sum ceil(s(i,j)/6) over j distinct from i, divide by seven and round up to bound the number of further blocks through i. The sum over i is at least 27 in every alignment. The three remaining blocks supply only 24 point incidences.
+
 ## Pitfalls
 
 - The repository's log enters its starting values as 'JCD article' (Gordon, Kuperberg and Patashnik 1995), dated 1996. Those are the paper's tables, which credit earlier constructions in turn.

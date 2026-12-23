@@ -1,0 +1,33 @@
+name: Weekly summary
+
+# Tells the maintainer what handle-prs.yml did in the last week. See
+# .github/PIPELINE.md.
+on:
+  schedule:
+    - cron: "41 14 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  summary:
+    if: github.event_name == 'workflow_dispatch' || vars.AUTOMERGE != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pipeline.weekly
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: scripts

@@ -14,6 +14,8 @@ Each bound in a constant's history has a discovery, the first record of it, and 
 
 <span class="badge text-bg-warning">Note</span> The histories of constants shown here are not necessarily complete. This applies to current best bounds or exact values, as well as updates prior to the current best ones. Further contributions to this repository will fill in missing updates.
 
+Contributions may be reviewed and merged [automatically, with the help of AI](https://github.com/daniel-munro/leaps-in-bounds/blob/main/.github/PIPELINE.md), and entries can be corrected or removed later. If something looks wrong, please [open an issue](https://github.com/daniel-munro/leaps-in-bounds/issues).
+
 ## Certificates
 
 A [certificate]({{ site.repository }}/blob/main/certificates/README.md) is evidence for a bound that a program can check: an explicit construction checked by a program, or a formal proof in Lean. A verified certificate has been checked here. Anyone can submit one, and each is credited to the GitHub account that submitted it.

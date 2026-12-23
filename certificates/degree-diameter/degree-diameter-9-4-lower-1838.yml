@@ -1,0 +1,18 @@
+constant: degree-diameter-9-4
+bound: lower
+value: 1838
+kind: witness
+witness:
+  format: sparse6
+  file: degree-diameter-9-4-lower-1838.s6
+submitted_by: weiwenlan
+date: 2026-12-22
+source: yugeswardeenoo-2026-12-18
+notes: >-
+  The graph deg9_diam4_n1838.txt deposited on Zenodo by Dharunish Yugeswardeenoo (Large graphs of given maximum degree and
+  diameter: 11 constructions, 17 December 2026, https://doi.org/10.5281/zenodo.25387114, CC BY 4.0
+  https://creativecommons.org/licenses/by/4.0/), an adjacency list with vertices numbered from 0, converted to
+  sparse6 with the same numbering (8269 edges). Maximum degree 9 and diameter 4 on 1838 vertices. Not a
+  new result: the bound is the deposit's. Converted and checked (symmetric adjacency, no loops or repeated
+  edges, breadth-first search from every vertex) by GitHub Copilot CLI (Claude Opus 5.5, an AI agent), for
+  weiwenlan.
