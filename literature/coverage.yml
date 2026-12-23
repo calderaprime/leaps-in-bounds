@@ -106,12 +106,13 @@ degree-diameter:
 cage:
   status: complete
   reviewed: 2026-11-23
-  sources: [ejc-ds16-cages, exoo-et-al-2026, wong-1982, biggs-1989, biggs-1998, delacruz-pizana-2025, abajo-et-al-2019, royle-cages-1999, royle-cages-2001-08, royle-cages-2001-12, royle-cages-2002-04, royle-cages-2003-03, royle-cages-2006-06, exoo-1999, exoo-circa-2012, polacek-hog-2026, jooken-hog-2026, canli-hog-2026, stubbe-hog-2026, saint-hog-2026, millions-hog-2026]
+  sources: [ejc-ds16-cages, exoo-et-al-2026, wong-1982, biggs-1989, biggs-1998, delacruz-pizana-2025, abajo-et-al-2019, royle-cages-1999, royle-cages-2001-08, royle-cages-2001-12, royle-cages-2002-04, royle-cages-2003-03, royle-cages-2006-06, exoo-1999, exoo-circa-2012, polacek-hog-2026, jooken-hog-2026, canli-hog-2026, stubbe-hog-2026, saint-hog-2026, millions-hog-2026, filipovski-alam-2026]
   gaps:
   - "Not obtained, so credited from secondary sources: Robertson 1964 ((4,5) = 19), Balaban 1973 ((3,11) 112), Hoare 1983 ((3,13) 272, (3,14) 406, both confirmed by Biggs 1989), Eroh-Schwenk 1999 (girth-5 excess 2 for 5 <= k <= 11) and Schwenk's 2008 talk."
   - "n(7,6) <= 90 is credited to Baker 1978, whose elliptic semiplane (45 points, 45 lines, 7 per line and point) has a 90-vertex 7-regular incidence graph of girth 6; Baker doesn't state the graph, which the Exoo-Jajcay survey (2.1.13) identifies with O'Keefe and Wong's 1981 cage."
   - "Credited to the 2013 survey as the first public source found: Exoo's (10,5) 124, (11,5) 154 and (13,5) 230, and (15,12) 1957376, which the survey attributes to Araujo-Pardo, Balbuena and Héger 2010 though that paper gives 1958400."
   - "House of Graphs records (personal communications and Zenodo deposits, through 2026-11-30) are in the history; every current record among them has a certificate; see notes/cage.md. Taghiyev's Zenodo deposits (2026-11) are in the history (except (16,8) 8064, above Bamberg-Bishnoi-Royle's 8032); the girth-9 graphs for k >= 16 weren't downloaded or checked."
+  - "Lower bounds in self-archived Zenodo preprints of December 2026 aren't in the history, since they rest on unrefereed impossibility proofs: Millions (24795496), Harper (25136886, 25402267 and 25405325) and Mghirbi and Douglas (25543056). For degrees 4 to 20 at girths 7 to 15 the Lean certificates here are stronger wherever they exist; the preprints also cover degree 3 and girths 5, 10 and 17."
 
 debruijn-newman:
   status: complete
