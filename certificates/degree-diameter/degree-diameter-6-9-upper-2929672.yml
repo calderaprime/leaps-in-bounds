@@ -1,0 +1,25 @@
+constant: degree-diameter-6-9
+bound: upper
+value: 2929672
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.DegreeDiameterMany_6_9
+  theorem: LeapsInBounds.Proofs.DegreeDiameterMany.upper_6_9
+submitted_by: calderaprime
+date: 2026-12-23
+notes: >-
+  Lean proof found, written and checked by Claude AI agents (Claude Code), and checked by the Lean kernel. M = M(d,k)
+  is the Moore bound. Every order from M - e up to M, for the largest e excluded here, is ruled out by one certificate
+  that covers a range of e, or a few of them. A graph of maximum degree at most d and diameter at most k with M - e
+  vertices, e <= d^2, is d-regular of girth at least 2k - 3, and its adjacency matrix A satisfies G(A) = J + B, where
+  G is the sum of the non-backtracking walk polynomials F_0 to F_k, J is the all-ones matrix and B is a nonnegative
+  matrix with row sums e. So every eigenvalue x of A other than d has |G(x)| <= e, which puts it in one of k disjoint
+  short intervals, and the number of eigenvalues in each interval is an integer. For a vertex x, let a(y) be the
+  number of non-backtracking walks shorter than k from x to y, less one if there is any. Every vertex v has B(x,v) at
+  least the sum of a over the neighbours of v, which bounds the sum of a by e/d and, by summation by parts, the traces
+  of F_i(A) times powers of B, for i < k. That gives linear inequalities for the integers. Certificates with integer
+  coefficients, each a combination of walk polynomials and powers of G bounded below by a weight on every interval,
+  show that no integers satisfy them; Lean's kernel evaluates them (decide +kernel; no native code). Positivity is
+  checked once per certificate, on the intervals of its largest e, and only the bound for each e. The method of
+  counting eigenvalues in intervals is Sitjar's for k = 3 (zenodo 25207252). For this pair only the largest e is
+  excluded this way; the smaller ones have a certificate each, with bounds for the traces that hold for e <= 2d + 1.
