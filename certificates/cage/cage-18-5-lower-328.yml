@@ -1,0 +1,23 @@
+constant: cage-18-5
+bound: lower
+value: 328
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CageRange_18_5
+  theorem: LeapsInBounds.Proofs.CageRange.lower_18_5
+submitted_by: calderaprime
+date: 2026-12-23
+notes: >-
+  Lean proof found, written and checked by Claude AI agents (Claude Code), and checked by the Lean kernel. M is the
+  Moore bound for degree k and girth g. Here g = 2D + 1. Every order M + e from the Moore bound up to the bound is
+  excluded, by certificates that each cover a range of e. In a k-regular graph of girth g with M + e vertices, the
+  non-backtracking walk matrices F_0(A), ..., F_D(A) are 0/1 with disjoint supports, so G(A) = J - B, where G = F_0 +
+  ... + F_D, J is the all-ones matrix and B is a 0/1 matrix with row sums e. So every eigenvalue x other than k has
+  |G(x)| <= e, which puts it in one of D short intervals, and the number in each is an integer. Exact traces give
+  linear inequalities for these integers, and certificates with integer coefficients, evaluated by Lean's kernel
+  (decide +kernel; no native code), show that no integers satisfy them. The theorem is that of the certificates for
+  odd girth 7 to 15 (`CageRange`). Counting eigenvalues in intervals with exact linear certificates is Sitjar's method
+  for graphs of diameter 3 below the Moore bound (zenodo 25207252); Garbe (arXiv:2611.26037) used clusters of
+  eigenvalues with traces against the squared excess matrix for girths 7 and 11. This bound was first stated by N.
+  Mghirbi and S. Douglas (zenodo 25543056, Corollary 1.3), with a different proof; this is an independent
+  confirmation, not a new bound.
