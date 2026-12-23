@@ -1,0 +1,13 @@
+constant: covering-design-15-8-3
+bound: lower
+value: 13
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CoveringDesignBalance
+  theorem: LeapsInBounds.Proofs.CoveringDesignBalance.lower_15_8_3
+submitted_by: edwares
+date: 2026-12-22
+notes: >-
+  A six-block link would contain 14 pairwise intersecting triples with at
+  least eight unique supports. Counting multiplicities and row sums rules
+  this out. OpenAI ChatGPT and Codex developed and formalized the argument.

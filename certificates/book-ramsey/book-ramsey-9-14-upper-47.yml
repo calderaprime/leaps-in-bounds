@@ -1,0 +1,17 @@
+constant: book-ramsey-9-14
+bound: upper
+value: 47
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.Gap5OddLeapsAdapter
+  theorem: LeapsInBounds.Proofs.Gap5OddLeapsAdapter.r_b9_b14_le_47
+submitted_by:
+  github: hamiltoneyeinc
+  name: Christopher Hamilton
+date: 2026-12-22
+notes: >-
+  Pure-kernel Lean 4 proof establishing LeapsInBounds.BookRamsey.UpperBound 9 14 47 using standard axioms only.
+  Checked against leaps-in-bounds HEAD b5fe6fc160fa (2026-12-22); improves prior upper bound 48
+  (rousseau-sheehan-1978) and narrows [46, 48] to [46, 47] with the 45-vertex Royle-Holt graph submitted by laserbear.
+  Preprint: https://doi.org/10.5281/zenodo.25536723 ; repository: https://github.com/hamiltoneyeinc/spectral-book-c4-ramsey .
+  AI assistance used during Lean proof formalization.

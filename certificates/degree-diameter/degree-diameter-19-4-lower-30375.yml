@@ -1,0 +1,21 @@
+constant: degree-diameter-19-4
+bound: lower
+value: 30375
+kind: witness
+witness:
+  format: sparse6
+  file: degree-diameter-19-4-lower-30375.s6.xz
+submitted_by: calderaprime
+date: 2026-12-22
+source: rajiv-2026-12-04
+notes: >-
+  The method is from earlier work: a route-chart lift, as in R. Rajiv (Zenodo 10.5281/zenodo.24817972 and
+  10.5281/zenodo.24762305), K. Hashimoto (Zenodo 10.5281/zenodo.24732729) and, earlier, R. Mizuno (arXiv:2606.15860).
+  The controller graph and its charts were found by our own search. The controller is a 6-regular Cayley graph of a
+  group of order 375, the Heisenberg group modulo 5 extended by an automorphism of order 3 that fixes its centre. Each
+  of its vertices g is blown up to the 81 vectors x of GF(3)^4, numbered 81g + x, and a generator s with chart (M, v)
+  joins (g, x) to (gs, Mx + tv) for t = 0, 1, 2. One more edge inside each fibre joins x to c - x, as in Rajiv's graph
+  of degree 16; the one vector it fixes in each fibre keeps degree 18, all others have degree 19. The charts were
+  found by simulated annealing on the number of pairs of controller vertices whose fibres are not joined completely by
+  walks of length at most 4. Diameter 4. Found and checked by Claude AI agents (Claude Code): all-pairs BFS with the
+  registry's graph functions and two independent BFS programs.

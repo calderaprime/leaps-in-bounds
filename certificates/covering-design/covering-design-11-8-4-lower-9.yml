@@ -1,0 +1,13 @@
+constant: covering-design-11-8-4
+bound: lower
+value: 9
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CoveringDesignCentre
+  theorem: LeapsInBounds.Proofs.CoveringDesignCentre.lower_11_8_4
+submitted_by: edwares
+date: 2026-12-22
+notes: >-
+  Applying the point-deletion inequality from PR #621 to C(10,7,3) ≥ 6 gives
+  the ceiling of 11 × 6 / 8. OpenAI ChatGPT and Codex developed and
+  formalized the argument.

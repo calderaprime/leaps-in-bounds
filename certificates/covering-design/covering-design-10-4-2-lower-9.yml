@@ -1,0 +1,14 @@
+constant: covering-design-10-4-2
+bound: lower
+value: 9
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CoveringDesignTight
+  theorem: LeapsInBounds.Proofs.CoveringDesignTight.lower_10_4_2
+submitted_by: edwares
+date: 2026-12-22
+notes: >-
+  Here 10 = 3 × (4 − 1) + 1. At most 4 points can have degree three.
+  Counting incidences gives 4 times the number of blocks at least 4 × 10 −
+  4. OpenAI ChatGPT and Codex developed and formalized the argument by
+  counting how blocks through a point of minimum degree meet another block.

@@ -1,0 +1,17 @@
+constant: book-ramsey-4-12
+bound: upper
+value: 32
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamseyRow4.Upper12
+  theorem: LeapsInBounds.Proofs.BookRamseyRow4.book_ramsey_4_12_upper
+submitted_by:
+  github: iFrav
+  name: Ruslan Varfolomeev
+date: 2026-12-22
+notes: >-
+  Every red-blue colouring of K_32 has a red B_4 or a blue B_12. The proof is a maximum-degree
+  argument with local counting at a vertex of maximum red degree, checked in the Lean kernel.
+  Improves the bound 33. The mathematics and the proof were found by AI agents, directed by Ruslan
+  Varfolomeev: Claude Opus 5.5 and Claude Fable 5.2 in Claude Code, and ChatGPT (GPT-6.2 and GPT-6.3
+  Astra).

@@ -1,5 +1,7 @@
 constant,lower_bound,upper_bound,source,via
 finite-unions-2-2,,2^{3^{2^{3}}},taylor-1981,
 finite-unions-2-3,,3\uparrow\uparrow 6,taylor-1981,
+finite-unions-2-3,14,,mckenna-2026-finite-unions,
+finite-unions-2-3,,14,mckenna-2026-finite-unions,
 finite-unions-2-4,,4^{3^{4^{3^{4^{3^{4^{3}}}}}}},taylor-1981,
 finite-unions-2-5,,5^{3^{5^{3^{5^{3^{5^{3^{5^{3}}}}}}}}},taylor-1981,

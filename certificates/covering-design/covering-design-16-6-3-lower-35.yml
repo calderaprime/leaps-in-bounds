@@ -1,0 +1,13 @@
+constant: covering-design-16-6-3
+bound: lower
+value: 35
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CoveringDesignMoments
+  theorem: LeapsInBounds.Proofs.CoveringDesignMoments.lower_16_6_3
+submitted_by: edwares
+date: 2026-12-22
+notes: >-
+  Applying the point-deletion inequality from PR #621 to C(15,5,2) ≥ 13
+  gives the ceiling of 16 × 13 / 6. OpenAI ChatGPT and Codex developed and
+  formalized the argument.

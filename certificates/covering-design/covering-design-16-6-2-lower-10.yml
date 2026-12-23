@@ -1,0 +1,14 @@
+constant: covering-design-16-6-2
+bound: lower
+value: 10
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CoveringDesignTight
+  theorem: LeapsInBounds.Proofs.CoveringDesignTight.lower_16_6_2
+submitted_by: edwares
+date: 2026-12-22
+notes: >-
+  Here 16 = 3 × (6 − 1) + 1. At most 6 points can have degree three.
+  Counting incidences gives 6 times the number of blocks at least 4 × 16 −
+  6. OpenAI ChatGPT and Codex developed and formalized the argument by
+  counting how blocks through a point of minimum degree meet another block.
