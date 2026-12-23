@@ -1,0 +1,22 @@
+constant: degree-diameter-20-4
+bound: lower
+value: 45000
+kind: witness
+witness:
+  format: generator
+  file: degree-diameter-20-4-lower-45000.py
+  output: sparse6
+  output_sha256: "de38d53f6fa376f7753554a4574332caad5a0d9f3e7f14f9b3b2cd08c8d95d83"
+  automorphisms: true
+submitted_by: calderaprime
+date: 2026-12-22
+source: yugeswardeenoo-2026-12-20
+notes: >-
+  The controller graph is Dharunish Yugeswardeenoo's: 72 vertices with 4 darts each, 12 of them semi-edges, recovered
+  from the adjacency list of his (16,4) graph (deg16_diam4_n18432.txt, Zenodo https://doi.org/10.5281/zenodo.25454559,
+  CC BY 4.0), which is a lift of it by F_4^4. New here are the field and the charts: the same controller is lifted by
+  F_5^4 (route-chart lifts: R. Mizuno, arXiv:2606.15860; R. Rajiv, Zenodo 24817972; K. Hashimoto, Zenodo 24732729),
+  with one matrix and one line direction for each of the 24 classes of darts under a group of order 12 that acts
+  freely on the controller, found by simulated annealing. The generator prints the graph and generators of that group
+  as automorphisms. Found and checked by Claude AI agents (Claude Code): besides scripts/verify_certificates.py, two
+  separate C programs searched from every vertex.

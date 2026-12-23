@@ -1,0 +1,13 @@
+constant: covering-design-14-6-3
+bound: lower
+value: 24
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CoveringDesignTight
+  theorem: LeapsInBounds.Proofs.CoveringDesignTight.lower_14_6_3
+submitted_by: edwares
+date: 2026-12-22
+notes: >-
+  Apply the point-deletion theorem from PR #621 to C(13,5,2) ≥ 10. The
+  ceiling of 14 × 10 / 6 is 24. OpenAI ChatGPT and Codex formalized the
+  deduction from the pair-covering argument in the same module.

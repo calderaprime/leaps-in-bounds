@@ -1,0 +1,17 @@
+constant: book-ramsey-10-15
+bound: upper
+value: 51
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.Gap5EvenLeapsAdapter
+  theorem: LeapsInBounds.Proofs.Gap5EvenLeapsAdapter.r_b10_b15_le_51
+submitted_by:
+  github: hamiltoneyeinc
+  name: Christopher Hamilton
+date: 2026-12-22
+notes: >-
+  Pure-kernel Lean 4 proof establishing LeapsInBounds.BookRamsey.UpperBound 10 15 51 using standard axioms only.
+  Checked against leaps-in-bounds HEAD b5fe6fc160fa (2026-12-22); improves prior upper bound 52
+  (rousseau-sheehan-1978) and matches laserbear's 50-vertex witness (2026-12-18) to establish R(B_10, B_15) = 51.
+  Preprint: https://doi.org/10.5281/zenodo.25536723 ; repository: https://github.com/hamiltoneyeinc/spectral-book-c4-ramsey .
+  AI assistance used during Lean proof formalization.

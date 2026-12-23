@@ -1,0 +1,29 @@
+constant: cage-17-11
+bound: upper
+value: 2232832
+kind: witness
+witness:
+  format: generator
+  file: cage-17-11-upper-2232832.py
+  output: sparse6
+  automorphisms: true
+  output_sha256: "f028d2b15abab957c1035a9deed1704034f0aa176317aaa35c23f6f2571fba61"
+submitted_by: calderaprime
+date: 2026-12-22
+notes: >-
+  Excision of the incidence graph of the split Cayley hexagon H(16), which is 17-regular of girth 12 on 2,236,962 vertices;
+  the program builds it itself. Take the line v = <e_c,e_g>. Delete every vertex within distance 2 of v, and the vertices at
+  distance 3 from v that lie behind 15 of the 17 points of v: 16^3 + 2*16 + 2 = 4,130 vertices. Each of the 61,952 vertices
+  that lose a neighbour loses exactly one, and they are paired within the neighbourhood of that deleted vertex, so the
+  result is 17-regular. Behind the 15 points the partner of x is z(x), with z a long root elation of G2(16) that fixes all
+  vertices within distance 3 of v, a different z for each point; behind the other two points a matching invariant under the
+  unipotent radical of the stabiliser of v and under the Frobenius map is used. The paired ends are at distance at least 10
+  without the deleted vertex, two new edges behind different points would close a cycle of length below 11 only if their two
+  elations were equal, and three or more new edges give a long cycle, so the girth is 11 (see the program's comment). The
+  same construction gives 2,656 for q = 4 and 74,368 for q = 8, the sizes of S. Taghiyev's (5,11) and (9,11) graphs (Ten new
+  record solutions for the Cage Problem, Zenodo, doi:10.5281/zenodo.24121626), so it is likely the construction behind those
+  graphs, applied here at q = 16; that deposit has no (17,11) graph. It belongs
+  to the family of excisions of generalized-polygon graphs (Exoo, Goedgebeur, Jooken, Stubbe, Van den Eede,
+  arXiv:2511.07247). The output gives five automorphisms (the Frobenius map and four root elements), which have 17 orbits on
+  the vertices. The generator needs numpy, about 30 s and 0.65 GB, and prints 156 MB. Found by Claude (Sonnet 5.6), an AI
+  agent.

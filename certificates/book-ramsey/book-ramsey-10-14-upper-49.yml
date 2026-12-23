@@ -1,0 +1,22 @@
+constant: book-ramsey-10-14
+bound: upper
+value: 49
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamseyMore.GapFourInstances
+  theorem: LeapsInBounds.Proofs.BookRamseyMore.upper_10_14
+submitted_by:
+  github: iFrav
+  name: Ruslan Varfolomeev
+date: 2026-12-22
+notes: >-
+  Applying laserbear's theorem gapFour (#589) at s = 14 gives R(B_10, B_14) <= 49.
+  The theorem gives R(B_(s-4), B_s) <= 4s - 7 for s >= 5 and s != 70.
+  Its proof uses a degree and page-deficit identity, a parity argument and a trace calculation.
+  The witness book-ramsey-10-14-lower-49 by 9vhwud-max (#574) gives the matching lower bound,
+  so R(B_10, B_14) = 49. The previous upper bound in the literature table was 50
+  (Rousseau and Sheehan, 1978). As noted in #574, the upper bound also follows from #203.
+  This is one of two missing upper-bound entries identified in the repository.
+  The missing entries were found and the certificates prepared by AI agents, directed by Ruslan
+  Varfolomeev: Claude Opus 5.5 and Claude Fable 5.2 in Claude Code, and ChatGPT (GPT-6.2 and GPT-6.3
+  Astra).

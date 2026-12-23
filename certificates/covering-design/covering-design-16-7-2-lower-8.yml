@@ -1,0 +1,14 @@
+constant: covering-design-16-7-2
+bound: lower
+value: 8
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CoveringDesignMoments
+  theorem: LeapsInBounds.Proofs.CoveringDesignMoments.lower_16_7_2
+submitted_by: edwares
+date: 2026-12-22
+notes: >-
+  Split a unit of weight for each ordered pair of distinct blocks among
+  their common points. At each point, bound its share using the second
+  moment of pair multiplicities. OpenAI ChatGPT and Codex developed and
+  formalized the argument.

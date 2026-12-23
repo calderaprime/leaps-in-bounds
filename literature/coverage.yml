@@ -266,11 +266,10 @@ weak-schur:
 finite-unions:
   status: partial
   reviewed: 2026-12-21
-  sources: [taylor-1981]
+  sources: [taylor-1981, mckenna-2026-finite-unions]
   gaps:
   - "Also checked, with no bound stated for FU_2(k) at a specific k: Graham and Rothschild 1971 (Ramsey's theorem for n-parameter sets, Corollary 3, the first statement of the theorem), Hindman 1974 (Finite sums from sequences within cells of a partition of N), Sanders 2017 (arXiv:1712.03620, an excerpt from his 1968 dissertation), Mohsenipour and Shelah 2018 (arXiv:1806.04917, which cites Taylor's bound) and Radziszowski's survey (DS1, 2026). Setyawan's 1998 M.Sc. thesis (Simon Fraser University, Theorem 6.1) proves the same tower bound as Taylor 1981, so it isn't recorded."
-  - "FU_2(k) >= S(k) + 1 (color a subset by its size) and FU_2(k) <= R_k(3) - 1 (color the edge uv by the interval from u + 1 to v) give much better bounds than the literature, but the only sources found that state them for FU_2 are self-archived (McKenna 2026, below, Proposition 1), so they aren't recorded: FU_2(1) = 2, FU_2(2) = 5, FU_2(3) <= 16, FU_2(4) <= 61 from R_4(3) <= 62, and FU_2(5) >= 161 from S(5) = 160."
-  - "FU_2(3) <= 14 is proved in McKenna 2026 (https://doi.org/10.5281/zenodo.25371007), a self-archived note with a Lean 4 proof. It isn't recorded, since it needs an attested certificate first."
+  - "FU_2(k) >= S(k) + 1 (color a subset by its size) and FU_2(k) <= R_k(3) - 1 (color the edge uv by the interval from u + 1 to v) give much better bounds than the literature, but the only sources found that state them for FU_2 are self-archived (McKenna 2026, https://doi.org/10.5281/zenodo.25371007, Proposition 1), so they aren't recorded: FU_2(1) = 2, FU_2(2) = 5, FU_2(3) <= 16, FU_2(4) <= 61 from R_4(3) <= 62, and FU_2(5) >= 161 from S(5) = 160."
   - "Papers citing Taylor 1981 or Graham and Rothschild 1971 weren't searched systematically, and only m = 2 was reviewed."
 
 snake-in-the-box:

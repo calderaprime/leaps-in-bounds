@@ -1,0 +1,13 @@
+constant: covering-design-12-8-4
+bound: lower
+value: 12
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CoveringDesignCentre
+  theorem: LeapsInBounds.Proofs.CoveringDesignCentre.lower_12_8_4
+submitted_by: edwares
+date: 2026-12-22
+notes: >-
+  Applying the point-deletion inequality from PR #621 to C(11,7,3) ≥ 8 gives
+  the ceiling of 12 × 8 / 8. OpenAI ChatGPT and Codex developed and
+  formalized the argument.

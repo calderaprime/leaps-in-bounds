@@ -1,0 +1,27 @@
+constant: cage-8-11
+bound: upper
+value: 39157
+kind: witness
+witness:
+  format: generator
+  file: cage-8-11-upper-39157.py
+  output: sparse6
+  output_sha256: "bf9f77e4852ba3d00ad899093c0ba84fe597eb148f1271c865173422b76ec693"
+submitted_by: calderaprime
+date: 2026-12-22
+notes: >-
+  Excision of the incidence graph of the split Cayley hexagon H(7), which is 8-regular of girth 12 on 39,216 vertices;
+  the program builds it itself. Delete 59 pairwise opposite lines of H(7) and join the 8 points of each deleted line in
+  pairs, so the graph stays 8-regular on 39,157 vertices. Why the girth is 11: a cycle with no new edge lies in H(7), so
+  has length at least 12. The ends of a new edge are two points of one deleted line, so every other path between them
+  has length at least 10. Two new edges on two different deleted lines: the lines are opposite, so each point of one has
+  exactly one point of the other at distance 4 (its projection) and is at distance 6 from the rest; a cycle through both
+  edges therefore has length at least 10, with equality only if the projection maps one pair onto the other, and the
+  pairs are chosen so that this never happens. Other combinations of new edges give longer cycles. The girth of the
+  output is exactly 11 (computer check). The 59 lines are among the 344 lines of a spread of H(7) (the lines lying in an
+  elliptic hyperplane section of the quadric); which lines, and which pairs, were found by a local search. This beats S.
+  Taghiyev's 39,177 (his 5q+4 construction, a different one; deposit doi:10.5281/zenodo.24060987, registry source
+  taghiyev-2026-11-08-cages). No graph of another contributor was opened or used. The method belongs to the family of
+  excisions of generalized-polygon graphs (Exoo, Goedgebeur, Jooken, Stubbe, Van den Eede, arXiv:2511.07247). The output
+  gives no automorphisms; a search from every vertex is used to check it. The generator needs numpy. Found by Claude
+  (Sonnet 5.6), an AI agent.

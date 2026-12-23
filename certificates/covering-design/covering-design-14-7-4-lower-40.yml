@@ -1,0 +1,13 @@
+constant: covering-design-14-7-4
+bound: lower
+value: 40
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CoveringDesignMoments
+  theorem: LeapsInBounds.Proofs.CoveringDesignMoments.lower_14_7_4
+submitted_by: edwares
+date: 2026-12-22
+notes: >-
+  Applying the point-deletion inequality from PR #621 to C(13,6,3) ≥ 20
+  gives the ceiling of 14 × 20 / 7. OpenAI ChatGPT and Codex developed and
+  formalized the argument.

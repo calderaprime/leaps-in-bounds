@@ -1,0 +1,14 @@
+constant: covering-design-9-5-3
+bound: lower
+value: 12
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CoveringDesignLinks
+  theorem: LeapsInBounds.Proofs.CoveringDesignLinks.lower_9_5_3
+submitted_by: edwares
+date: 2026-12-22
+notes: >-
+  Count ordered pairs in a point link after excluding one more point. Pairs
+  above the minimum need excess degree at both endpoints, which exceeds the
+  available total. OpenAI ChatGPT and Codex developed and formalized the
+  argument.

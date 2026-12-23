@@ -1,0 +1,32 @@
+constant: finite-unions-2-3
+bound: upper
+value: 14
+kind: lean
+lean:
+  url: https://github.com/mysticflounder/finite-unions-14/blob/42b2b877783662b44d74b4474d78fc060f59a8d0/lean/comparator/Challenge.lean
+  theorem: FiniteUnionsClaims.upperBound_two_three_fourteen
+attestation:
+  by: flound1129
+  checker: https://github.com/mysticflounder/finite-unions-14/blob/42b2b877783662b44d74b4474d78fc060f59a8d0/lean/comparator/config.json
+  evidence: https://github.com/mysticflounder/finite-unions-14/blob/42b2b877783662b44d74b4474d78fc060f59a8d0/lean/comparator/Solution.lean
+  command: lean/comparator/verify-comparator.sh (lake comparator of Lean v4.35.0-rc3, on Linux with bubblewrap)
+  notes: >-
+    Run by the proof's author on 2026-12-22, in an Ubuntu 24.04 ARM64 virtual machine. Comparator accepted
+    the statement, the axioms (propext, Classical.choice, Quot.sound) and the proof with Lean's kernel. Its log is
+    https://github.com/mysticflounder/finite-unions-14/blob/7a7c338522d516d8ba0cee48e6837f1ea52128d0/lean/comparator/logs/comparator-2026-12-22.log.
+    It reused a build of the same sources made in the same machine. In separate runs on macOS, outside Comparator,
+    the kernels nanoda and con-ron accepted an export of the same Lean sources, made at commit 1381c36:
+    https://github.com/mysticflounder/finite-unions-14/blob/6b4c4f68501eecdb55e70ca3df1d75587cd800ad/lean/comparator/logs/nanoda-2026-12-21.log
+    and https://github.com/mysticflounder/finite-unions-14/blob/6b4c4f68501eecdb55e70ca3df1d75587cd800ad/lean/comparator/logs/con-ron-2026-12-21.log
+submitted_by: flound1129
+date: 2026-12-22
+notes: >-
+  The theorem is UpperBound 2 3 14 with the definitions of Statements/FiniteUnions.lean unfolded into Mathlib's, so
+  it matches the statement here by Iff.rfl (checked with a copy of that file under Lean v4.35.0-rc3). The proof
+  reduces the bound, by symmetry and restriction to smaller ground sets, to five cases, each refuted by a search tree that the Lean kernel checks. Its
+  certificate files are far over the size limit, hence the attestation. A separate SAT check, not used by the Lean
+  proof, splits the bound into 24 formulas by the number of singletons of each color, up to renaming the colors; CaDiCaL refuted all 24, and
+  cake_lpr accepted the LRAT certificates. Improves the bound 3↑↑6 of Taylor (1981) and the bound R_3(3) - 1 = 16 (Proposition 1 of the note), and with the lower bound 14
+  gives FU_2(3) = 14. Described in https://doi.org/10.5281/zenodo.25371007.
+  Found with AI assistance, directed by Adam McKenna: the reduction to 24 cases and the SAT check were developed with
+  Google Gemini and OpenAI GPT models, and the reduction to five cases and the Lean proof with Anthropic Claude models, which also prepared this certificate.

@@ -1,0 +1,17 @@
+constant: book-ramsey-7-12
+bound: upper
+value: 39
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.Gap5OddLeapsAdapter
+  theorem: LeapsInBounds.Proofs.Gap5OddLeapsAdapter.r_b7_b12_le_39
+submitted_by:
+  github: hamiltoneyeinc
+  name: Christopher Hamilton
+date: 2026-12-22
+notes: >-
+  Pure-kernel Lean 4 proof establishing LeapsInBounds.BookRamsey.UpperBound 7 12 39 using standard axioms only.
+  Checked against leaps-in-bounds HEAD b5fe6fc160fa (2026-12-22); improves prior upper bound 40
+  (rousseau-sheehan-1978). Lower bound 37 on main (iFrav/himin397) and pending PR #668 (akfldk1028) >= 38.
+  Preprint: https://doi.org/10.5281/zenodo.25536723 ; repository: https://github.com/hamiltoneyeinc/spectral-book-c4-ramsey .
+  AI assistance used during Lean proof formalization.

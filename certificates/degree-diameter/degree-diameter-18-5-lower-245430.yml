@@ -1,0 +1,26 @@
+constant: degree-diameter-18-5
+bound: lower
+value: 245430
+kind: witness
+witness:
+  format: generator
+  file: degree-diameter-18-5-lower-245430.py
+  output: sparse6
+  output_sha256: "f79c620c0fbb2a066a935d689dd97990fc78ba3384f538511983bce607459767"
+  automorphisms: true
+submitted_by: calderaprime
+date: 2026-12-22
+source: rajiv-2026-12-04
+notes: >-
+  A route-chart lift, the construction introduced by R. Mizuno (arXiv:2606.15860) and developed by R. Rajiv (Zenodo
+  22073603, 24817972) and K. Hashimoto (Zenodo 24732729): every vertex of a small controller graph is replaced by a
+  copy of F_3^5, and each dart joins a point to an affine line of the next copy through an invertible matrix. The
+  controller and the charts come from our own search. The controller is a 6-regular voltage graph with two base
+  vertices over Z_101 x| Z_5 in which every pair of vertices is joined by a non-backtracking walk of length exactly 5;
+  it was found by simulated annealing, minimising the expected number of pairs left without a walk whose five line
+  directions are independent. The charts (one matrix and one direction for each dart of the base graph) were found by
+  a heat-bath search that changes the matrix of one dart at a time and counts the uncovered pairs for all 243 matrices
+  of an affine family at once. The generator prints the graph and two automorphisms, left multiplication by two
+  generators of the controller's group, which acts freely, so 486 searches settle the diameter. Found and checked by
+  Claude AI agents (Claude Code): besides scripts/verify_certificates.py, a separate C program searched from every
+  vertex.

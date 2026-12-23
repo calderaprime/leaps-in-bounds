@@ -1,0 +1,17 @@
+constant: book-ramsey-5-12
+bound: upper
+value: 35
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamsey51235.Upper
+  theorem: LeapsInBounds.Proofs.BookRamsey51235.book_ramsey_5_12_upper
+submitted_by:
+  github: iFrav
+  name: Ruslan Varfolomeev
+date: 2026-12-22
+notes: >-
+  Every red-blue colouring of K_35 has a red B_5 or a blue B_12. The proof is a computer-checked
+  enumeration of degree histograms with a prefix bound, checked in the Lean kernel, plus short
+  counting and spectral arguments for the last histograms. Improves Rousseau and Sheehan (1978), 36.
+  The mathematics and the proof were found by AI agents, directed by Ruslan Varfolomeev: Claude Opus
+  5.5 and Claude Fable 5.2 in Claude Code, and ChatGPT (GPT-6.2 and GPT-6.3 Astra).

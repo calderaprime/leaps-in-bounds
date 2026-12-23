@@ -1,0 +1,17 @@
+constant: zarankiewicz-15-4
+bound: upper
+value: 147
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.ZarankiewiczDeletion147
+  theorem: LeapsInBounds.Proofs.ZarankiewiczDeletion147.upper_15_4_147
+submitted_by: moshe48372
+date: 2026-12-22
+notes: >-
+  Deletion corollary of UpperBound 14 4 129 (Z14129): deleting a lightest
+  row and then a lightest column from a 15x15 matrix with at least 148 ones
+  leaves a 14x14 matrix with at least 130 ones, contradiction. Generic
+  square-to-square deletion lemma formalized in Lean (no sorry/native_decide,
+  standard axioms only). Found and proved with AI assistance (Muse, ChatGPT,
+  Gemini, Claude), directed by Moshe Barak; preprint DOI
+  10.5281/zenodo.25423323.

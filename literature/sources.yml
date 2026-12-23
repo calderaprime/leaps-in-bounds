@@ -12278,3 +12278,10 @@ quantavane-2026-binary-covering-codes:
     K_2(22,4) <= 1408, and K_2(22,7) <= 48. The remaining 12 cells are for n >= 24 (outside
     the q^n <= 3^14 range). Searches were run by an AI agent.
   added_by: pinetail-a
+
+mckenna-2026-finite-unions:
+  string: "A. McKenna, The two-set finite unions number in three colours is 14, Zenodo."
+  date: "2026-12-18"
+  doi: "https://doi.org/10.5281/zenodo.25371007"
+  notes: "Not peer reviewed. Theorem 2 proves FU_2(3) = 14. The lower bound colors each subset of a 13-element set by its size, using a partition of 1, ..., 13 into three sum-free sets given in the note. The upper bound is proved in Lean 4, with the archive holding the proof. The author submitted certificates for both bounds here."
+  added_by: flound1129
