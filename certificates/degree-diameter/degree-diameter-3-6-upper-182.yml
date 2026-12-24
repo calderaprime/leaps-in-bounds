@@ -1,0 +1,39 @@
+constant: degree-diameter-3-6
+bound: upper
+value: 182
+kind: lean
+lean:
+  url: https://github.com/calderaprime/cubic-diameter-lean/blob/042765bc93f7bb7f1375626d39bc2105ac149bd5/Challenge.lean
+  theorem: n36_le_182
+attestation:
+  by: calderaprime
+  checker: https://github.com/calderaprime/cubic-diameter-lean/blob/042765bc93f7bb7f1375626d39bc2105ac149bd5/tools/build.py
+  evidence: https://github.com/calderaprime/cubic-diameter-lean/blob/042765bc93f7bb7f1375626d39bc2105ac149bd5/Solution.lean
+  command: >-
+    git clone https://github.com/calderaprime/cubic-diameter-lean && cd cubic-diameter-lean && git checkout 042765bc93f7bb7f1375626d39bc2105ac149bd5 && ./build.sh --replay
+  notes: >-
+    Run by Claude Code (an AI agent) on calderaprime's machine (Ubuntu 24.04 under WSL2, 16 threads, 8 GB), Lean v4.36.0
+    with the Mathlib revision pinned in lake-manifest.json: a clean build from the committed files of all 2,299 Lean
+    modules. 2,278 of them were then replayed by leanchecker, which comes with Lean. The other 21, above the refutations
+    (leanchecker would load every refutation at once), were replayed by tools/replay.lean, the same kernel replay
+    (Environment.replay), on top of the public statements of the modules below; tools/compare.lean compared those statements
+    with the ones leanchecker checked. Then Check.lean (statement equal to the registry's by Iff.rfl; axioms propext, Classical.choice,
+    Quot.sound), on 2026-12-23: about 4 hours of wall time with 6 jobs, over several resumed runs; the largest process used
+    4.5 GB of memory besides mapped files. The run ended on commit 0146645; the commits after it change only README.md.
+    A module's compiled files are deleted once nothing loads them. Not run, for lack of memory: lake comparator on this
+    theorem (more than 100 GB by a straight line through two small runs, a guess) and the registry's scripts/check_lean.lean
+    (it loads every proof at once, tens of GB). Comparator accepted N(3,5) <= 90 from the same development.
+submitted_by: calderaprime
+date: 2026-12-24
+notes: >-
+  The theorem is UpperBound 3 6 182 of Statements/DegreeDiameter.lean with its definitions unfolded into Mathlib's, so it
+  matches the statement here by Iff.rfl (Check.lean). The proof is about 2 GB of Lean, far over the size limit, hence the
+  attestation. No cubic graph of diameter 6 has 184, 186, 188 or 190 vertices: a shortest cycle and what lies within distance 6 of
+  one of its vertices give a fixed pattern that maps onto the graph with few identifications; the facts that hold in every such graph are
+  clauses over distances, identifications and counters, and the clause sets of all cases are unsatisfiable. Every clause
+  family is proved in Lean for every graph, and every step of every refutation (found with CaDiCaL, trimmed with
+  lrat-trim) is a theorem checked by the Lean kernel: no native_decide, no verified checker. The files of the refutations
+  are written with sat_rup (and its longer form sat_part), small Lean commands in the package that build the proof terms
+  from compressed data; the kernel checks the terms, so nothing rests on the commands. Improves
+  M(3,6) - 6 = 184 of Miller and Pineda-Villavicencio (2009), and does not use it. Found, proved in Lean
+  and checked by Claude AI agents (Claude Code), directed by calderaprime.

@@ -210,7 +210,6 @@ What didn't help: with five copies at q = 13, a version with more orbits of cut 
 - **Counting instead of BFS layers.** From any vertex of a cubic graph there are 3·2^k - 2 non-backtracking walks of length at most k (`CubicWalks.card_nbwLE`). If every vertex is within distance k, the order is that number minus the excess Σ_w (number of walks ending at w - 1), so defect δ means every vertex has exactly δ excess walks. "x lies on one more short cycle" then reads "x has more than δ excess walks", and a vertex whose excess walks are all known is saturated: any new pair of walks with a common end contradicts it.
 - **Repeats are cycles.** With walks of length at most k - 1 unique, two different walks with a common end leave the start and reach the end in different directions and close a cycle of length 2k - 1 or 2k (`cycle_of_repeat`); `rebalance` turns two walks that meet, of total length at most 2k, into such a pair.
 - **What worked.** Writing each step of the paper as "this vertex is saturated by these named walks" and building the new walks by prepending, appending and reversing, with their positions recorded, rather than through cycle maps on `ZMod n`. Some published steps are only sketched; the proofs here follow the published outline but several cases were reworked.
-- **Defect 4.** A proof along the same lines that excludes defect 4 for k >= 5 (`miller-pineda-2009`) also exists, built on these modules, but with its imports it is about 0.7 MB of Lean, over the 500 kB evidence limit, so it isn't here.
 
 ## Excluding defects up to d^2: counting eigenvalues in Lean
 
@@ -230,6 +229,11 @@ Where it stops:
 - **Cubic graphs.** k = 6 needs that there is no 9-cycle, and k = 7 leaves one integer open. e > d² = 9 is out of reach: shorter cycles can occur.
 
 Defect 2 for d odd and k even is also excluded by Lemma 2.15 of `garbe-2014` whenever F_0 + ... + F_k takes neither value 2 nor -2 at an integer: a one-line check that succeeds for every odd d from 5 to 2001 and even k from 4 to 40 except (5,4), and its Theorem 1.3 covers k = 4.
+
+## Larger defects for d = 3: a shortest cycle, SAT, refutations as proof terms
+
+- **Pattern of a shortest cycle.** What lies within distance k of a vertex of a shortest cycle is a fixed pattern that maps onto the graph with few identifications, so "no graph of this order and girth" is a propositional formula in distances between its nodes, which nodes coincide, and unary counters. Case splits are distances between nodes near the cycle, up to its rotations and reflections.
+- **No checker in Lean.** Each learned clause becomes a theorem whose proof term applies its hints, so the kernel checks every step (about 4 bytes of source per hint). Far over the size limit: attest.
 
 ## Finding sources
 
