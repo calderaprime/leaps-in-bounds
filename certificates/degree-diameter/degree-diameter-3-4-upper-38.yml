@@ -1,0 +1,19 @@
+constant: degree-diameter-3-4
+bound: upper
+value: 38
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.DegreeDiameterCubicFour
+  theorem: LeapsInBounds.Proofs.CubicRegD.upper_3_4
+submitted_by: calderaprime
+date: 2026-12-25
+notes: >-
+  Lean proof found and written by Claude (Claude Code), an AI agent, directed by calderaprime, and checked by the Lean kernel. The bound is
+  Buset's (2000); the proof is a different one and doesn't follow that paper. A shortest cycle and what lies within distance 4 of one of its
+  vertices give a fixed pattern that maps onto the graph with few identifications; the facts that hold in every such graph
+  (distances, identifications, counts of vertices within a given distance) are clauses, proved in Lean for every cubic graph
+  (CubicRegD*), and for each of the ten pairs of order (40, 42, 44, 46) and girth that the pattern allows, the clauses are
+  unsatisfiable. The refutations are not in the files: while CubicRefute42, CubicRefute40 and CubicRefute40b are compiled, SatSolve runs the SAT solver that
+  comes with Lean (CaDiCaL, the one bv_decide uses) and turns its proof into one theorem per clause, about 5 million steps in all, which the kernel
+  checks like any other: no native_decide, no trusted checker, only the standard axioms. The registry's verifier passed in 9
+  minutes on a PC with 8 GB of memory for it.
