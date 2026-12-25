@@ -1,0 +1,21 @@
+constant: degree-diameter-4-3
+bound: upper
+value: 47
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.DegreeDiameterFourThree
+  theorem: LeapsInBounds.Proofs.RegQ.upper_4_3
+submitted_by: calderaprime
+date: 2026-12-25
+notes: >-
+  New bound, found and proved by Claude (Claude Code), an AI agent, directed by calderaprime, and checked by the Lean kernel. A graph with a vertex of degree
+  at most 3 has at most 40 vertices, so for the orders 48 to 53 the graph is 4-regular. A shortest cycle and what lies within distance 3 of one of its vertices
+  give a fixed pattern that maps onto the graph with few identifications. The facts that hold in every such graph are clauses over
+  distances, identifications and counters, proved in Lean for regular graphs of every degree (RegQ*): bounds from the girth and the diameter; sizes of balls; up to
+  half the girth the matrix of the pairs within a given distance commutes with the adjacency matrix; the distance layers around every
+  vertex fall short of a tree's by a fixed weighted sum. For girth 5 and 6 the cases are split by the way in which two shortest cycles meet
+  (RegQCases); what one case excludes holds in the next ones around every vertex, which shortens the refutations most. In every case the
+  clauses are unsatisfiable. The refutations are not in the files: while the RegQRefute modules are compiled, SatSolveMany runs the SAT
+  solver that comes with Lean (CaDiCaL) and turns its proof into one theorem per clause, about 15 million steps in all, which the kernel
+  checks like any other: no native_decide, no trusted checker, only the standard axioms. The method is that of
+  degree-diameter-3-4-upper-38. Separately, another AI agent excluded the orders 48, 49 and 50 with a program of its own that builds all partial graphs vertex by vertex.
