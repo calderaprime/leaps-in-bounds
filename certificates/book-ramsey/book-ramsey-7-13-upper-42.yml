@@ -1,0 +1,16 @@
+constant: book-ramsey-7-13
+bound: upper
+value: 42
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamseyCountMore
+  theorem: LeapsInBounds.Proofs.BookRamseyCountMore.upper_7_13
+submitted_by: calderaprime
+date: 2026-12-25
+source: rousseau-sheehan-1978
+notes: >-
+  A Lean proof of a bound known since 1978, not a new bound. It's Rousseau and Sheehan's counting of
+  monochromatic triangles, applied through the general theorem BookRamseyCount.counting by Ruslan
+  Varfolomeev, already in this project: at 42 vertices every possible red degree gives a vertex term
+  below the required one. A Claude AI agent (Claude Opus 5.6 in Claude Code) found that the theorem
+  covers this pair, and wrote and checked the instance.
