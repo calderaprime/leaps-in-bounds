@@ -1,0 +1,43 @@
+constant: degree-diameter-3-5
+bound: upper
+value: 80
+kind: lean
+lean:
+  url: https://github.com/calderaprime/cubic-diameter-lean/blob/f30a4e64855cde70002a40cabdeaf98fe505fdc6/n80/Challenge80.lean
+  theorem: n35_le_80
+attestation:
+  by: calderaprime
+  checker: https://github.com/calderaprime/cubic-diameter-lean/blob/f30a4e64855cde70002a40cabdeaf98fe505fdc6/n80/check.py
+  evidence: https://github.com/calderaprime/cubic-diameter-lean/blob/f30a4e64855cde70002a40cabdeaf98fe505fdc6/n80/Solution80.lean
+  command: >-
+    git clone https://github.com/calderaprime/cubic-diameter-lean && cd cubic-diameter-lean && git checkout f30a4e64855cde70002a40cabdeaf98fe505fdc6 && python3 n80/check.py
+  notes: >-
+    Run by Claude Code (an AI agent) on calderaprime's machine (16 threads, WSL2 with 8 GB of memory, Ubuntu 24.04), Lean v4.36.0 with the
+    Mathlib revision pinned in lake-manifest.json. check.py passed on 2026-12-25 on a new clone of commit 2ce3d1d8071d9590467d05659a212dd58d0549b0;
+    the commits after it change only the README and second_kernel.py, which check.py does not read. check.py compares the refutations' files (a release of the same
+    repository, too large for git) with the sha256 sums in the commit, gives every step of every refutation to Lean's kernel through
+    satck2.lean, a program of about 700 lines in the package with that kernel linked in, compiles the rest with lean, and ends with Check80.lean
+    (statement equal to the registry's by Iff.rfl; axioms propext, Classical.choice, Quot.sound): 516 refutations, 175 minutes with 8 processes,
+    largest process 3.1 GB, 14.5 GB of disk. To trust for this run: Lean's kernel and satck2.lean. Separately, second_kernel.py passed on the same day at
+    commit 27fc1da0845f7549655856871fe2e051ce65a4cd, in the same clone: it checked the whole theorem, the part of Mathlib that it uses included, with nanoda,
+    a kernel independent of Lean's, in pieces that it joins by comparing the statements (19,110 seconds with 12 processes); that check trusts neither
+    Lean's kernel nor satck2. In both runs the release files came from a server on the same machine, not from GitHub.
+    After the upload, GitHub's sha256 sums of all 336 files agreed with SHA256SUMS, and check.py --only passed in a new public clone at the commit linked here for four
+    refutations downloaded from the release (N82_G8_4c125, the largest, N82_G8_5c145, N82_G10, N84_G6). One refutation can be checked with lean and leanchecker alone
+    (check.py --plain), done here for N82_G7_3 only. Not run, for lack of memory: lake comparator on this theorem and the registry's
+    scripts/check_lean.lean, which load every proof at once.
+submitted_by: calderaprime
+date: 2026-12-25
+notes: >-
+  The theorem is UpperBound 3 5 80 of Statements/DegreeDiameter.lean with its definitions unfolded into Mathlib's, so it
+  matches the statement here by Iff.rfl (Check80.lean). The proof is far over the size limit, hence the attestation. It builds on
+  the proof attested in degree-diameter-3-5-upper-84 and excludes cubic graphs of diameter 5 with 84 and with 82 vertices, by the same method:
+  a shortest cycle and what lies within distance 5 of one of its vertices give a fixed pattern that maps onto the graph with few
+  identifications; the facts that hold in every such graph are clauses over distances, identifications and counters, and the clause sets of
+  all cases are unsatisfiable. New are clause families that shorten the refutations: a property excluded by an earlier case
+  is absent from every shortest cycle through the vertices looked at, not only from the given one; the children in the pattern are ordered by their distances to
+  the ends of the case's property; up to half the girth, the matrix of the pairs at a given distance commutes with the adjacency matrix; the defects of the distance
+  layers around every vertex have a fixed weighted sum; and variables for blocks of possible identifications. Hard cases are split
+  on single distances. Every clause family is proved in Lean for every graph, and every step of every refutation (found
+  with CaDiCaL, trimmed with lrat-trim) is a theorem checked by the Lean kernel: no native_decide, no verified checker.
+  Found, proved in Lean and checked by Claude AI agents (Claude Code), directed by calderaprime.

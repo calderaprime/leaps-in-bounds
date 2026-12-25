@@ -233,7 +233,7 @@ Defect 2 for d odd and k even is also excluded by Lemma 2.15 of `garbe-2014` whe
 ## Larger defects for d = 3: a shortest cycle, SAT, refutations as proof terms
 
 - **Pattern of a shortest cycle.** What lies within distance k of a vertex of a shortest cycle is a fixed pattern that maps onto the graph with few identifications, so "no graph of this order and girth" is a propositional formula in distances between its nodes, which nodes coincide, and unary counters. Case splits are distances between nodes near the cycle, up to its rotations and reflections.
-- **No checker in Lean.** Each learned clause becomes a theorem whose proof term applies its hints, so the kernel checks every step (about 4 bytes of source per hint). Far over the size limit: attest.
+- **Refutations as Lean proofs, and what shortened them:** [general.md](general.md).
 
 ## Finding sources
 
