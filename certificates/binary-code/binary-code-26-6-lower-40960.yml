@@ -1,0 +1,29 @@
+constant: binary-code-26-6
+bound: lower
+value: 40960
+kind: witness
+witness:
+  format: codewords
+  data: |
+    00000000000000000000000000
+    11100101111100000000000001
+    00110000111100000000000000
+    01010110101100000000000001
+    01011100010000000000000001
+  symmetries:
+  - [1, -2, 3, -4, 5, 6, -7, 8, 9, -10, -11, 12, -13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]
+  - [-1, 2, 3, 4, -5, 6, -7, -8, -9, 10, 11, -12, 13, -14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, -26]
+  - [-1, -2, -3, -4, 5, -6, -7, 8, -9, 10, 11, 12, 13, 14, -15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]
+  - [1, 2, 3, 4, -5, 6, -7, -8, 9, -10, 11, 12, 13, 14, 15, -16, 17, 18, 19, 20, 21, 22, 23, 24, 25, -26]
+  - [-1, -2, -3, 4, 5, 6, -7, 8, -9, -10, -11, 12, 13, 14, 15, 16, -17, 18, 19, 20, 21, 22, 23, 24, 25, 26]
+  - [1, -2, -3, -4, 5, -6, 7, -8, 9, -10, -11, 12, 13, 14, 15, 16, 17, -18, 19, 20, 21, 22, 23, 24, 25, 26]
+  - [-1, -2, -3, -4, -5, -6, -7, -8, -9, -10, -11, 12, 13, 14, 15, 16, 17, 18, -19, 20, 21, 22, 23, 24, 25, 26]
+  - [1, 2, -3, 4, -5, -6, 7, -8, -9, -10, 11, 12, 13, 14, 15, 16, 17, 18, 19, -20, 21, 22, 23, 24, 25, -26]
+  - [1, 2, -3, -4, -5, -6, -7, -8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, -21, 22, 23, 24, 25, -26]
+  - [1, 2, -3, 4, -5, -6, -7, -8, 9, -10, 11, -12, 13, 14, 15, 16, 17, 18, 19, 20, 21, -22, 23, 24, 25, 26]
+  - [-1, 2, -3, -4, 5, -6, -7, 8, 9, 10, -11, -12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, -23, 24, 25, 26]
+  - [1, 2, -3, -4, -5, 6, -7, 8, -9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, -24, 25, 26]
+  - [-1, -2, 3, 4, -5, 6, -7, -8, 9, -10, -11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, -25, 26]
+submitted_by: calderaprime
+date: 2026-12-25
+notes: 'Five cosets of a linear [25, 13, 5] code, extended by a parity bit. Let H be the 12 x 25 binary matrix whose columns, read as integers with bit j in row j, are 3249 2089 3600 2812 1278 1755 28 2236 1366 248 830 638 271 1991 997 3238 3076 356 3169 295 3689 1555 4058 1368 2816 (rank 12). No sum of one to four distinct columns lies in T + T, where T = {0, e_0, e_1, e_2, e_3} (syndromes 0, 1, 2, 4, 8), so the words x of length 25 with Hx in T (five cosets of the kernel of H, 5 x 2^13 = 40960 words) are pairwise at distance at least 5, and the parity bit makes it 6. The seeds are one word of each coset (with its parity bit) and the symmetries add the 13 generators of the extended kernel. H was found by a min-conflicts tabu search over its columns (the cost counts the sets of at most four columns whose sum lies in T + T), written for this search. The value 40960 was first reported by Zhiyang Chen (communicated to A. E. Brouwer''s table, unpublished); this code was found independently and may differ from his. The method, a union of cosets of a linear code tested through the syndromes of low-weight vectors, is the one notes/binary-code.md describes for A(25, 6) and A(26, 10); here the linear code and the cosets are searched together. The search and the checks were run by AI agents (Claude, Anthropic) working for calderaprime: two independent programs expanded the code and checked all 838,840,320 pairs (minimum distance 6), and a third rebuilt it from H by testing all 2^25 vectors.'

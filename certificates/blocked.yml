@@ -87,8 +87,7 @@
     built from the split Cayley hexagon H(q), so a generator for that
     construction could certify them, or they could be attested.
 
-- constants: [binary-code-21-6, binary-code-26-6, binary-code-27-6,
-    binary-code-28-6, binary-code-28-12]
+- constants: [binary-code-27-6, binary-code-28-6, binary-code-28-12]
   bound: lower
   reason: unpublished
   checked: 2026-12-06
