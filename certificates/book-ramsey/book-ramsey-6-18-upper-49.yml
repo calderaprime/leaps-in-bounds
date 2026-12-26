@@ -1,0 +1,17 @@
+constant: book-ramsey-6-18
+bound: upper
+value: 49
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamsey618.Bound
+  theorem: LeapsInBounds.Proofs.BookRamsey618.upper
+submitted_by: calderaprime
+date: 2026-12-26
+notes: >-
+  Split by the largest red degree: few or many red neighbours give a book by counting, and every other
+  degree has a certificate, a nonnegative combination of page caps, degree caps, squares and integer
+  products over coloured graphs on five vertices rooted at a vertex of largest degree, sometimes split
+  further by the smallest degree. The regular case that is left would be a strongly regular graph with irrational eigenvalues.
+  All cases are checked together in the kernel, their values being the digits of one number. The
+  certificates came from linear and semidefinite programs, rounded to exact integers. A team of Claude AI agents
+  (Claude Opus 5.6 and Claude Sonnet 5.6 in Claude Code) found, formalised and checked the proof.
