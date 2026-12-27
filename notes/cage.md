@@ -254,6 +254,15 @@ The `CageRange_<k>_<g>` modules prove n(k,g) > M + E, where M is the Moore bound
 
 Where it stops: in nearly every pair, at an integer point that satisfies all these inequalities (floating point), so more excess needs a new inequality. For k = 3 the intervals merge at girth 9 and 15 or the bounds fall short of the known ones. At girth 5 it gives k² + 4 for k = 14, 16, 18, 20, which Mghirbi and Douglas (Zenodo 10.5281/zenodo.25543056) prove for all k >= 5 except 7 and 57.
 
+### Girth 5: more traces
+
+`CageFiveCount` sharpens this for g = 5, where there are only two intervals, left and right of -1/2, and one integer to pin down: the number p of eigenvalues in the right one.
+
+- **Third moments.** With u = k - 1 - x - x^2, the eigenvalue of B, the certificates also use u^3 and x u^3. This brings in tr(B^3) and tr(AB^3), of which only the signs and tr(AB^2) + tr(B^3) <= (e^2 - e)n are needed. Fourth moments weren't needed for k <= 20.
+- **Edges among far vertices.** tr(AB^2) counts, twice, the edges of G inside the sets of e vertices far from a vertex, so it is at most 2 ex(e; C3, C4) n. This is needed for e = 4 (at most three edges), not for e = 3 or 5.
+- **Where it works.** The length of the range for p is roughly proportional to e^(3/2) / sqrt(k), so it shrinks as k grows; whether it contains an integer depends on k. It fails for excess 2 at k = 12, excess 3 at k = 8, 16 and 18, and excess 4 at k = 9 and 13 (floating point).
+- **Size.** Importing `CageFiveTwo` brings a certificate close to the 500 kB limit, so excess 2 is redone with the new method where possible.
+
 ## Counting eigenvalues at even girth in Lean
 
 The `CageEven_<k>_<g>` modules prove the same kind of bound for girth g = 2D, here with D = 5, 7 and 8, by excluding every order M + e from the Moore bound M up. The general part is in `CageEvenGraph`, `CageEvenMat`, `CageEvenCert` and `CageEvenRange`. The method is that of the previous section (Sitjar's), with these changes:
