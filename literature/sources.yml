@@ -12701,3 +12701,17 @@ hamilton-2026-book-ramsey:
   date: "2026-12-26"
   doi: "https://doi.org/10.5281/zenodo.25669197"
   added_by: hamiltoneyeinc
+
+generalised-superintelligence-2026:
+  string: "Generalised Superintelligence, Graphs two below the Moore bound, and the median of nine inputs, web page (2026-11-16)."
+  date: "2026-11-16"
+  url: "https://generalised.si/research/moore-bound-defect-two"
+  notes: "Self-published and not peer reviewed; read on 2026-12-27. Theorem 2: no graph of maximum degree d, diameter 3 and d^3 - d^2 + d - 1 = M(d,3) - 2 vertices for 4 <= d <= 150, computer-assisted, with full proofs and certificate files only on request. N(d,3) <= M(d,3) - 3 is a corollary not stated there: it also needs the nonexistence of Moore graphs (hoffman-singleton-1960) and of graphs of defect 1 (bannai-ito-1981). Only the degrees with a certificate for M(d,3) - 3 here are in the history. Theorem 1: no graph of maximum degree d, diameter 2 and d^2 - 1 vertices for 6 <= d <= 3000 (for d <= 50 already in conde-gimbert-2008)."
+  added_by: calderaprime
+
+sitjar-2026-12:
+  string: "T. N. Sitjar, Graphs of diameter three close to the Moore bound: defects two to ten below Garbe's threshold, Zenodo."
+  date: "2026-12-14"
+  doi: "https://doi.org/10.5281/zenodo.25207252"
+  notes: "Unrefereed preprint, version 1.0. Theorem A: no graph of maximum degree d >= 4, diameter 3 and defect 2, proved by hand, with a second, computer-assisted proof for d <= 58 (Theorem 9.1). Theorem B (computer-assisted): no defect 3 for d >= 4 other than 12. Corollary E: N(d,3) <= M(d,3) - 4 for every d >= 4 other than 12, and further improvements. These bounds aren't in the history, since they are self-archived and have no certificate here. Its method, integer eigenvalue counts with linear-programming certificates (Sections 8 and 9), is the one used by the DegreeDiameterWindow certificates."
+  added_by: calderaprime
