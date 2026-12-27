@@ -1,0 +1,20 @@
+constant: book-ramsey-7-13
+bound: upper
+value: 41
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamsey713.Bound
+  theorem: LeapsInBounds.Proofs.BookRamsey713.upper
+submitted_by: calderaprime
+date: 2026-12-27
+notes: >-
+  Split by the largest and smallest red degree. Degrees that are too small or too large give a book by
+  counting. A colouring of degree 18 throughout would be a strongly regular graph (41, 18, 6, 9) with
+  irrational eigenvalues, and degree 19 throughout is impossible by parity. The other cases have
+  certificates, nonnegative combinations of page caps, degree caps and squares over two-coloured graphs on
+  five or six vertices, rooted at a vertex of extreme degree or coloured by two degree classes of exact
+  size; one list of items often serves a whole range of class sizes. All tables and orderings the
+  six-vertex walk uses are worked out while compiling and checked by the kernel.
+  With the verified lower bound this gives R(B_7, B_13) = 41. The certificates came from linear and semidefinite
+  programs, rounded to exact integers. Claude AI agents (Claude Sonnet 5.6, directed by Claude Opus 5.6, in Claude
+  Code) found, formalised and checked the proof.
