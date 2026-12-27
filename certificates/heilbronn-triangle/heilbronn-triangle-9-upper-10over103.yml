@@ -1,0 +1,10 @@
+constant: heilbronn-triangle-9
+bound: upper
+value: '\frac{10}{103}'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.HeilbronnTriangleAffineBounds
+  theorem: LeapsInBounds.Proofs.HeilbronnTriangleAffineBounds.triangle_upper_9
+submitted_by: calderaprime
+date: 2026-12-27
+notes: "New bound. Combines the triangulation of the hull (b <= 1/(2n - h - 2) with h points on it, as in the earlier certificates) and a bound for the smallest ear of a convex h-gon in a triangle that uses the area A of the h-gon: b h^3 <= 3 J (3 + theta W)^2, where J = the integral of (1 + theta t(1-t))^-2 over [0, 1], W is small when A is close to 1 and theta >= 0 is free. theta = 0 is b h^3 <= 27, half the 54/h^3 used before (L. Fejes Toth's affine-perimeter inequality for curves in a triangle; sharp form for polygons in D. Trela, arXiv:2611.33233). Proof: parabolic arcs at the corners of the hull, cut into chords, a three-term AM-GM on each chord, and an area inequality in each of the three cones of the side directions. Weaker than published work: removing points, Δ(n) <= Δ(8) <= 35555/524288 = 0.0678 (Chen, Zeng and Zhou 2013) is already stronger. It improves only the earlier certificate. Unreviewed computer proofs of late 2026 are stronger still: Δ(9) = 43/784 (E. Hendren, doi:10.5281/zenodo.24247460). Found and formalized in Lean 4 by Claude AI agents (Claude Sonnet 5.6, directed by Claude Opus 5.6, in Claude Code)."

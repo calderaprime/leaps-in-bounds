@@ -1,0 +1,10 @@
+constant: heilbronn-square-12
+bound: upper
+value: '\frac{10}{151}'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.HeilbronnSquareAffineBounds
+  theorem: LeapsInBounds.Proofs.HeilbronnSquareAffineBounds.square_upper_12
+submitted_by: calderaprime
+date: 2026-12-27
+notes: "New bound. Combines the triangulation of the hull (b <= 1/(2n - h - 2) with h points on it, as in the earlier certificates) and a bound for the smallest ear of a convex h-gon in a square that uses the area A of the h-gon: (2b) h^3 <= 4 J (4 + theta W)^2, where J = the integral of (1 + theta t(1-t))^-2 over [0, 1], W is small when A is close to 1 and theta >= 0 is free. theta = 0 is b h^3 <= 32 (D. Trela, arXiv:2611.33233), which the earlier certificates use; the new term improves it for hulls of area above about 5/6. Proof: parabolic arcs at the corners of the hull, cut into chords, a three-term AM-GM on each chord, and an area inequality in each of the four cones of the side directions. Stronger than what follows from the published H(8) = 0.0724 (Dehbi and Zeng 2022), but weaker than an unreviewed computer proof of late 2026: H(12) ≈ 0.03260 (R. Chappell, Zenodo doi:10.5281/zenodo.25134829). Found and formalized in Lean 4 by Claude AI agents (Claude Sonnet 5.6, directed by Claude Opus 5.6, in Claude Code)."

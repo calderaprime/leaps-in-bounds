@@ -13,3 +13,9 @@ Configurations for n = 3 to 36 come from Stead's tables (`stead-heilbronn-triang
 ## Ideas
 
 n = 8 has the upper bound 35555/2^19 < 0.067816 (Chen, Zeng and Zhou 2013, by a subdivision search like De Comité and Delahaye's). It is conjectured to be twice the real root of a septic (Chen, Zeng and Zhou), supported numerically by Sudermann-Merx (arXiv:2607.15021) and by Ethan Hendren's AI-assisted branch and bound (November 2026). An independent check of Hendren's proof could support an attested upper bound.
+
+## Ears that use the hull's area
+
+`Proofs/HeilbronnTriangleAffine.lean` measures edges with the gauge of the triangle of the three side directions instead of the hexagonal norm: perimeter at most 3, and the triangle swept by the unit directions has half the hexagon's area, which gives b h^3 <= 27, the affine-perimeter inequality for a triangle (L. Fejes Tóth), sharp for polygons (D. Trela, arXiv:2611.33233). Only hulls of area about 3/4 of the triangle (midpoint parabolas) come close to it, while the triangulation needs an area of at least (2n - h - 2) b, close to 1 at the critical h. So each tangent direction is also weighted by (1 + θ t(1-t))^-2, with t the slope within its cone, which trades perimeter against the area cut off at the corners (a one-dimensional variance inequality in each cone). The argument uses finitely many chords of the corner parabolas and no integrals except for the weight.
+
+Ideas, not proved: the best weight solves W'' = -c/(1 + W)^3 and, numerically, would gain about 1% more. For h not divisible by 3 the sharp ear constant is probably smaller than 27/h^3.

@@ -18,3 +18,7 @@
 
 - Stead's tables are improved frequently (several records by AI-assisted searches), so check them for new records before searching. The values there for n = 61, 65 and 75 are below those for n + 1, which can't be optimal, since deleting a point never decreases the least area: deleting a point from the n + 1 configuration gives an improvement for those n, if the family is extended past 36.
 - Asenath Tal's 2009 Technion MSc thesis (report MSC-2009-08) had the best known configurations for n = 17 to 22 until 2026, according to the Wolfram Demonstration Heilbronn Triangles in the Unit Square, but its PDF is no longer online.
+
+## Ears that use the hull's area (square)
+
+`Proofs/HeilbronnSquareAffine.lean` is the square version of the method in `notes/heilbronn-triangle.md`: four side directions, L1 length, b h^3 <= 32 (Trela) as the case θ = 0, and a gain when the hull has area above about 5/6, as it must at the critical h. It improves n = 10 to 36 but not n = 9.
