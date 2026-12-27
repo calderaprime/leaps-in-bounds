@@ -12727,5 +12727,5 @@ mghirbi-douglas-2026-12:
   string: "N. Mghirbi and S. Douglas, Graphs two vertices from the Moore bound for odd girth and diameter, Zenodo."
   date: "2026-12-22"
   doi: "https://doi.org/10.5281/zenodo.25543056"
-  notes: "Unrefereed, computer-assisted preprint. Theorem 1.1: a complete list of the graphs of excess 2 (odd girth) and defect 2, for degree d >= 3. Corollary 1.3: n(d,5) >= d^2 + 4, and d^2 + 5 for odd d, for d >= 5 other than 7 and 57; and N(d,2) <= d^2 - 2, and d^2 - 3 for odd d, for d >= 6 other than 7 and 57. For cages, only n(12,5) >= 148 is in the history from this source. Read in part (introduction and Section 2)."
+  notes: "Unrefereed, computer-assisted preprint. Theorem 1.1: a complete list of the graphs of excess 2 (odd girth) and defect 2, for degree d >= 3. Corollary 1.3: n(d,5) >= d^2 + 4, and d^2 + 5 for odd d, for d >= 5 other than 7 and 57; and N(d,2) <= d^2 - 2, and d^2 - 3 for odd d, for d >= 6 other than 7 and 57. For cages, only n(k,5) >= k^2 + 4 for k = 12, 14, 16, 18 and 20, which have certificates here, is in the history from this source. G. Choi (doi:10.5281/zenodo.25570861, 2026-12-23) proves it independently for every even k >= 6, with a Lean proof. Read in part (introduction and Section 2)."
   added_by: calderaprime
