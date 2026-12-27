@@ -1,0 +1,25 @@
+constant: degree-diameter-8-2
+bound: upper
+value: 62
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.DefectTwoFinal
+  theorem: LeapsInBounds.Proofs.DefectTwoFinal.upper_8_2
+submitted_by: calderaprime
+date: 2026-12-27
+source: conde-gimbert-2008
+notes: >-
+  Lean proof written and checked by Claude AI agents (Claude Code), and checked by the Lean kernel. It formalizes a
+  known result: no graph of maximum degree d and diameter 2 has d^2 - 1 vertices for these d (the source given here,
+  whose spectral idea it follows). Such a graph is d-regular, and its adjacency matrix A satisfies A^2 + A - (d-1)I =
+  J + B, where J is the all-ones matrix and B is the adjacency matrix of a union of cycles and double edges. The
+  matrix 2A + I has trace d^2 - 2d - 2 on the vectors with sum zero, and there its eigenvalues l satisfy l^2 = 4d - 3
+  + 4(z + 1/z) for roots of unity z of order L at most d^2 - 1. If l is not in Q(z), then l and -l are conjugate and
+  cancel in the trace. For all L but one this is shown by a prime p = 1 mod L modulo which 4d - 3 + 4(z + 1/z) is not
+  a square for some z of order L (DefectTwoCert; Lean's kernel checks these primes with decide +kernel, no native
+  code). The one remaining length, L = 3, gives a multiple of 5, which the trace 46 is not. Orders d^2 + 1 and d^2 are
+  excluded by the M - 2 certificate already here. Unrefereed 2026 proofs that no such graph exists: Generalised
+  Superintelligence (https://generalised.si/research/moore-bound-defect-two, 2026-11-16) for 6 <= d <= 3000, T. N.
+  Sitjar (doi:10.5281/zenodo.25251283, 2026-12-15) and Mghirbi and Douglas (doi:10.5281/zenodo.25543056, 2026-12-22)
+  for every d >= 6. The first page had already described prime certificates of this kind; the ones here were computed
+  separately, without its files.

@@ -5214,7 +5214,7 @@ conde-gimbert-2008:
   string: "J. Conde and J. Gimbert, On the existence of graphs of diameter two and defect two, Discrete Mathematics 309 (2009) 3166-3172."
   date: "2008-10-14"
   doi: "https://doi.org/10.1016/j.disc.2008.09.017"
-  notes: "Read 2026-11-23. Corollary 1: no (d,2,2)-graph for odd d, 5 < d < 50; Corollary 2: none for even d, 4 < d <= 50 (conditional conjectures checked by computer up to 50). So n(d,2) <= M(d,2) - 3 for 6 <= d <= 50 apart from Moore-graph degrees. Dated by its online appearance (2008-10-14; received 2008-02-19); print issue 2009."
+  notes: "Read 2026-11-23. Corollary 1: no (d,2,2)-graph for odd d, 5 < d < 50; Corollary 2: none for even d, 4 < d <= 50 (conditional conjectures checked by computer up to 50). So n(d,2) <= M(d,2) - 3 for 6 <= d <= 50 apart from Moore-graph degrees. For odd d, order d^2 - 2 is impossible too, since the graph would be regular of odd degree and odd order, so n(d,2) <= d^2 - 3 = M(d,2) - 4 for odd 7 < d < 50: a corollary not stated there as far as we know (Mghirbi and Douglas, doi:10.5281/zenodo.25543056, Corollary 1.3, state it). Dated by its online appearance (2008-10-14; received 2008-02-19); print issue 2009."
   added_by: daniel-munro
 
 miller-nguyen-pineda-2009:
