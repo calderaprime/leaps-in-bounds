@@ -1,0 +1,60 @@
+constant: covering-code-2-18-2
+bound: lower
+value: 1703
+kind: lean
+lean:
+  url: https://github.com/calderaprime/binary-covering-code-18-2/blob/4f330eeb855e107ef55a8df25406382f27532a37/LeapsInBounds/Proofs/BinaryCoveringEighteenTwoMathlib.lean
+  theorem: LeapsInBounds.Proofs.BinaryCoveringEighteenTwoMathlib.lower_18_2_mathlib
+attestation:
+  by: calderaprime
+  checker: https://github.com/calderaprime/binary-covering-code-18-2/blob/4f330eeb855e107ef55a8df25406382f27532a37/check.sh
+  command: bash check.sh
+  notes: >-
+    A check by the proof's authors (AI agents for calderaprime), not an
+    independent one. check.sh checks the files against SHA256SUMS, clones this
+    registry at ccfcb2bb28519a2f67f6223d67f6e4fcb99606e3 and adds the proof
+    modules as new files under formal/LeapsInBounds/Proofs/ only (it refuses to
+    change a registry file). It then builds them with the registry's Lean
+    v4.36.0 and Mathlib, one module at a time. It checks Check.lean: Iff.rfl
+    between the theorem's statement and LowerBound 2 18 2 1703, and #print
+    axioms (propext, Classical.choice, Quot.sound) under #guard_msgs. Last, it
+    runs this registry's own scripts/certificates/lean.py check_lean
+    (build=False) on the certificate in module form
+    (registry-check/covering-code-2-18-2-lower-1703.yml). That replays the
+    proof through the kernel on top of the trusted statement modules and checks
+    its type and axioms. Run on 2026-12-28: passed; build about 24 minutes, registry
+    check about 20 minutes, peak memory 6.5 GB.
+submitted_by: calderaprime
+date: 2026-12-28
+notes: >-
+  Lean proof of K2(18, 2) >= 1703, one more than the published lower bound
+  1702 (Zhang 1991): a new bound. The proof modules take 11.5 MB, over the
+  500 kB limit, so they are linked rather than kept here. The theorem states
+  the bound with Mathlib's definitions only: for every C : Finset (Fin 18 ->
+  Fin 2) with every x within hammingDist 2 of some c in C, 1703 <= C.card.
+  That is LowerBound 2 18 2 1703 with LowerBound and IsCovering unfolded, so
+  the two match by Iff.rfl. Its proof is the theorem
+  LeapsInBounds.Proofs.BinaryCoveringEighteenTwo.lower_18_2, whose type is
+  LowerBound 2 18 2 1703 itself. The argument is the method of linear
+  inequalities on local counts (van Wee 1988, Zhang 1991), with the integer
+  hull taken at every round. For a word u let A_i be the number of codewords
+  at distance i from u. From A_0 + A_1 + A_2 >= 1 the proof derives a chain of
+  17 inequalities sum_i l_i A_i >= r valid at every word. Each holds for every
+  vector of natural numbers, bounded by the sphere sizes, that satisfies the
+  earlier ones and their sums over the spheres of radius 1, 2 and 3 around a
+  word (the intersection numbers of the Hamming scheme). Steps 1 to 16 are
+  each one rounded nonnegative integer combination. Step 17 is an integer
+  program in the 19 counts with 68 hypotheses. Its certificate is a
+  branch-and-bound tree with 28,267 leaves, from exact rational linear
+  programming, checked in Lean one leaf per kernel computation (modules T1 to
+  T31) and combined by a split lemma. Averaging the last inequality over the
+  2^18 words gives 110378978301 * 2^18 <= |C| * 17000697348821. Since 1702 *
+  17000697348821 is smaller than the left side by 44002, |C| >= 1703. The
+  general rules are in QaryCoveringShellLP, for every alphabet size, which
+  generalizes the registry's TernaryCoveringShellCG (ramuza0113-sketch). All
+  right sides are exact integer-programming minima, recomputed independently
+  twice with separate code, and three separate exact checkers checked the tree
+  before the Lean proof. No native_decide; axioms propext, Classical.choice,
+  Quot.sound. Found, proved and checked by AI agents (Claude, by Anthropic)
+  for calderaprime, who submits it. No person has checked the argument by
+  hand.
