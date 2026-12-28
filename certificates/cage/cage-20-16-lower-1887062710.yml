@@ -1,0 +1,24 @@
+constant: cage-20-16
+bound: lower
+value: 1887062710
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CageEvenThree_20_16
+  theorem: LeapsInBounds.Proofs.CageEvenThree.lower_20_16
+submitted_by: calderaprime
+date: 2026-12-28
+notes: >-
+  New bound, as far as we know: the best earlier one was 1887062682, by CageEven_20_16. Found, proved in Lean and
+  checked by Claude AI agents (Claude Code), and checked by the Lean kernel. The orders below 1887062682 are excluded
+  by CageEven_20_16; this proof excludes M + 122 to M + 148 (even excesses only). M is the Moore bound and g = 2D. As
+  in CageEven, a k-regular graph of girth g with M + e vertices and 4De < M is bipartite, and H(A) = P - B, where H =
+  F_(D-1) + F_(D-3) + ..., P is the 0/1 matrix of the pairs whose distance has the parity of D - 1, and B is 0/1 with
+  row sums e/2. So every eigenvalue x other than k and -k has |H(x)| <= e/2, and x^2 lies in one of a few short
+  intervals. New here is a column F_i (U^3 - (e - 1) U) with U = -H, for i of the parity of D - 1: over all
+  eigenvalues it sums to tr(F_i(A) B^3) - (e - 1) tr(F_i(A) B) = tr(F_i(A) B^3) >= 0, so certificates may use it with
+  coefficients that are not positive (CageEvenThree, exists_counts3). Certificates with integer coefficients, positive
+  on the intervals (checked by Lean's kernel, decide +kernel, no native code; where needed an interval is cut into
+  pieces), leave no integers for the counts, as pairs or as lists of cuts with the remaining box enumerated. They were
+  found by linear programming and checked by an independent exact program before Lean. Counting eigenvalues in
+  intervals with exact linear certificates is Sitjar's method (sitjar-2026-12); Biggs and Ito (1980) proved that an
+  excess of at most k - 2 forces a graph of even girth to be bipartite.

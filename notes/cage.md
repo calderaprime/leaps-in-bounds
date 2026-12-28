@@ -142,6 +142,9 @@ The method is in the `CageRange*` modules (odd girth) and `CageEven*` (even girt
 - **Girth 10:** there are only two counts and the traces fix them, so an order is excluded exactly when they aren't integers. Joint use of several certificates helps only from girth 14 on.
 - **Girth 6, 8 and 12:** the method can't exclude the Moore order, and must not, since generalized polygons exist there for prime powers k - 1.
 - **Size:** importing `CageFiveTwo` brings a certificate close to the 500 kB limit.
+- **Third moments** (`CageWindowThree`, `CageEvenThree`) stop at such points too. Tried on top of them, with no effect at the first open order of 14 odd cells (floating point): tr(F_i(A) F_j(A) B^a) >= 0 for i + j > D and a <= 3; the Kesten-McKay bounds tr(B^(2m)) >= n T_(2m)(e) for m <= 5, which hold because B is the adjacency matrix of an e-regular graph; and, at girth 14 and 16, sum log|Q(x)| >= 0 over the spectrum for about 300 integer polynomials Q of degree up to 14, found by lattice reduction.
+- **Size at girth 13 and 15:** a cell's evidence includes its `CageRange_<k>_<g>` modules, and certificates for more than a few further orders, one per order, then exceed 500 kB.
+- **Pitfall:** a linear program that samples the windows at grid points approximates the eigenvalue measure from inside and can exclude real graphs. Bernstein control points of the polynomials on pieces of each window approximate it from outside. Tie each window's count to the measure exactly (n times its mass), not within a tolerance.
 
 ## Pitfalls in the literature
 

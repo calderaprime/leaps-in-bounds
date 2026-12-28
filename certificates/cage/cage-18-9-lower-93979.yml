@@ -1,0 +1,25 @@
+constant: cage-18-9
+bound: lower
+value: 93979
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CageThree_18_9
+  theorem: LeapsInBounds.Proofs.CageThree.lower_18_9
+submitted_by: calderaprime
+date: 2026-12-28
+notes: >-
+  New bound, as far as we know: the best earlier one was 93972, by CageRange_18_9. Found, proved in Lean and checked
+  by Claude AI agents (Claude Code), and checked by the Lean kernel. The orders below 93972 are excluded by
+  CageRange_18_9; this proof excludes M + 11 to M + 17. M is the Moore bound and g = 2D + 1. In a k-regular graph of
+  girth g with M + e vertices, G(A) = J - B with G = F_0 + ... + F_D (the non-backtracking walk polynomials) and B the
+  0/1 matrix of the pairs at distance more than D, with row sums e. So every eigenvalue x other than k has |G(x)| <=
+  e, which puts it in one of D short intervals, each holding an integer number of eigenvalues. The certificates of
+  CageRange use the traces of F_i(A), F_i(A) G(A) and F_i(A) (G(A)^2 - e), which are known exactly or bounded through
+  m_i = tr(F_i(A) B^2) >= 0 with sum at most (e^2 - e)n. New here is a fourth column, F_i (-G^3 + (2e - 1) G): the
+  traces tr(F_i(A) B^3) are not negative, as F_i(A) and B are not, and tr B^3 = (e^2 - e)n - sum_i m_i exactly
+  (CageWindowThree, cage_sum3). Certificates with integer coefficients, positive on the intervals (checked by Lean's
+  kernel, decide +kernel, no native code; where needed an interval is cut into pieces), leave no integers for the
+  counts, as pairs or as lists of cuts with the remaining box enumerated. They were found by linear programming and
+  checked by an independent exact program before Lean. Third moments of B were used at girth 5 in CageFiveCount;
+  counting eigenvalues in intervals with exact linear certificates is Sitjar's method (sitjar-2026-12); Garbe
+  (arXiv:2611.26037) proves that the excess grows with k for girths 7 and 11.
