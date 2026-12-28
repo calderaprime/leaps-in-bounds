@@ -1,0 +1,24 @@
+constant: covering-code-4-6-2
+bound: lower
+value: 27
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.QaryCoveringSphereTable
+  theorem: LeapsInBounds.Proofs.QaryCoveringSphereTable.lower_4_6_2
+submitted_by: calderaprime
+date: 2026-12-28
+notes: >-
+  Lean proof of the classical sphere-covering (ball-counting) bound K4(6, 2)
+  >= 27 (not a new result; the published lower bound is 33). A Hamming ball of
+  radius 2 in {0, ..., 3}^6 has V = C(6, 0) 3^0 + C(6, 1) 3^1 + C(6, 2) 3^2 =
+  154 words, the balls around the codewords cover all 4^6 = 4096 words, and
+  (27 - 1) * 154 < 4096, so every covering has at least 27 words. It is the
+  first verified lower bound for this constant. The module
+  QaryCoveringSphereTable applies the general theorem
+  QaryCoveringSphere.sphere_covering, q^n <= |C| V_q(n, R) for every q-ary
+  code C of length n and covering radius R, with V_q(n, R) the exact ball
+  size; it generalizes TernaryCoveringSphere (daniel-munro, whose proof
+  follows A. Florath's CoveringCodes library; q = 3) and QaryCoveringRadiusOne
+  (weiwenlan; R = 1) to every q and R. The instance is one arithmetic check by
+  decide, with binomial coefficients written as descending factorials over
+  factorials. Proved by AI agents (Claude) for calderaprime, who submits it.

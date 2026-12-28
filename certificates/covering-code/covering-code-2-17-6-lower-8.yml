@@ -1,0 +1,32 @@
+constant: covering-code-2-17-6
+bound: lower
+value: 8
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.QaryCoveringShellLPQ2N17
+  theorem: LeapsInBounds.Proofs.QaryCoveringShellLPQ2N17.lower_2_17_6
+submitted_by: calderaprime
+date: 2026-12-28
+notes: >-
+  Lean proof of K2(17, 6) >= 8 (the published lower bound is 11; not a new
+  result) by linear inequalities on local counts. For a word u let A_i be the
+  number of codewords at distance i from u. Starting from the covering
+  inequality A_0 + ... + A_6 >= 1, the proof builds a chain of 8 inequalities
+  sum_i l_i A_i >= r valid at every word: each new one holds for every vector of
+  natural numbers (bounded by the sphere sizes) that satisfies earlier ones and
+  their sums over the 17 neighbours of a word, which are again inequalities in
+  the A_i by the intersection numbers of the Hamming scheme. Each such integer
+  step is certified by a branch-and-bound tree (346 leaves in total; a leaf is a
+  nonnegative integer combination of the hypotheses and of the bounds on its
+  path, followed by rounding) that the Lean kernel checks by decide. Averaging
+  the last inequality over all 2^17 words gives 59 * 2^17 <= |C| * 1100716,
+  hence |C| >= 8; the sphere-covering bound is 7. The chain and the trees were
+  computed by exact integer programming (column generation over integer points
+  with OR-Tools CP-SAT; every step re-checked in exact integer arithmetic). This
+  is the method of linear inequalities of van Wee (1988) and Zhang (1991) with
+  the integer hull taken at every round. The general rules are in the module
+  QaryCoveringShellLP, which generalizes TernaryCoveringShellCG
+  (ramuza0113-sketch; q = 3, two rounds of Chvatal-Gomory rounding) to every
+  alphabet size and to integer steps with certificates. No native_decide; axioms
+  propext, Classical.choice, Quot.sound. Found and proved by AI agents (Claude)
+  for calderaprime, who submits it.

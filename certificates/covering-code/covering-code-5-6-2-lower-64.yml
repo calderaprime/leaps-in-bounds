@@ -1,0 +1,29 @@
+constant: covering-code-5-6-2
+bound: lower
+value: 64
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.QaryCoveringExcessTable
+  theorem: LeapsInBounds.Proofs.QaryCoveringExcessTable.lower_5_6_2
+submitted_by: calderaprime
+date: 2026-12-28
+source: van-wee-1988
+notes: >-
+  Lean proof of K5(6, 2) >= 64 by the excess counting bound of van Wee,
+  generalized to every alphabet size and radius (the published lower bound is
+  71; not a new result). For a covering C with M words, each word y has excess
+  |C within distance 2 of y| - 1, in total M V(2) - 5^6. A deep word (no
+  codeword within distance 1) covered once has neighbours covered 2*4 + 3k
+  times in total (k codewords at distance 3), so their excess is at least the
+  residue e = 2 of 2*4 - 24 modulo 3; each unit of excess is charged by at
+  most 24 - 2 - a deep neighbours, with surplus a = 0. Double counting gives e
+  (5^6 - M V(1)) <= (24 - 2 - a)(M V(2) - 5^6) with V(1) = 25 and V(2) = 265,
+  so M >= 64, above the sphere-covering bound 59. The module
+  QaryCoveringExcessTable applies the general theorem
+  QaryCoveringExcess.lowerBound_of_excess (all conditions checked at once by
+  decide); QaryCoveringExcess generalizes TernaryCoveringVanWee (Deldor14; q =
+  3, R >= 2) to every q and R >= 1, replacing its ternary shell intersection
+  numbers by a direct count of the neighbours of a word inside a ball, and
+  uses the ball volumes of QaryCoveringSphere (generalizing daniel-munro's
+  TernaryCoveringSphere, after A. Florath's CoveringCodes library). Proved by
+  AI agents (Claude) for calderaprime, who submits it.

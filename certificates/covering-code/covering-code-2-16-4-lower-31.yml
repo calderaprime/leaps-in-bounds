@@ -1,0 +1,29 @@
+constant: covering-code-2-16-4
+bound: lower
+value: 31
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.QaryCoveringExcessTable
+  theorem: LeapsInBounds.Proofs.QaryCoveringExcessTable.lower_2_16_4
+submitted_by: calderaprime
+date: 2026-12-28
+source: van-wee-1988
+notes: >-
+  Lean proof of K2(16, 4) >= 31 by the excess counting bound of van Wee,
+  generalized to every alphabet size and radius (the published lower bound is
+  34; not a new result). For a covering C with M words, each word y has excess
+  |C within distance 4 of y| - 1, in total M V(4) - 2^16. A deep word (no
+  codeword within distance 3) covered once has neighbours covered 4*1 + 5k
+  times in total (k codewords at distance 5), so their excess is at least the
+  residue e = 3 of 4*1 - 16 modulo 5; each unit of excess is charged by at
+  most 16 - 4 - a deep neighbours, with surplus a = 0. Double counting gives e
+  (2^16 - M V(3)) <= (16 - 4 - a)(M V(4) - 2^16) with V(3) = 697 and V(4) =
+  2517, so M >= 31, above the sphere-covering bound 27. The module
+  QaryCoveringExcessTable applies the general theorem
+  QaryCoveringExcess.lowerBound_of_excess (all conditions checked at once by
+  decide); QaryCoveringExcess generalizes TernaryCoveringVanWee (Deldor14; q =
+  3, R >= 2) to every q and R >= 1, replacing its ternary shell intersection
+  numbers by a direct count of the neighbours of a word inside a ball, and
+  uses the ball volumes of QaryCoveringSphere (generalizing daniel-munro's
+  TernaryCoveringSphere, after A. Florath's CoveringCodes library). Proved by
+  AI agents (Claude) for calderaprime, who submits it.

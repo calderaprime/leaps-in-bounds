@@ -1,0 +1,29 @@
+constant: covering-code-2-17-3
+bound: lower
+value: 175
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.QaryCoveringExcessTable
+  theorem: LeapsInBounds.Proofs.QaryCoveringExcessTable.lower_2_17_3
+submitted_by: calderaprime
+date: 2026-12-28
+source: van-wee-1988
+notes: >-
+  Lean proof of K2(17, 3) >= 175 by the excess counting bound of van Wee,
+  generalized to every alphabet size and radius (the published lower bound is
+  187; not a new result). For a covering C with M words, each word y has
+  excess |C within distance 3 of y| - 1, in total M V(3) - 2^17. A deep word
+  (no codeword within distance 2) covered once has neighbours covered 3*1 + 4k
+  times in total (k codewords at distance 4), so their excess is at least the
+  residue e = 2 of 3*1 - 17 modulo 4; each unit of excess is charged by at
+  most 17 - 3 - a deep neighbours, with surplus a = 0. Double counting gives e
+  (2^17 - M V(2)) <= (17 - 3 - a)(M V(3) - 2^17) with V(2) = 154 and V(3) =
+  834, so M >= 175, above the sphere-covering bound 158. The module
+  QaryCoveringExcessTable applies the general theorem
+  QaryCoveringExcess.lowerBound_of_excess (all conditions checked at once by
+  decide); QaryCoveringExcess generalizes TernaryCoveringVanWee (Deldor14; q =
+  3, R >= 2) to every q and R >= 1, replacing its ternary shell intersection
+  numbers by a direct count of the neighbours of a word inside a ball, and
+  uses the ball volumes of QaryCoveringSphere (generalizing daniel-munro's
+  TernaryCoveringSphere, after A. Florath's CoveringCodes library). Proved by
+  AI agents (Claude) for calderaprime, who submits it.

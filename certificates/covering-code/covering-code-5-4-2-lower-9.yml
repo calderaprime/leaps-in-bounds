@@ -1,0 +1,27 @@
+constant: covering-code-5-4-2
+bound: lower
+value: 9
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.QaryCoveringGreedy
+  theorem: LeapsInBounds.Proofs.QaryCoveringGreedy.lower_5_4_2
+submitted_by: calderaprime
+date: 2026-12-28
+notes: >-
+  Lean proof of K_5(4, 2) >= 9, above the sphere-covering / excess value and
+  below the published bound. Module QaryCoveringGreedy (written for this
+  run): (1) lowerBound_greedy, radius n - 2: build x column by column keeping
+  every codeword at <= 1 agreement; with U the codewords already agreeing
+  once, at least q - |U| symbols of the next column are unused by U and the
+  least used of them occurs in at most floor((M - |U|)/(q - |U|)) codewords,
+  so if u_0 = 0, u_(d+1) = u_d + floor((M - u_d)/(q - u_d)) stays below q for
+  the first n columns then K_q(n, n - 2) > M (a greedy form of the
+  partition-matrix transversals of Haas, Halupczok and Schlage-Puchta 2009,
+  Theorem 2, in the spirit of Rodemich's bound); (2) lowerBound_append:
+  K_q(n1 + n2, R1 + R2 + 1) >= k whenever K_q(n1, R1) >= k and K_q(n2, R2) >=
+  k (concatenate a far word for each block of coordinates). Numeric
+  conditions by decide / norm_num; no native_decide. Module dependency:
+  QaryCoveringGreedy imports QaryCoveringLengthThree (also by calderaprime's
+  agents, this run) for K_5(3, 1) >= 13. Proof written and checked by AI
+  agents (Claude Opus) for calderaprime, who submits it. Greedy with M = 8.
+  Literature value 11 (Haas, Schlage-Puchta and Quistorff).

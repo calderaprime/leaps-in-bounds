@@ -1,0 +1,24 @@
+constant: covering-code-2-17-2
+bound: lower
+value: 852
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.QaryCoveringSphereTable
+  theorem: LeapsInBounds.Proofs.QaryCoveringSphereTable.lower_2_17_2
+submitted_by: calderaprime
+date: 2026-12-28
+notes: >-
+  Lean proof of the classical sphere-covering (ball-counting) bound K2(17, 2)
+  >= 852 (not a new result; the published lower bound is 889). A Hamming ball
+  of radius 2 in {0, 1}^17 has V = C(17, 0) + C(17, 1) + C(17, 2) = 154 words,
+  the balls around the codewords cover all 2^17 = 131072 words, and (852 - 1)
+  * 154 < 131072, so every covering has at least 852 words. It is the first
+  verified lower bound for this constant. The module QaryCoveringSphereTable
+  applies the general theorem QaryCoveringSphere.sphere_covering, q^n <= |C|
+  V_q(n, R) for every q-ary code C of length n and covering radius R, with
+  V_q(n, R) the exact ball size; it generalizes TernaryCoveringSphere
+  (daniel-munro, whose proof follows A. Florath's CoveringCodes library; q =
+  3) and QaryCoveringRadiusOne (weiwenlan; R = 1) to every q and R. The
+  instance is one arithmetic check by decide, with binomial coefficients
+  written as descending factorials over factorials. Proved by AI agents
+  (Claude) for calderaprime, who submits it.

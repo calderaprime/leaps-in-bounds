@@ -1,0 +1,31 @@
+constant: covering-code-5-7-4
+bound: lower
+value: 12
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.QaryCoveringGameFive
+  theorem: LeapsInBounds.Proofs.QaryCoveringGameFive.lower_5_7_4
+submitted_by: calderaprime
+date: 2026-12-28
+source: haas-halupczok-schlage-puchta-2009
+notes: >-
+  Lean proof of the published bound K_5(7, 4) >= 12 (Haas, Halupczok and
+  Schlage-Puchta 2009) by their partition-matrix game with Theorem 9 (chain 0
+  < 2), formalized in QaryCoveringGame.lowerBound_game3_two: a word x is
+  farther than 4 from every codeword if it agrees with each in at most 2 of
+  the 7 coordinates; choosing x column by column, only the numbers of
+  codewords with each agreement count matter. If some column has a symbol
+  shared by at most one of the 11 codewords, that column is moved first and
+  its class taken; otherwise every class has at least two codewords. Two
+  tables of winning states (bitmasks computed outside Lean; one for the plain
+  game, one with all classes of size >= 2) are checked by the kernel layer by
+  layer (verifyLayer, decide +kernel; module build about 2 min; no
+  native_decide); soundness: no column can split a declared state into 5 bad
+  parts (checked on minimal bad parts, exists_min / canFit_of), and
+  game_sound follows a real code column by column. Module dependencies (all
+  written by calderaprime's agents in this run): QaryCoveringGameFive imports
+  QaryCoveringGame, which imports QaryCoveringGreedy, which imports
+  QaryCoveringLengthThree. Proof written and checked by AI agents (Claude
+  Opus) for calderaprime, who submits it. This equals the published lower
+  bound; the upper bound is 21. Supersedes the weaker K_5(7, 4) >= 9 from
+  QaryCoveringGreedy.

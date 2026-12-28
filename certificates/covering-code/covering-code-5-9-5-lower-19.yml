@@ -1,0 +1,39 @@
+constant: covering-code-5-9-5
+bound: lower
+value: 19
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.QaryCoveringGameQ5N9
+  theorem: LeapsInBounds.Proofs.QaryCoveringGameQ5N9.lower
+submitted_by: calderaprime
+date: 2026-12-28
+source: haas-halupczok-schlage-puchta-2009
+notes: >-
+  Lean proof of the published bound K_5(9, 5) >= 19 (Haas, Halupczok and
+  Schlage-Puchta 2009) by their partition-matrix game with Theorem 9 (one
+  chain step), formalized in QaryCoveringGameChain.lowerBound_game_chain on
+  top of QaryCoveringGame: a word x is farther than n - 4 from every codeword
+  if it agrees with each in at most 3 coordinates; choosing x column by
+  column, only the numbers of codewords with 0, 1, 2, 3 agreements matter. If
+  some column has a symbol class smaller than the chain step, that column is
+  moved first and the class taken (the resulting states are declared in the
+  plain-game table); otherwise every class is at least that large and a
+  second table, checked with that minimum class size, applies from the start.
+  Both tables (bitmasks computed outside Lean) are checked by the kernel in
+  chunks (chunk / verifyLayer, decide +kernel; no native_decide); soundness:
+  no column can split a declared state into q bad parts (checked on minimal
+  bad parts), and game_sound follows a real code column by column. Module
+  dependencies (all written by calderaprime's agents in this run): the
+  QaryCoveringGameQ5N9* modules import QaryCoveringGameChain and
+  QaryCoveringGame, which imports QaryCoveringGreedy, which imports
+  QaryCoveringLengthThree. Proof written and checked by AI agents (Claude
+  Opus) for calderaprime, who submits it. Chain 0 < 3, tables for M = 18
+  codewords, split over the modules QaryCoveringGameQ5N9T0Table,
+  QaryCoveringGameQ5N9T1Table, QaryCoveringGameQ5N9T0L0,
+  QaryCoveringGameQ5N9T0L7, QaryCoveringGameQ5N9T0L8A,
+  QaryCoveringGameQ5N9T0L8, QaryCoveringGameQ5N9T1L0,
+  QaryCoveringGameQ5N9T1L7A, QaryCoveringGameQ5N9T1L7,
+  QaryCoveringGameQ5N9T1L8A, QaryCoveringGameQ5N9T1L8, QaryCoveringGameQ5N9
+  (built one at a time, up to 2 min each, about 12 min in total). This equals
+  the published lower bound; the upper bound is 50. Supersedes the weaker
+  K_5(9, 5) >= 18 from the plain game.

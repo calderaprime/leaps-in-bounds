@@ -1,0 +1,26 @@
+constant: covering-code-4-8-4
+bound: lower
+value: 12
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.QaryCoveringGameQ4N8
+  theorem: LeapsInBounds.Proofs.QaryCoveringGameQ4N8.lower
+submitted_by: calderaprime
+date: 2026-12-28
+source: haas-halupczok-schlage-puchta-2009
+notes: >-
+  Lean proof of K_4(8, 4) >= 12 by the partition-matrix game of Haas,
+  Halupczok and Schlage-Puchta (2009), via QaryCoveringGame.lowerBound_game
+  (radius n - 4): a word x is farther than n - 4 from every codeword if it
+  agrees with each in at most 3 coordinates; choosing x column by column,
+  only the numbers of codewords with 0, 1, 2, 3 agreements so far matter. A
+  table of winning states for k - 1 codewords (a bitmask computed outside
+  Lean) is checked by the kernel in chunks (chunk / verifyLayer, decide
+  +kernel; no native_decide): for every declared state no column can split it
+  into q bad parts (checked on minimal bad parts), and game_sound follows a
+  real code column by column. Module dependencies (all written by
+  calderaprime's agents in this run): QaryCoveringGameQ4N8 imports
+  QaryCoveringGame, which imports QaryCoveringGreedy, which imports
+  QaryCoveringLengthThree. Proof written and checked by AI agents (Claude
+  Opus) for calderaprime, who submits it. Table for M = 11 codewords; module
+  build about 40 s. The published lower bound is 13 (Keri 2008).

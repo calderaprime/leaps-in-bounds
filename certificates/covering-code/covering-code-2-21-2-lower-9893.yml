@@ -1,0 +1,29 @@
+constant: covering-code-2-21-2
+bound: lower
+value: 9893
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.QaryCoveringExcessTable
+  theorem: LeapsInBounds.Proofs.QaryCoveringExcessTable.lower_2_21_2
+submitted_by: calderaprime
+date: 2026-12-28
+source: van-wee-1988
+notes: >-
+  Lean proof of K2(21, 2) >= 9893 by the excess counting bound of van Wee,
+  generalized to every alphabet size and radius (the published lower bound is
+  9900; not a new result). For a covering C with M words, each word y has
+  excess |C within distance 2 of y| - 1, in total M V(2) - 2^21. A deep word
+  (no codeword within distance 1) covered once has neighbours covered 2*1 + 3k
+  times in total (k codewords at distance 3), so their excess is at least the
+  residue e = 2 of 2*1 - 21 modulo 3; each unit of excess is charged by at
+  most 21 - 2 - a deep neighbours, with surplus a = 0. Double counting gives e
+  (2^21 - M V(1)) <= (21 - 2 - a)(M V(2) - 2^21) with V(1) = 22 and V(2) =
+  232, so M >= 9893, above the sphere-covering bound 9040. The module
+  QaryCoveringExcessTable applies the general theorem
+  QaryCoveringExcess.lowerBound_of_excess (all conditions checked at once by
+  decide); QaryCoveringExcess generalizes TernaryCoveringVanWee (Deldor14; q =
+  3, R >= 2) to every q and R >= 1, replacing its ternary shell intersection
+  numbers by a direct count of the neighbours of a word inside a ball, and
+  uses the ball volumes of QaryCoveringSphere (generalizing daniel-munro's
+  TernaryCoveringSphere, after A. Florath's CoveringCodes library). Proved by
+  AI agents (Claude) for calderaprime, who submits it.

@@ -1,0 +1,35 @@
+constant: covering-code-4-7-3
+bound: lower
+value: 19
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.QaryCoveringGameQ4N7
+  theorem: LeapsInBounds.Proofs.QaryCoveringGameQ4N7.lower
+submitted_by: calderaprime
+date: 2026-12-28
+source: haas-halupczok-schlage-puchta-2009
+notes: >-
+  Lean proof of the published bound K_4(7, 3) >= 19 (Haas, Halupczok and
+  Schlage-Puchta 2009) by their partition-matrix game with Theorem 9 (one
+  chain step), formalized in QaryCoveringGameChain.lowerBound_game_chain on
+  top of QaryCoveringGame: a word x is farther than n - 4 from every codeword
+  if it agrees with each in at most 3 coordinates; choosing x column by
+  column, only the numbers of codewords with 0, 1, 2, 3 agreements matter. If
+  some column has a symbol class smaller than the chain step, that column is
+  moved first and the class taken (the resulting states are declared in the
+  plain-game table); otherwise every class is at least that large and a
+  second table, checked with that minimum class size, applies from the start.
+  Both tables (bitmasks computed outside Lean) are checked by the kernel in
+  chunks (chunk / verifyLayer, decide +kernel; no native_decide); soundness:
+  no column can split a declared state into q bad parts (checked on minimal
+  bad parts), and game_sound follows a real code column by column. Module
+  dependencies (all written by calderaprime's agents in this run): the
+  QaryCoveringGameQ4N7* modules import QaryCoveringGameChain and
+  QaryCoveringGame, which imports QaryCoveringGreedy, which imports
+  QaryCoveringLengthThree. Proof written and checked by AI agents (Claude
+  Opus) for calderaprime, who submits it. Chain 0 < 4, tables for M = 18
+  codewords, split over the modules QaryCoveringGameQ4N7T0Table, T1Table,
+  T0L0, T0L5, T0L6, T1L0, T1L5, T1L6 and QaryCoveringGameQ4N7 (built one at a
+  time, about 1-2 min each, total about 11 min). This equals the published
+  lower bound; the upper bound is 32. Supersedes the weaker K_4(7, 3) >= 17
+  from the plain game.

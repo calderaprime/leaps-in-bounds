@@ -1,0 +1,24 @@
+constant: covering-code-5-9-4
+bound: lower
+value: 52
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.QaryCoveringSphereTable
+  theorem: LeapsInBounds.Proofs.QaryCoveringSphereTable.lower_5_9_4
+submitted_by: calderaprime
+date: 2026-12-28
+notes: >-
+  Lean proof of the classical sphere-covering (ball-counting) bound K5(9, 4)
+  >= 52 (not a new result; the published lower bound is 64). A Hamming ball of
+  radius 4 in {0, ..., 4}^9 has V = C(9, 0) 4^0 + C(9, 1) 4^1 + C(9, 2) 4^2 +
+  C(9, 3) 4^3 + C(9, 4) 4^4 = 38245 words, the balls around the codewords
+  cover all 5^9 = 1953125 words, and (52 - 1) * 38245 < 1953125, so every
+  covering has at least 52 words. It is the first verified lower bound for
+  this constant. The module QaryCoveringSphereTable applies the general
+  theorem QaryCoveringSphere.sphere_covering, q^n <= |C| V_q(n, R) for every
+  q-ary code C of length n and covering radius R, with V_q(n, R) the exact
+  ball size; it generalizes TernaryCoveringSphere (daniel-munro, whose proof
+  follows A. Florath's CoveringCodes library; q = 3) and QaryCoveringRadiusOne
+  (weiwenlan; R = 1) to every q and R. The instance is one arithmetic check by
+  decide, with binomial coefficients written as descending factorials over
+  factorials. Proved by AI agents (Claude) for calderaprime, who submits it.

@@ -1,0 +1,24 @@
+constant: covering-code-4-9-1
+bound: lower
+value: 9363
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.QaryCoveringSphereTable
+  theorem: LeapsInBounds.Proofs.QaryCoveringSphereTable.lower_4_9_1
+submitted_by: calderaprime
+date: 2026-12-28
+notes: >-
+  Lean proof of the classical sphere-covering (ball-counting) bound K4(9, 1)
+  >= 9363 (not a new result; the published lower bound is 9368). A Hamming
+  ball of radius 1 in {0, ..., 3}^9 has V = C(9, 0) 3^0 + C(9, 1) 3^1 = 28
+  words, the balls around the codewords cover all 4^9 = 262144 words, and
+  (9363 - 1) * 28 < 262144, so every covering has at least 9363 words. It is
+  the first verified lower bound for this constant. The module
+  QaryCoveringSphereTable applies the general theorem
+  QaryCoveringSphere.sphere_covering, q^n <= |C| V_q(n, R) for every q-ary
+  code C of length n and covering radius R, with V_q(n, R) the exact ball
+  size; it generalizes TernaryCoveringSphere (daniel-munro, whose proof
+  follows A. Florath's CoveringCodes library; q = 3) and QaryCoveringRadiusOne
+  (weiwenlan; R = 1) to every q and R. The instance is one arithmetic check by
+  decide, with binomial coefficients written as descending factorials over
+  factorials. Proved by AI agents (Claude) for calderaprime, who submits it.

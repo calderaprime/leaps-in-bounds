@@ -1,0 +1,31 @@
+constant: covering-code-4-11-7
+bound: lower
+value: 7
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.QaryCoveringGame
+  theorem: LeapsInBounds.Proofs.QaryCoveringGame.lower_4_11_7
+submitted_by: calderaprime
+date: 2026-12-28
+source: haas-halupczok-schlage-puchta-2009
+notes: >-
+  Lean proof of K_4(11, 7) >= 7 by the partition-matrix game of Haas,
+  Halupczok and Schlage-Puchta (2009): a word x is farther than n - 4 (n - 3)
+  from every codeword if it agrees with each in at most 3 (2) coordinates;
+  choosing x column by column, only the numbers of codewords with 0, 1, 2, 3
+  agreements so far matter (the state). For radius n - 3 the same game starts
+  every codeword at one agreement (lowerBound_game3). A table of winning
+  states (a bitmask computed outside Lean) is checked once by the kernel
+  (verify, decide +kernel, 5-20 s per table; no native_decide): for every
+  declared state, no column can split it into q bad parts (a part is bad if
+  it holds a codeword with 3 agreements or leads to an undeclared state),
+  which suffices to check on sums of q minimal bad parts (exists_min,
+  canFit_of). game_sound follows a real code column by column;
+  lowerBound_game concludes K_q(n, n - 4) > M from the declared start state
+  (M, 0, 0, 0), lowerBound_game3 K_q(n, n - 3) > M from (0, M, 0, 0).
+  Agreement counting is reused from QaryCoveringGreedy. Module dependencies
+  (all written by calderaprime's agents in this run): QaryCoveringGame
+  imports QaryCoveringGreedy, which imports QaryCoveringLengthThree. Proof
+  written and checked by AI agents (Claude Opus) for calderaprime, who
+  submits it. Table for M = 6 codewords; the published lower bound is 8 (Keri
+  and Ostergard 2003).

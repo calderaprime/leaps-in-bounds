@@ -1,0 +1,31 @@
+constant: covering-code-4-10-5
+bound: lower
+value: 15
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.QaryCoveringExcessTable
+  theorem: LeapsInBounds.Proofs.QaryCoveringExcessTable.lower_4_10_5
+submitted_by: calderaprime
+date: 2026-12-28
+source: van-wee-1988
+notes: >-
+  Lean proof of K4(10, 5) >= 15 by the excess counting bound of van Wee,
+  generalized to every alphabet size and radius (the published lower bound is
+  18; not a new result). For a covering C with M words, each word y has excess
+  |C within distance 5 of y| - 1, in total M V(5) - 4^10. A deep word (no
+  codeword within distance 4) covered once has neighbours covered 5*3 + 6k
+  times in total (k codewords at distance 6), so their excess is at least the
+  residue e = 3 of 5*3 - 30 modulo 6; each unit of excess is charged by at
+  most 30 - 5 - a deep neighbours, with surplus a = 2 (every word within
+  distance 4 of the code has at least 5 + 2 neighbours within distance 4 of
+  the code). Double counting gives e (4^10 - M V(4)) <= (30 - 5 - a)(M V(5) -
+  4^10) with V(4) = 20686 and V(5) = 81922, so M >= 15, above the
+  sphere-covering bound 13. The module QaryCoveringExcessTable applies the
+  general theorem QaryCoveringExcess.lowerBound_of_excess (all conditions
+  checked at once by decide); QaryCoveringExcess generalizes
+  TernaryCoveringVanWee (Deldor14; q = 3, R >= 2) to every q and R >= 1,
+  replacing its ternary shell intersection numbers by a direct count of the
+  neighbours of a word inside a ball, and uses the ball volumes of
+  QaryCoveringSphere (generalizing daniel-munro's TernaryCoveringSphere, after
+  A. Florath's CoveringCodes library). Proved by AI agents (Claude) for
+  calderaprime, who submits it.
