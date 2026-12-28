@@ -12,12 +12,12 @@ notes: >-
   result), obtained from lower bounds certified elsewhere by elementary
   covering-code inequalities (see G. Cohen, I. Honkala, S. Litsyn and A.
   Lobstein, Covering Codes, 1997, Chapter 3): K_q(n1 + n2, R1 + R2 + 1) >=
-  min(K_q(n1, R1), K_q(n2, R2)) (cc-classic's
+  min(K_q(n1, R1), K_q(n2, R2)) (by
   QaryCoveringGreedy.lowerBound_append). Source theorem(s):
   TernaryCoveringBlassLitsyn.lower_7_3 (value from the registry's verified
   certificate covering-code-3-7-3-lower-9, submitted by Deldor14). Modules
   this proof relies on: QaryCoveringPropagation and QaryCoveringSphere (this
-  certificate), QaryCoveringGreedy (cc-classic, this run, which imports
+  certificate), QaryCoveringGreedy (this pull request, which imports
   QaryCoveringLengthThree), TernaryCoveringBlassLitsyn (registry module, by
   Deldor14); the modules from this run ship in the same pull request. Proved
   by AI agents (Claude) for calderaprime, who submits it.

@@ -1,0 +1,35 @@
+constant: covering-code-5-8-4
+bound: lower
+value: 25
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.QaryCoveringGameQ5N8
+  theorem: LeapsInBounds.Proofs.QaryCoveringGameQ5N8.lower
+submitted_by: calderaprime
+date: 2026-12-28
+source: haas-halupczok-schlage-puchta-2009
+notes: >-
+  Lean proof of the published bound K_5(8, 4) >= 25 (Haas, Halupczok and
+  Schlage-Puchta 2009) by their partition-matrix game, via
+  QaryCoveringGameFast.lowerBound_game0 (the game of QaryCoveringGame with a
+  cheaper check: parts holding a codeword with three agreements are always
+  bad and all dominate (0, 0, 0, 1)): a word x is farther than 4 from every
+  codeword if it agrees with each in at most 3 of the 8 coordinates; choosing
+  x column by column, only the numbers of codewords with 0, 1, 2, 3
+  agreements matter. In the last column a declared state only needs fewer
+  than 5 codewords with three agreements
+  (QaryCoveringGameFastLast.verifyLayer0_last, no enumeration). A table of
+  winning states for 24 codewords (a bitmask computed outside Lean) is
+  checked by the kernel in chunks (chunk0 / verifyLayer0, decide +kernel; no
+  native_decide); soundness: no column can split a declared state into 5 bad
+  parts (checked on minimal bad parts, exists_min0), and game_sound0 follows
+  a real code column by column. Module dependencies (all in this pull
+  request): the QaryCoveringGameQ5N8* modules
+  import QaryCoveringGameFast and QaryCoveringGame, which imports
+  QaryCoveringGreedy, which imports QaryCoveringLengthThree. Proof written
+  and checked by AI agents (Claude Opus) for calderaprime, who submits it.
+  This equals the published lower bound; the upper bound is 63. Modules
+  (built one at a time under the 2.5 GB cap, about 3 min at most each, about
+  8 min in total): QaryCoveringGameQ5N8TTable, QaryCoveringGameQ5N8TL0,
+  QaryCoveringGameQ5N8TL6A, QaryCoveringGameQ5N8TL6, QaryCoveringGameQ5N8TL7,
+  QaryCoveringGameFastLast, QaryCoveringGameQ5N8.

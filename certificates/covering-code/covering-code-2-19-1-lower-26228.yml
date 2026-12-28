@@ -13,12 +13,12 @@ notes: >-
   covering-code inequalities (see G. Cohen, I. Honkala, S. Litsyn and A.
   Lobstein, Covering Codes, 1997, Chapter 3): K_q(n, R) >= ceil(K_q(n + 1, R)
   / q) (prefix every symbol to every codeword). Source theorem(s):
-  QaryCoveringShellLPQ2N20.lower_2_20_1 (value from this run's cc-shell
+  QaryCoveringShellLPQ2N20.lower_2_20_1 (value from this pull request's
   certificate (module QaryCoveringShellLPQ2N20)). The inequalities are proved
   in QaryCoveringPropagation (any q, n, R; coordinate splitting via
   QaryCoveringSphere.hammingDist_eq_tail, after daniel-munro's
   TernaryCoveringSphere and A. Florath's CoveringCodes library). Modules this
   proof relies on: QaryCoveringPropagation and QaryCoveringSphere (this
-  certificate), QaryCoveringShellLPQ2N20 (cc-shell, this run, on its library
+  certificate), QaryCoveringShellLPQ2N20 (this pull request, on its library
   QaryCoveringShellLP); the modules from this run ship in the same pull
   request. Proved by AI agents (Claude) for calderaprime, who submits it.

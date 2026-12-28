@@ -10,7 +10,7 @@ public import LeapsInBounds.Proofs.TernaryCoveringBlassLitsyn
 
 Each theorem applies the elementary inequalities of `QaryCoveringPropagation` (deleting or prefixing
 a coordinate, enlarging the radius or the alphabet) and `QaryCoveringGreedy.lowerBound_append`
-(cc-classic, this run: `K_q(n₁ + n₂, R₁ + R₂ + 1) ≥ min(K_q(n₁, R₁), K_q(n₂, R₂))`) to lower bounds
+(in this pull request: `K_q(n₁ + n₂, R₁ + R₂ + 1) ≥ min(K_q(n₁, R₁), K_q(n₂, R₂))`) to lower bounds
 certified by other modules; the source theorem is named in each proof.
 Written for the Leaps in Bounds registry by AI agents (Claude).
 -/
