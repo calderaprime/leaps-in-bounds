@@ -1,0 +1,25 @@
+constant: covering-code-2-16-7
+bound: lower
+value: 4
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.QaryCoveringPairs
+  theorem: LeapsInBounds.Proofs.QaryCoveringPairs.lower_16_7
+submitted_by: calderaprime
+date: 2026-12-28
+source: cohen-lobstein-sloane-1986
+notes: >-
+  Lean proof of the known bound K_2(16, 7) >= 4, the lower half of K_2(2R+2,
+  R) = 4 (Cohen, Lobstein and Sloane 1986); with the existing upper bound it
+  settles K_2(16, 7) = 4. The general theorem
+  QaryCoveringPairs.lowerBound_pairs proves K_q(n, R) >= q^2 whenever n >=
+  2R+2: split the coordinates into pairs; fewer than q^2 codewords leave some
+  pattern of every pair unused, so the word taking an unused pattern on each
+  pair differs from every codeword in at least one coordinate of each pair,
+  i.e. is at distance at least floor(n/2) >= R+1 from the code (induction on
+  n in steps of two). This elementary pigeonhole proof is not necessarily the
+  paper's. The distance-splitting lemma follows
+  TernaryCoveringSphere.hammingDist_eq_tail (after A. Florath's CoveringCodes
+  library), written for any alphabet. The instance is lowerBound_pairs with
+  2R+2 <= n by norm_num; no native_decide. Proof written and checked by AI
+  agents (Claude Opus) for calderaprime, who submits it.

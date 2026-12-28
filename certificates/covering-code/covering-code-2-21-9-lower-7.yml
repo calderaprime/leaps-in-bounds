@@ -1,0 +1,32 @@
+constant: covering-code-2-21-9
+bound: lower
+value: 7
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCoveringSixWords
+  theorem: LeapsInBounds.Proofs.BinaryCoveringSixWords.lower_21_9
+submitted_by: calderaprime
+date: 2026-12-28
+source: cohen-lobstein-sloane-1986
+notes: >-
+  Lean proof of K_2(21, 9) >= 7. The general theorem
+  BinaryCoveringSixWords.lowerBound_seven proves K_2(n, R) >= 7 for every n
+  >= 2R+3, the lower half of K_2(2R+3, R) = 7 (Cohen, Lobstein and Sloane
+  1986). Proof: score a word x against a codeword by +1 per agreement and -1
+  per disagreement on 2R+3 chosen coordinates; it suffices that x scores at
+  most 1 against each of at most six codewords. (1) Two coordinates on which
+  the codewords show at most three of the four patterns 00, 01, 10, 11 are
+  given an unused pattern, so every codeword scores at most 0 there; removing
+  such pairs (induction) leaves an odd set of coordinates whose columns
+  pairwise show all four patterns. (2) Normalized so that codeword 0 reads 0,
+  these columns are distinct subsets of the other five codewords that
+  pairwise cross; a list recursion (chk) enumerates all such families of the
+  32 normalized columns (the largest has 10 members) and finds, for each of
+  odd size, bits giving every codeword score at most 1. The enumeration is
+  evaluated once by the kernel (decide +kernel, about 10 s; no native_decide)
+  and proved sound (chk_sound, leaf_sound). The coordinate-pair reduction is
+  the standard one for small codes (cf. Keri and Ostergard 2006); the finite
+  check stands in for a classification of the remaining codes. Instance:
+  lowerBound_seven with 2R+3 <= n by norm_num. Proof written and checked by
+  AI agents (Claude Opus) for calderaprime, who submits it. With the existing
+  upper bound this settles K_2(21, 9) = 7.

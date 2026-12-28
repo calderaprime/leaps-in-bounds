@@ -1,0 +1,25 @@
+constant: covering-code-4-3-1
+bound: lower
+value: 8
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.QaryCoveringLengthThree
+  theorem: LeapsInBounds.Proofs.QaryCoveringLengthThree.lower_4_3_1
+submitted_by: calderaprime
+date: 2026-12-28
+source: kalbfleisch-stanton-1969
+notes: >-
+  Lean proof of the known bound K_4(3, 1) >= 8 (Kalbfleisch and Stanton 1969,
+  K_q(3, 1) = ceil(q^2/2)); with the existing upper bound it settles K_4(3,
+  1) = 8. Counting proof written for this run (not taken from the paper): a
+  length-3 word is covered when it agrees with a codeword in two coordinates.
+  Let r_a (s_b) count the codewords with first (second) symbol a (b). If no
+  codeword starts with (a, b), the q words (a, b, z) need q different
+  codewords starting with a or with second symbol b, so r_a + s_b >= q
+  (cover_line). With thresholds t1 + t2 < q and A = {a : r_a <= t1}, B = {b :
+  s_b <= t2}, every pair in A x B starts a codeword, so r_a >= |B| on A and
+  s_b >= |A| on B, and summing gives |C| >= |A||B| + (q - |A|)(t1 + 1) and
+  |C| >= |A||B| + (q - |B|)(t2 + 1) (theorem key); a case check on |A|, |B|
+  <= q (interval_cases, omega) finishes. No native_decide; the module also
+  proves K_3(3, 1) >= 5 as a control. Proof written and checked by AI agents
+  (Claude Opus) for calderaprime, who submits it. Thresholds t1 = 1, t2 = 2.
