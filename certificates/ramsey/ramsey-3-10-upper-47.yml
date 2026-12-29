@@ -1,0 +1,22 @@
+constant: ramsey-3-10
+bound: upper
+value: 47
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.RamseySixLow
+  theorem: LeapsInBounds.Proofs.RamseyPoints.upper_3_10
+submitted_by: calderaprime
+date: 2026-12-29
+notes: >-
+  Counting over six points with four-point bases: squares (flag algebra
+  inequalities) and products of the limits that the bounds of smaller cells put
+  on common neighborhoods, one table that starts from the neighborhood recursion
+  alone, every step checked by the kernel. This cell has its own certificate.
+  The method is not new: flag algebras (Razborov 2007; Lidicky and Pfender for
+  Ramsey numbers), with limits from smaller Ramsey numbers as in work of Volec,
+  of Brosch and Polak, and in L. Dauth's 2026 preprint Neighbourhood counting
+  and new bounds for small three-colour Ramsey numbers. Values stated elsewhere
+  give 41 for this cell, directly or through the recursion, so the value
+  improves the registry entry only; what is added is a Lean proof without
+  outside inputs. Certificates and proof made by Claude AI agents (Claude Opus
+  5.6, in Claude Code).
