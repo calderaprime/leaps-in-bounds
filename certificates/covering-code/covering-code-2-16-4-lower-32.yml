@@ -1,0 +1,35 @@
+constant: covering-code-2-16-4
+bound: lower
+value: 32
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.QaryCoveringShellLPQ2N16R4
+  theorem: LeapsInBounds.Proofs.QaryCoveringShellLPQ2N16R4.lower_2_16_4
+submitted_by: calderaprime
+date: 2026-12-29
+notes: >-
+  Lean proof of K2(16, 4) >= 32 (the published lower bound is 34; not a new
+  result) by linear inequalities on local counts. It raises the verified lower
+  bound from 31 (certificate covering-code-2-16-4-lower-31 by calderaprime,
+  module QaryCoveringExcessTable: the excess bound of van Wee). For a word u let
+  A_i be the number of codewords at distance i from u. Starting from the
+  covering inequality A_0 + ... + A_4 >= 1, the proof builds a chain of 9
+  inequalities sum_i l_i A_i >= r valid at every word: each new one holds for
+  every vector of natural numbers (bounded by the sphere sizes) that satisfies
+  earlier ones and their sums over the spheres of radius 1, 2, 3, 4, 5, 6, 7, 8,
+  9, 10, 11, 12, 14, 15 and 16 around a word, which are again inequalities in
+  the A_i by the intersection numbers of the Hamming scheme. Each such integer
+  step is certified by a branch-and-bound tree (964 leaves in total; a leaf is a
+  nonnegative integer combination of the hypotheses and of the bounds on its
+  path, followed by rounding) that the Lean kernel checks by decide. Averaging
+  the last inequality over all 2^16 words gives 494 * 2^16 <= |C| * 1044318,
+  hence |C| >= 32; the sphere-covering bound is 27. The chain was computed by
+  integer programming (column generation over integer points with OR-Tools CP-SAT)
+  and the trees by linear-programming branch and bound; every step was re-checked
+  in exact integer arithmetic. This is the method of linear inequalities
+  of van Wee (1988) and Zhang (1991) with the integer hull taken at every round.
+  The general rules are in the module QaryCoveringShellLP, which generalizes
+  TernaryCoveringShellCG (ramuza0113-sketch; q = 3, two rounds of Chvatal-Gomory
+  rounding) to every alphabet size and to integer steps with certificates. No
+  native_decide; axioms propext, Classical.choice, Quot.sound. Proved by AI
+  agents (Claude) for calderaprime, who submits it.
