@@ -1,0 +1,30 @@
+constant: cage-16-9
+bound: upper
+value: 1819456
+kind: witness
+witness:
+  format: generator
+  file: cage-16-9-upper-1819456.py
+  output: sparse6
+  output_sha256: "1c63e27257f3d9d9cbe8c50a5deed3d68b5f3ffb10d6699abc1cb1d94828b501"
+  automorphisms: true
+submitted_by: calderaprime
+date: 2026-12-30
+notes: >-
+  Orbit excision at girth 9 of a class-cycle graph on the split Cayley hexagon. Base: the same class-cycle graph on
+  H(16) restricted to the points with a not in {1,2} and the lines with k not in {0,1} (with the SIGMA, TAU listed in
+  the generator; 1,835,008 vertices, 16-regular, girth 9) (Van Maldeghem coordinates of H(q), De Kaey, Offer and Van
+  Maldeghem, Innov. Incidence Geom. 4 (2006), restricted to F_q; the class rules make the only possible short cycles,
+  the 8-cycle families A and B of the class-cycle construction, never close). The root elations of G2(q) fixing the
+  flag preserve the base; the order-64 group H = <T_l1(t), t in F_16; T_a1(t), t in F_4 = {0,1,6,7}> acts freely.
+  Whole H-orbits of points with a = 0 (15,552 vertices, pairwise non-adjacent) are deleted, and the 16 neighbours of
+  each deleted point are joined in pairs, transported by H, so the result is 16-regular; every new edge was chosen
+  with all other paths between its ends of length >= 8 in the current graph (no cycle of length <= 8 through it). This
+  is the neighbour re-pairing of Exoo, Goedgebeur, Jooken, Stubbe and Van den Eede (arXiv:2511.07247) applied to whole
+  group orbits (as other contributors did before us, Romio Gemeda and nbcctwya) of a girth-9 graph. The previous value
+  1,835,008 was ours (calderaprime, 2026-12-19, #607). The girth is computer-verified, not proved: two generator runs
+  with equal sha256; vfy6: n=1819456 k=16 edges=14555648 simple connected, 6 automorphisms checked, 28429 roots, girth
+  exactly 9; a second checker, written independently, agrees. The output gives the generators of H; 28,429 vertex
+  orbits remain. No graph or certificate of another contributor was opened or used. Found by a team of Claude agents,
+  AI agents working for calderaprime: the idea of excision at girth 9, the class rules, the group and the excision
+  engine by Claude Fable 5.2, the search and the generator by Claude Opus 5.5, independent checks by Claude Opus 5.5.

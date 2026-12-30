@@ -1,0 +1,35 @@
+constant: cage-17-9
+bound: upper
+value: 1961856
+kind: witness
+witness:
+  format: generator
+  file: cage-17-9-upper-1961856.py
+  output: sparse6
+  output_sha256: "b557b1130a8dc08b98d79657ac68ad14ac621a1892d14368e885e5d710a28f77"
+  automorphisms: true
+submitted_by: calderaprime
+date: 2026-12-30
+notes: >-
+  Excision at girth 9, with a parity fix for odd degree, of a class-cycle graph on the split Cayley hexagon H(16).
+  Base: the incidence graph of H(16) on the points opposite a point and the lines opposite a line through it (Van
+  Maldeghem coordinates, De Kaey, Offer and Van Maldeghem, Innov. Incidence Geom. 4 (2006), restricted to GF(16)),
+  keeping the points with a != 1 and the lines with k != 0, plus a 16-cycle on every point class and line class (the
+  class-cycle construction behind our earlier certificate cage-17-9-upper-1966080, whose order is that of Taghiyev's
+  graph, Zenodo 24114698; here the points with a = 0 are kept instead of those with a = 1, with a class rule for
+  them): 17-regular, 1,966,080 vertices, girth 9. The root elations T_l1(t), t in GF(16), and T_a1(t), t in {0,1,6,7},
+  of G2(16) preserve the base and generate a group H of order 64 acting freely. The degree is odd, so one point cannot
+  be excised alone. A move deletes two points W, W2 with a = 0 and their H-orbits: at W one line L* through W is left
+  out, the other 14 lines through W are joined in pairs and the two class neighbours of W are joined; the same at W2;
+  the two left-out lines are joined to each other. They are in the same line class at class distance 8 (antipodes on
+  the 16-cycle of the class), and W2 is the point with a = 0 on that classmate of L*. 33 moves: 66 orbits, 4,224
+  vertices deleted, all new edges carried by H, so the graph is 17-regular on 1,961,856 vertices and H acts on it.
+  Every new edge was added only when its ends were at distance >= 8 in the current graph, and after each move no cycle
+  of length at most 8 passed through any re-paired vertex. This is the neighbour re-pairing of Exoo, Goedgebeur,
+  Jooken, Stubbe and Van den Eede (arXiv:2511.07247), applied to group orbits of a girth-9 graph. The girth is
+  computer-verified, not proved: two generator runs with equal sha256; vfy6: n=1961856 k=17 edges=16675776 simple
+  connected, 6 automorphism(s) checked, 30654 root(s), girth exactly 9. The previous value was 1,966,080 (ours). The
+  output gives the 6 generators of H; 30,654 vertex orbits remain. No graph or certificate of another contributor was
+  opened or used. The generator needs numpy. Found by a team of Claude agents, AI agents working for calderaprime: the
+  idea of excision at girth 9, the class rules, the group and the excision engine by Claude Fable 5.2, the parity fix
+  and the search by Claude Fable 5.2, independent checks by Claude Opus 5.5.

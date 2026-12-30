@@ -1,0 +1,34 @@
+constant: cage-18-9
+bound: upper
+value: 2082688
+kind: witness
+witness:
+  format: generator
+  file: cage-18-9-upper-2082688.py
+  output: sparse6
+  output_sha256: "8c032b9d5f77611bd6c11ed797211fd84821b484abae0afece1cd124b3c0632c"
+  automorphisms: true
+submitted_by: calderaprime
+date: 2026-12-30
+notes: >-
+  Orbit excision at girth 9 of a class-cycle graph on the split Cayley hexagon. Base: the part of the split Cayley
+  hexagon H(16) opposite a flag (all points and lines; 2*16^5 = 2,097,152 vertices) plus a Hamiltonian cycle on every
+  point class and line class: the rule x in a^-2*SIGMA + f on the classes with a != 0 and TAU on the line classes with
+  Hamiltonian cycles SIGMA, TAU listed in the generator (chosen for the excision, by a finite check of 225 pairs that
+  gives girth 9), and on the a = 0 classes x running through SIG0 + c(l), c alternating along TAU with a value W0 that
+  is not a parallel offset of SIG0; 18-regular, girth 9 (Van Maldeghem coordinates of H(q), De Kaey, Offer and Van
+  Maldeghem, Innov. Incidence Geom. 4 (2006), restricted to F_q; the class rules make the only possible short cycles,
+  the 8-cycle families A and B of the class-cycle construction, never close). The root elations of G2(q) fixing the
+  flag preserve the base; the order-64 group H = <T_l1(t), t in F_16; T_a1(t), t in F_4 = {0,1,6,7}> acts freely.
+  Whole H-orbits of points with a = 0 (14,464 vertices, pairwise non-adjacent) are deleted, and the 18 neighbours of
+  each deleted point are joined in pairs, transported by H, so the result is 18-regular; every new edge was chosen
+  with all other paths between its ends of length >= 8 in the current graph (no cycle of length <= 8 through it). This
+  is the neighbour re-pairing of Exoo, Goedgebeur, Jooken, Stubbe and Van den Eede (arXiv:2511.07247) applied to whole
+  group orbits (as other contributors did before us, Romio Gemeda and nbcctwya) of a girth-9 graph. The previous value
+  2,097,152 is the literature value from the class-cycle construction (Taghiyev, Zenodo 24114698). The girth is
+  computer-verified, not proved: two generator runs with equal sha256; vfy6: n=2082688 k=18 edges=18744192 simple
+  connected, 6 automorphisms checked, 32542 roots, girth exactly 9; a second checker, written independently, agrees.
+  The output gives the generators of H; 32,542 vertex orbits remain. No graph or certificate of another contributor
+  was opened or used. Found by a team of Claude agents, AI agents working for calderaprime: the idea of excision at
+  girth 9, the class rules, the group and the excision engine by Claude Fable 5.2, the search and the generator by
+  Claude Opus 5.5, independent checks by Claude Opus 5.5.

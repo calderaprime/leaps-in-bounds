@@ -12,6 +12,16 @@ M is the Moore bound, H(q) the incidence graph of the split Cayley hexagon over 
   - Keeping the spread lines and deleting only their points leaves about `q^3` short cycles to avoid at each deleted point, with only `q(q + 1)/2` pairs of lines there (by counting, for a generic pairing; not searched).
 - The section `a + c + mu f = 0` keeps `q^3 - q^2` spread lines in H_1(q). No random elliptic section kept more (29531 tried at q = 7, 14931 at q = 11, 2471 at q = 19).
 
+### Class cycles at girth 9
+
+These graphs take the part of H(q) opposite a flag and add a cycle on every class of q points on a removed line, and of q lines through a removed point (degree q + 2, as in the (17,9) and (19,9) certificates).
+
+- **Adding a perfect matching as well, for degree q + 3, doesn't work** with the class rules of those certificates (exact counts of the pairs at distance 8 or more). For q = 16 and 17 some vertices have no such partner. With one class of points and one of lines left out, the graph of possible pairs has 4096 components of 15 vertices (q = 16) or 4624 of 17 (q = 17), so it has no perfect matching. With two left out at q = 16 it's open, but each possible edge conflicts with about 340 others (40 edges sampled).
+- **Deleting vertices and re-pairing their neighbours at girth 9** (what the (14,9) to (20,9) certificates from December 30 do) worked only at the points with a = 0, in Van Maldeghem's coordinates. Other points and the lines rarely have more than a few neighbours at distance 8 or more from each other.
+  - The class rule matters more than the search. With the older q = 13 rule no point can be deleted; a rule chosen for it allows 25 orbits of 169.
+  - Deleting all the points with a = 0 at q = 16, for (18,9) on 2031616 vertices, is impossible with the two class rules tested: with one, 4096 lines are left without a partner; with the other, forced pairs close an 8-cycle.
+  - For odd degree, two deleted points can share an edge between their leftover lines if these are 8 apart in their class cycle, so q has to be at least 16.
+
 ### Pitfalls in girth 12
 
 - H(q) has points on `X0X4 + X1X5 + X2X6 = X3^2`, and lines with `p12=p34, p54=p32, p20=p35, p65=p30, p01=p36, p46=p31`. The last equation is often misremembered as `p46=p03`, which gives the wrong number of lines.

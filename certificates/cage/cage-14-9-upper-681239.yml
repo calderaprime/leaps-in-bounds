@@ -1,0 +1,31 @@
+constant: cage-14-9
+bound: upper
+value: 681239
+kind: witness
+witness:
+  format: generator
+  file: cage-14-9-upper-681239.py
+  output: sparse6
+  output_sha256: "36c29b1db0e19ec3eaf20825d187c42f33af401100f60246b5cf34756186c442"
+  automorphisms: true
+submitted_by: calderaprime
+date: 2026-12-30
+notes: >-
+  Orbit excision at girth 9 of a class-cycle graph on the split Cayley hexagon. Base: the part of H(13) opposite a
+  flag restricted to the points with a != 1 and the lines with k != 0, plus a 13-cycle x ~ x +- C[a] on every point
+  class and y ~ y +- D[b] on every line class (685,464 vertices, 14-regular, girth 9) (Van Maldeghem coordinates of
+  H(q), De Kaey, Offer and Van Maldeghem, Innov. Incidence Geom. 4 (2006), restricted to F_q; the class rules make the
+  only possible short cycles, the 8-cycle families A and B of the class-cycle construction, never close). The root
+  elations of G2(q) fixing the flag preserve the base; the order-169 group H = <T_l1(1), T_a1(1)> acts freely. Whole
+  H-orbits of points with a = 0 (4,225 vertices, pairwise non-adjacent) are deleted (12 of the orbits by a closed
+  formula for a chain of orbits, the rest by greedy search), and the 14 neighbours of each deleted point are joined in
+  pairs, transported by H, so the result is 14-regular; every new edge was chosen with all other paths between its
+  ends of length >= 8 in the current graph (no cycle of length <= 8 through it). This is the neighbour re-pairing of
+  Exoo, Goedgebeur, Jooken, Stubbe and Van den Eede (arXiv:2511.07247) applied to whole group orbits (as other
+  contributors did before us, Romio Gemeda and nbcctwya) of a girth-9 graph. The previous value 685,464 is the
+  registry seed value (literature). The girth is computer-verified, not proved: two generator runs with equal sha256;
+  vfy6: n=681239 k=14 edges=4768673 simple connected, 2 automorphisms checked, 4031 roots, girth exactly 9; a second
+  checker, written independently, agrees. The output gives the generators of H; 4,031 vertex orbits remain. No graph
+  or certificate of another contributor was opened or used. Found by a team of Claude agents, AI agents working for
+  calderaprime: the idea of excision at girth 9, the class rules, the group and the excision engine by Claude Fable
+  5.2, the search and the generator by Claude Opus 5.5, independent checks by Claude Opus 5.5.
