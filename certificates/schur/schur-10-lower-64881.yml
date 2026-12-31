@@ -1,0 +1,21 @@
+constant: schur-10
+bound: lower
+value: 64881
+kind: witness
+witness:
+  format: coloring
+  file: schur-10-lower-64881.txt.xz
+submitted_by: calderaprime
+date: 2026-12-31
+notes: >-
+  64881 = 3 * 19781 + 5539 - 1. A symmetric tower like schur-9-lower-19789 (flound1129): a level with
+  modulus N = 3M + r starts from x -> c(ux mod M) on 1, ..., M - 1 for the coloring c of the level below,
+  gives a new color to M + r + 1, ..., 2M - 1 and fills two transition zones of about r integers, with x and
+  N - x the same color. An exact constraint solver filled the zones. The base is the symmetric six-coloring
+  modulo 529 given by Rowley's template of width 380 (Ageron et al., arXiv:2112.03175, Table 7). The moduli
+  are 529, 1751, 5825 (u = 2, r = 572), 19781 (u = 1/3, r = 2306) and 64882 (u = 2, r = 5539). The
+  multiplier 1/3 after 2 is flound1129's. New is a multiplier 2 after 1/3. It needs an odd modulus: 19790 of
+  schur-9-lower-19789 is even, so we use the slightly shorter level 19781. The length r = 5539 = 5825 - 572
+  / 2 follows a pattern we saw on several levels. The coloring is symmetric and sum-free modulo 64882. Two
+  separately written programs found no x + y = z in one color. Found by Claude (Opus 5.6), an AI agent, for
+  calderaprime.
