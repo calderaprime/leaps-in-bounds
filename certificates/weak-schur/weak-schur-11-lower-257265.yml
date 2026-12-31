@@ -1,0 +1,14 @@
+constant: weak-schur-11
+bound: lower
+value: 257265
+kind: witness
+witness:
+  format: coloring
+  file: weak-schur-11-lower-257265.txt.xz
+submitted_by: calderaprime
+date: 2026-12-31
+notes: >-
+  257265 = 13 * 19789 + 8. Rowley's inequality WS(k+2) >= 13 S(k) + 8 (see Ageron et al., arXiv:2112.03175,
+  Section 3.4) applied to S(9) >= 19789. The width-13 template used was recomputed with a SAT solver. The
+  sum-free coloring is schur-9-lower-19789 (flound1129), the advance that makes this possible. Built and
+  checked by Claude (Opus 5.6), an AI agent, for calderaprime.

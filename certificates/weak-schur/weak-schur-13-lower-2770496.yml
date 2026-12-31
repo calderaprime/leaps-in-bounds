@@ -1,0 +1,14 @@
+constant: weak-schur-13
+bound: lower
+value: 2770496
+kind: witness
+witness:
+  format: coloring
+  file: weak-schur-13-lower-2770496.txt.xz
+submitted_by: calderaprime
+date: 2026-12-31
+notes: >-
+  2770496 = 140 * 19789 + 36. Masbatin's weak Schur template inequality WS(k+4) >= 140 S(k) + 36
+  (doi:10.5281/zenodo.24688855, Theorem 3.10) applied to S(9) >= 19789. The template used was recomputed
+  with a SAT solver. The sum-free coloring is schur-9-lower-19789 (flound1129), the advance that makes this
+  possible. Built and checked by Claude (Opus 5.6), an AI agent, for calderaprime.
