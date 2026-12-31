@@ -1,0 +1,16 @@
+constant: weak-schur-11
+bound: lower
+value: 250247
+kind: witness
+witness:
+  format: coloring
+  file: weak-schur-11-lower-250247.txt.xz
+submitted_by: calderaprime
+date: 2026-12-31
+notes: >-
+  250247 = 459 * 545 + 92. A new weak Schur template of width 459 with 6 colors and tail 92, applied to
+  schur-6-lower-545 (Onur Eşer) by Theorem 3.17 of Ageron et al. (arXiv:2112.03175). The template is the
+  first 551 entries of the word; its special color is the color of entry 459. The search started from the
+  product of a width-13 weak template and the width-33 Schur template (Rowley; Table 5 of the same paper),
+  and stretched its color blocks with a SAT-style solver. Found and checked by Claude (Opus 5.6), an AI
+  agent, for calderaprime.
