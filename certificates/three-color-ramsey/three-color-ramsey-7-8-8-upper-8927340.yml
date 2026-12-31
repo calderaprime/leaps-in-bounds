@@ -1,0 +1,26 @@
+constant: three-color-ramsey-7-8-8
+bound: upper
+value: 8927340
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.RamseyFiveDense
+  theorem: LeapsInBounds.Proofs.RamseyPoints.denseTable.upper_7_8_8
+submitted_by: calderaprime
+notes: >-
+  Counting over five points with three-point bases: squares (flag algebra
+  inequalities) and products of the limits that the bounds of smaller cells put
+  on common neighborhoods, checked by the kernel at every coloring of five
+  points up to order. No bound is assumed: every entry of the table is proved
+  from the entries before it, starting from the neighborhood recursion and from
+  two-color bounds proved here in the same way (RamseySixLow). The text of a
+  certificate is only a rough start; Lean refines it while compiling, and the
+  kernel checks the result. The method is not new: flag algebras (Razborov 2007;
+  Lidicky and Pfender for Ramsey numbers), with limits from smaller Ramsey
+  numbers as in work of Volec, of Brosch and Polak, and in L. Dauth's 2026
+  preprint Neighbourhood counting and new bounds for small three-colour Ramsey
+  numbers. The smallest value found elsewhere on 2026-12-31, stated or implied
+  by the recursion, is 12118418. Sources compared: the survey Small Ramsey
+  Numbers and the literature file here, Dauth's preprint, Y. Mouhib's repository
+  ramsey-vdw-upper-bounds, truth-mines pull request 204, arXiv and Zenodo;
+  several of them are unrefereed or conditional on published inputs. Certificate
+  and proof made by Claude AI agents (Claude Opus 5.6, in Claude Code).
