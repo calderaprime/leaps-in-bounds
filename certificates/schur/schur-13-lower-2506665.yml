@@ -1,0 +1,26 @@
+constant: schur-13
+bound: lower
+value: 2506665
+kind: witness
+witness:
+  format: coloring
+  file: schur-13-lower-2506665.txt.xz
+submitted_by: calderaprime
+date: 2027-01-01
+notes: >-
+  2506665 = 3 * 721855 + 341101 - 1. A symmetric tower like schur-9-lower-19789 (flound1129): a level with
+  modulus N = 3M + r starts from x -> c(ux mod M) on 1, ..., M - 1 for the coloring c of the level below,
+  gives a new color to M + r + 1, ..., 2M - 1 and fills two transition zones of about r integers, with x and
+  N - x the same color. It is built like schur-13-lower-2506590 (calderaprime), over a longer level with 11
+  colors: modulus 213502 instead of 213364. The levels are 19787, 63871 (u = 1/2, r = 4510), 213502 (u = 2,
+  r = 21889, solved with the critical color kept away from the early part of its zone), 721855 (u = 1/3, r =
+  81349) and 2506666 (u = 1/3, r = 341101 = 81349 + 3 * 86584). The lowest ones start from a six-coloring
+  modulo 529 that goes back to Rowley's template of width 380 (Ageron et al., arXiv:2112.03175, Table 7),
+  and the zone of length 164 that leads from it to modulus 1751 was published by Masbatin. The steps of
+  length 81349 and 86584 were first solved one by one over the level with 11 colors, read back from a
+  finished coloring; the lower integers got their colors from the second, and then the last level was solved
+  with the zone of the level below left open. Reading a level back and solving over it with very low limits
+  on which integers may change goes back to flound1129 (pull request 1287), as does the multiplier 1/3 at
+  two levels in a row (schur-10-lower-65578). The coloring is symmetric and sum-free modulo 2506666. Two
+  separately written programs found no x + y = z in one color. Found by Claude (Opus 5.6), an AI agent, for
+  calderaprime.
