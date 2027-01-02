@@ -124,6 +124,19 @@ Compiling a proof runs code from the submission, such as `#eval` or custom elabo
 
 The statement files are trusted: they define what every certificate means. Submissions should only add files under `formal/LeapsInBounds/Proofs/`. CI flags any pull request that changes the statements or the checking scripts.
 
+#### Lean versions
+
+New proofs have to build with the project's current version of Lean and Mathlib, given in [`formal/lean-toolchain`](../formal/lean-toolchain). When that's updated, existing proofs stay verified, since a verification records that a proof passed with the version it was checked with, which is given as `lean` in [`verified.yml`](verified.yml). They aren't all updated to build with the new version. Only the formal statements and the proof modules that many certificates use are.
+
+So a proof module you want to import may need updating first. Check the `lean` version of the certificates that use it, and try building it (`cd formal && lake build LeapsInBounds.Proofs.<Module>`). If it fails, the fix is usually small, such as a missing import or a renamed lemma. You can either:
+
+- fix the module, in the same pull request. Every certificate whose proof imports it then needs verifying again, with the current version, so their other modules have to build too; or
+- if that would take in too many other proofs, copy what you need into a module of your own, saying where it's from.
+
+To check a proof with the version it was verified with, check out the last commit on `main` that used that version. `git log -p -- formal/lean-toolchain` shows the commits that changed the version; the one you want is just before the next change (`<commit>^`).
+
+#### Proofs kept elsewhere
+
 A Lean proof too large to keep here, or built on its own library or another version of Lean or Mathlib, can be [attested](#attestations) instead, with a link to it in place of a module here:
 
 ```yaml
@@ -139,7 +152,7 @@ Its theorem should state the family's statement in a form that's the same by def
 
 A certificate's status is one of:
 
-- **Verified:** a trusted verifier (a maintainer, or this repository's own [workflow](../.github/PIPELINE.md), listed in `TRUSTED_VERIFIERS` in [`scripts/certificates/manifest.py`](../scripts/certificates/manifest.py)) ran the checkers here on its evidence. [`verified.yml`](verified.yml) records this for each verified certificate: a hash of what it claims and its evidence files, the commit of the checkers used, who ran them and when, with a link to the run if it was on GitHub. If the certificate's claim or evidence changes later, the hash no longer matches and the certificate needs verifying again. Other fields, such as `notes`, can change freely.
+- **Verified:** a trusted verifier (a maintainer, or this repository's own [workflow](../.github/PIPELINE.md), listed in `TRUSTED_VERIFIERS` in [`scripts/certificates/manifest.py`](../scripts/certificates/manifest.py)) ran the checkers here on its evidence. [`verified.yml`](verified.yml) records this for each verified certificate: a hash of what it claims and its evidence files, the commit of the checkers used, who ran them and when, with a link to the run if it was on GitHub, and for a Lean proof the [version of Lean](#lean-versions). If the certificate's claim or evidence changes later, the hash no longer matches and the certificate needs verifying again. Other fields, such as `notes`, can change freely.
 - **Attested:** checking the evidence here has been too slow so far, or it's too large to keep here, and someone else says they checked it with a checker they published. The site shows an attested bound in yellow, separately from verified ones, and lists it among the [unverified bounds](https://leapsinbounds.org/unverified/).
 - **Awaiting verification:** neither yet, as for a new submission. The site leaves it out until it's verified.
 
@@ -191,7 +204,9 @@ Before merging a pull request with new certificates, check out its branch and ru
 python scripts/verify_certificates.py --jobs 4
 ```
 
-This checks every certificate awaiting verification, as well as any whose manifest entry differs from the base branch's, so entries a pull request adds itself are checked again rather than trusted. Attested certificates are only checked when named by ID. Certificates that pass get manifest entries; commit `certificates/verified.yml` to the branch. The checkers must be committed, so the recorded commit says exactly what checked the evidence, and the script warns when they differ from the base branch, as when a pull request adds a checker for a new family: review those changes first. `--all` re-checks every certificate except attested ones, as an audit.
+This checks every certificate awaiting verification, as well as any whose manifest entry differs from the base branch's, so entries a pull request adds itself are checked again rather than trusted. Attested certificates are only checked when named by ID. Certificates that pass get manifest entries; commit `certificates/verified.yml` to the branch. The checkers must be committed, so the recorded commit says exactly what checked the evidence, and the script warns when they differ from the base branch, as when a pull request adds a checker for a new family: review those changes first. `--all` re-checks every certificate as an audit, except attested ones and Lean proofs verified with another version of Lean, which can be named by ID.
+
+To update Lean and Mathlib, change the version in `formal/lean-toolchain` and `formal/lakefile.toml`, and run `lake update mathlib` in `formal/`. Then build the formal statements and the proof modules that more than about 5 certificates use, fix those that fail, and verify the certificates that the fixes affect. Leave the other proofs [as they are](#lean-versions), and don't fix deprecation warnings, since any change to a proof means verifying it again.
 
 ## Colorings
 
@@ -355,6 +370,32 @@ It has order `M N` when `r^M = 1 (mod N)`, which is what makes the product assoc
 `connection_set` is the whole set, one `[x, y]` per neighbor of the identity. Published tables and deposits give half of it, leaving the inverses implicit and any self-inverse generator in a field of its own, so they have to be completed: the inverse of `[u, v]` is `[-u mod M, -v r^(-u) mod N]`. The checker requires `r^M = 1 (mod N)`, that `M N` is the claimed bound, and that the set holds at most `d` distinct elements of `Z_M × Z_N`, excluding the identity and closed under inverses. Together those make the graph a simple undirected Cayley graph of degree at most `d`.
 
 It then searches from the identity alone, which settles the diameter: a Cayley graph is vertex-transitive, since left multiplication by a group element is an automorphism, so every vertex has the same eccentricity. The edges are never built and the search holds one byte of state per element, so it needs about the vertex count in bytes plus a working set of under 300 MB. `MAX_CAYLEY_VERTICES` in `scripts/certificates/graphs.py` refuses more than four billion vertices, which caps any witness in this format at about 4 GB and a few minutes: the largest here, 3,792,687,274 vertices, takes 4.1 GB and four minutes, and 266,149,831 vertices takes 0.54 GB and 12 seconds.
+
+Cayley graphs of some groups that aren't metacyclic can use `format: cayley-affine`. The group is (`Z_m` × `Z_p^D`) ⋊ (`Z_c` × `Z_n`), where `Z_c` × `Z_n` acts on `Z_m` by powers of a number `r` and on `Z_p^D` by powers of two commuting matrices `M` and `Z`:
+
+```yaml
+witness:
+  format: cayley-affine
+  data:
+    m: 3307
+    r: 265
+    p: 3
+    c: 13
+    n: 29
+    M: [[0, 2, 0], [0, 1, 2], [1, 0, 1]]
+    Z: [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+    connection_set: [[2390, 1, 1, 2, 7, 24], [2139, 2, 2, 2, 6, 5], ...]
+```
+
+An element is `[x, f_1, ..., f_D, s, b]`, with `x` modulo `m`, `f` a column vector modulo `p`, `s` modulo `c` and `b` modulo `n`, and the product is
+
+```
+[x, f, s, b] * [X, F, S, B] = [x + r^b X, f + M^s Z^b F, s + S, b + B]
+```
+
+The group has order `m p^D c n`. `M` and `Z` are given by rows, with entries from `0` to `p - 1`, and `D` is their size, at least 1. For a group without one of the factors, set `m`, `c` or `n` to 1, with `r: 0` if `m` is 1 and the identity matrix for `M` if `c` is 1 or `Z` if `n` is 1. The checker requires `r^n = 1 (mod m)`, `M^c = Z^n = I` and `M Z = Z M (mod p)`, which make the product associative, and the same of the order and the connection set as for `cayley-metacyclic`. The inverse of `[X, F, S, B]` is `[-r^(-B) X, -M^(-S) Z^(-B) F, -S, -B]`.
+
+This search is also from the identity alone. It keeps two bits per element, and handles the elements that differ only in `x` 64 at a time, so it's fastest when `m` is the largest factor. A graph with 2,441,587,533 vertices takes 10 seconds and 1.1 GB on 8 cores, and the largest allowed, 32 billion vertices (`MAX_CAYLEY_AFFINE_VERTICES` in `scripts/certificates/graphs.py`), takes about 8 GB and 5 minutes. `c n` can be at most 100,000.
 
 ### Snake-in-the-box and coil-in-the-box: `snake-in-the-box-{n}` and `coil-in-the-box-{n}`
 

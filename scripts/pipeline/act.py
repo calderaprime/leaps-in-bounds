@@ -28,10 +28,9 @@ import time
 from typing import Any, Mapping
 
 from certificates import (
-    certificate_status, evidence_hash, load_certificates, load_manifest, load_submitted, write_manifest,
+    certificate_status, evidence_hash, lean_version, load_certificates, load_manifest, load_submitted, write_manifest,
     write_submitted,
 )
-from verify_certificates import CHECKER_PATHS
 
 from . import queue
 from .check import clean_environment, structure_errors, to_verify
@@ -40,7 +39,7 @@ from .github import (
     BOT, MAINTAINER, REPO, api, api_list, conflict_message, gh, git, merge_commit, run_url, set_status, statuses,
 )
 from .rules import KINDS, check_rules, listing, shorten
-from .submissions import update_submitted
+from .submissions import evidence_commits, merged_pull, update_submitted
 
 CHECKED = "contribution/checked"
 REVIEWED = "contribution/reviewed"
@@ -53,6 +52,26 @@ LABELS = {
     ASKED_LABEL: ("fbca04", "Something needs fixing or answering by the contributor"),
     APPROVED_LABEL: ("0e8a16", "The maintainer accepts this version: merge it if its evidence passes"),
 }
+
+# Files that can change whether evidence passes. If one has changed since a pull
+# request was checked, it's checked again before it's merged. The rest of
+# what's in scripts isn't here, since merging applies the rules, the structure
+# checks and the site's checks again anyway (see Actor.check_merged).
+LEAN_PATHS = [
+    "scripts/certificates/lean.py",
+    "scripts/check_lean.lean",
+    "formal/LeapsInBounds/Statements",
+    "formal/lakefile.toml",
+    "formal/lean-toolchain",
+    "formal/lake-manifest.json",
+]
+EVIDENCE_PATHS = [
+    "scripts/certificates",
+    "scripts/verify_certificates.py",
+    "scripts/pipeline/check.py",
+    ":(exclude)scripts/certificates/tests.py",
+    ":(exclude)scripts/certificates/submissions.py",
+]
 
 # Most to start or review in one run, to spread the work out
 MAX_CHECKS = 10
@@ -151,6 +170,13 @@ def approved_at(number: int, labels: list[str], received: datetime.datetime | No
         return None
     time_ = queue.parse_time(events[-1]["created_at"])
     return time_ if time_ > received else None
+
+
+def checkers_changed(before: str, after: str, lean: bool) -> bool:
+    """Whether anything that decides if evidence passes differs between two
+    commits. What's only for Lean proofs counts only if there are some."""
+    paths = EVIDENCE_PATHS + (LEAN_PATHS if lean else [f":(exclude){LEAN_PATHS[0]}"])
+    return bool(git("diff", "--name-only", before, after, "--", *paths).strip())
 
 
 def load_artifact(url: str | None, name: str, file: str, folder: pathlib.Path) -> dict[str, Any] | None:
@@ -321,7 +347,7 @@ class Actor:
 
         git("fetch", "--quiet", "origin", "main")
         main = git("rev-parse", "origin/main").strip()
-        if git("diff", "--name-only", state.checks["checker"], main, "--", *CHECKER_PATHS).strip():
+        if checkers_changed(state.checks["checker"], main, "lean" in state.checks["kinds"]):
             return self.check_again(state, "the checkers have changed")
         here = pathlib.Path.cwd()
         with tempfile.TemporaryDirectory() as tmp:
@@ -412,7 +438,7 @@ def record_verdicts(folder: pathlib.Path, states: list[State]) -> None:
 
 
 def record_merged(artifacts: pathlib.Path, token: str) -> bool:
-    """Record recently merged certificates, in a pull request of its own: when
+    """Record newly merged certificates, in a pull request of its own: when
     each was submitted, and the verification of those that passed their check.
     Finds them from what's on main, so that it makes up for a run that was cut
     off, and covers those merged by hand. Finishes one that's already open
@@ -455,37 +481,55 @@ def record_merged(artifacts: pathlib.Path, token: str) -> bool:
 
 
 def record_verifications(certificates: Mapping[str, Mapping[str, Any]], artifacts: pathlib.Path) -> tuple[int, list[int]]:
-    """Add recently merged certificates that passed their check to the
-    manifest. Returns how many, and the pull requests they're from."""
+    """Add merged certificates that passed their check to the manifest.
+    Returns how many, and the pull requests they're from. Starts from the
+    certificates that aren't verified, and looks for a check in each pull
+    request that added or changed their evidence, however long ago."""
     manifest = load_manifest()
     pending = {
         cert_id: evidence_hash(cert) for cert_id, cert in certificates.items()
         if certificate_status(cert, manifest) in ("pending", "stale")
     }
-    if not pending:
-        return 0, []
-    recent = json.loads(gh("pr", "list", "--repo", REPO, "--state", "merged", "--base", "main", "--limit", "60",
-                           "--json", "number,headRefOid"))
-    added, numbers = 0, []
-    for pr in recent:
-        checked = next((s for s in statuses(pr["headRefOid"]) if s["context"] == CHECKED and s["state"] == "success"), None)
-        if checked is None:
-            continue
-        checks = load_artifact(checked["target_url"], f"contribution-{pr['number']}", "checks.json", artifacts)
-        passed = [i for i, digest in (checks["verified"] if checks else {}).items() if pending.get(i) == digest]
-        for cert_id in passed:
+    passed: dict[int, tuple[dict[str, Any], str] | None] = {}
+    added, numbers = 0, set()
+    for cert_id, digest in list(pending.items()):
+        for commit in evidence_commits(certificates[cert_id]):
+            pr = merged_pull(commit)
+            if pr is None:
+                continue
+            number = pr["number"]
+            if number not in passed:
+                passed[number] = passed_checks(number, pr["head"]["sha"], artifacts)
+            if passed[number] is None:
+                continue
+            checks, url = passed[number]
+            if checks["verified"].get(cert_id) != digest:
+                continue
+            lean = {}
+            if certificates[cert_id]["kind"] == "lean":
+                lean["lean"] = lean_version(git("show", f"{checks['checker']}:formal/lean-toolchain"))
             manifest[cert_id] = {
                 "sha256": pending.pop(cert_id), "checker": checks["checker"], "verified_by": BOT,
-                "date": checks["date"], "run": checked["target_url"],
+                "date": checks["date"], **lean, "run": url,
             }
-        if passed:
-            added += len(passed)
-            numbers.append(pr["number"])
+            added += 1
+            numbers.add(number)
+            break
     if pending:
         print(f"::warning::{len(pending)} certificates on main await verification: {sorted(pending)[:20]}")
     if added:
         write_manifest(manifest)
-    return added, numbers
+    return added, sorted(numbers)
+
+
+def passed_checks(number: int, head: str, artifacts: pathlib.Path) -> tuple[dict[str, Any], str] | None:
+    """The result of the check of a pull request's last version, and its
+    run's URL, if it finished."""
+    checked = next((s for s in statuses(head) if s["context"] == CHECKED and s["state"] == "success"), None)
+    if checked is None:
+        return None
+    checks = load_artifact(checked["target_url"], f"contribution-{number}", "checks.json", artifacts)
+    return (checks, checked["target_url"]) if checks else None
 
 
 def open_records() -> list[dict[str, Any]]:
