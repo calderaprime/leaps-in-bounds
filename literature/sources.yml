@@ -5885,9 +5885,9 @@ kim-2026:
   added_by: daniel-munro
 
 calderaprime-2026-schur:
-  string: "calderaprime with Claude (Anthropic), Tatarevic's bound R_4(3) <= 60 combined with Masbatin's argument for S(k) with odd k, formal/LeapsInBounds/Proofs/SchurFromRamseySixty.lean, Leaps in Bounds (2027-01-01)."
+  string: "calderaprime with Claude (Anthropic), Tatarevic's bound R_4(3) <= 60 combined with Masbatin's argument for S(k) with odd k, formal/LeapsInBounds/Proofs/SchurFromRamseySixty.lean, Leaps in Bounds pull request #1270 (2027-01-01)."
   date: "2027-01-01"
-  url: "https://github.com/calderaprime/leaps-in-bounds/blob/daf55b6c825021022cba2d8eb9ed92b114f6fa9e/formal/LeapsInBounds/Proofs/SchurFromRamseySixty.lean"
+  url: "https://github.com/daniel-munro/leaps-in-bounds/blob/main/formal/LeapsInBounds/Proofs/SchurFromRamseySixty.lean"
   notes: "Conditional bounds and a corollary of others' results, with nothing new: the middle vertex argument of masbatin-2026 for odd k, applied to R_4(3) <= 60 (tatarevic-2026) in place of 62, as the certificate schur-7-upper-12433 does for k = 7. The theorems schur_9_of_ramsey_4_60, schur_11_of_ramsey_4_60 and schur_13_of_ramsey_4_60 prove S(9) <= 895681, S(11) <= 98525901 and S(13) <= 15370042273 from the hypothesis R_4(3) <= 60, which isn't proved in this repository, so these can't be certificates. Another Lean proof of R_4(3) <= 60, without hypotheses, is attested in multicolor-ramsey-triangle-4-upper-60. The file has the even k and R_5(3) to R_13(3) too."
   added_by: calderaprime
 
