@@ -11,9 +11,8 @@ notes: >-
   8078671 = 3 * 2506591 + 558899 - 1. A symmetric tower like schur-9-lower-19789 (flound1129): a level with
   modulus N = 3M + r starts from x -> c(ux mod M) on 1, ..., M - 1 for the coloring c of the level below,
   gives a new color to M + r + 1, ..., 2M - 1 and fills two transition zones of about r integers, with x and
-  N - x the same color. One more level on top of schur-13-lower-2506590 (calderaprime): M = 2506591, u = 3
-  and r = 558899, which is 0.2230 times M. The integer M + r gets the newest color of the level below. In
-  schur-14-lower-8078608 (calderaprime) the zone length 558836 was predicted from a count of the sums a + b
+  N - x the same color. One more level on top of a 13-coloring of 1, ..., 2506590 (calderaprime, pull request 1303): M = 2506591, u = 3
+  and r = 558899, which is 0.2230 times M. The integer M + r gets the newest color of the level below. In pull request 1307 (calderaprime) the zone length 558836 was predicted from a count of the sums a + b
   + c = r in one color among zone integers that can't change their color. The count for 558899 is higher,
   and with low limits on changes this length is refused, so we expected it to fail. With the limit of 512 it
   was solved. So the count found a good length, but it does not separate solvable from unsolvable ones. The
